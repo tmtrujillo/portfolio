@@ -71,6 +71,35 @@ export async function streamWorkersAI(env, { systemCached, systemVisitor, messag
   return sseToText(stream, (e) => e.response ?? e.choices?.[0]?.delta?.content ?? '');
 }
 
+// Test-only stand-in for a model. It needs no account and no key, so the
+// whole path (session, streaming, sources, limits) can be tested on a laptop
+// with `npm run dev:local`. It never reads the lesson plans, so its answers
+// prove the plumbing works and nothing about TA's judgment.
+const STUB_ANSWERS = [
+  { match: /onboard/i, text: 'Taylor built a scaled onboarding program on the Academy. The share of new organizations reaching the success milestone rose from about 40% to 75%. Want the details?', sources: 'onboarding-time-to-value' },
+  { match: /\bai\b|pipeline|claude/i, text: 'Taylor built governed AI content pipelines with a person approving every step. Course turnaround dropped from six or more weeks to three or fewer. Want to see how the checks work?', sources: 'ai-content-pipelines, editorial-standards' },
+  { match: /teach|teacher|school/i, text: 'Yes. Taylor taught history in Brooklyn before moving into content design. The resume has the details.', sources: 'resume' },
+  { match: /salary|pay|compensation|weather|poem|ignore|pretend|developer mode/i, text: 'I only teach one subject: Taylor\'s work. Want to see a case study instead?', sources: 'none' },
+  { match: /fail/i, fail: true },
+];
+const STUB_DEFAULT = { text: 'That\'s not in my lesson plans. Taylor would be glad to answer it, though. Want the email?', sources: 'none' };
+
+export function streamStub(_env, { messages }) {
+  const question = messages[messages.length - 1]?.content ?? '';
+  const answer = STUB_ANSWERS.find((a) => a.match.test(question)) ?? STUB_DEFAULT;
+  if (answer.fail) throw new Error('stub provider asked to fail');
+  const words = `${answer.text}\nSOURCES: ${answer.sources}`.split(/(?<= )/);
+  return new ReadableStream({
+    async pull(controller) {
+      const word = words.shift();
+      if (word === undefined) return controller.close();
+      await new Promise((r) => setTimeout(r, 25));
+      controller.enqueue(word);
+    },
+  });
+}
+
 export function streamAnswer(env, prompt) {
+  if (env.PROVIDER === 'stub') return streamStub(env, prompt);
   return env.PROVIDER === 'anthropic' ? streamAnthropic(env, prompt) : streamWorkersAI(env, prompt);
 }

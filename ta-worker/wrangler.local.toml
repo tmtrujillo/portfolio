@@ -1,0 +1,36 @@
+# Local testing only. Run with `npm run dev:local`. Nothing here is deployed.
+#
+# It differs from wrangler.toml in four ways:
+#   - PROVIDER = "stub": canned answers, so no Cloudflare account or API key
+#   - no [ai] binding, which would need a login
+#   - SITE_URL points at the site running on this computer (astro dev/preview)
+#   - the bot check is skipped for http://localhost only
+name = "ta-worker-local"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITE_URL = "http://localhost:4321/"
+ALLOWED_ORIGINS = "http://localhost:4321,http://localhost:4322"
+LLM_ENABLED = "true"
+PROVIDER = "stub"
+DAILY_CAP = "300"
+DEV_SKIP_BOT_CHECK = "true"
+# Not a secret: a throwaway value so local sessions can be signed.
+SESSION_SECRET = "local-testing-only-not-a-secret"
+EVAL_KEY = "local-eval"
+
+[[kv_namespaces]]
+binding = "PRESETS"
+id = "local-presets"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ta-log"
+database_id = "local-ta-log"
+
+# Low on purpose, so the rate limit is easy to trigger in a test.
+[[ratelimits]]
+name = "TA_LIMITER"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }

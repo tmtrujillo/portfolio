@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { loadKnowledge, clearKnowledgeCache, resolveReadingContext } from '../src/knowledge.js';
 
 const dist = new URL('../../dist/', import.meta.url);
@@ -13,7 +13,9 @@ const fakeFetch = async (url) => {
 test('lesson plans include every case study and the resume', async () => {
   clearKnowledgeCache();
   const k = await loadKnowledge('https://example.com/portfolio/', { fetchImpl: fakeFetch });
-  assert.equal(k.caseStudies.length, 10);
+  // One lesson plan per case study file, however many there are.
+  const files = readdirSync(new URL('../../src/content/projects/', import.meta.url)).filter((f) => /\.mdx?$/.test(f));
+  assert.equal(k.caseStudies.length, files.length);
   assert.ok(k.validSources.includes('resume'));
   assert.match(k.lessonPlans, /Uncommon Schools/);
   assert.match(k.lessonPlans, /<case_study slug="ai-content-pipelines"/);

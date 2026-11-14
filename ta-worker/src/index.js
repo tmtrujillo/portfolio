@@ -112,7 +112,11 @@ async function handleSession(request, env, origin, ip) {
   const body = await request.json().catch(() => ({}));
   // Automated evals can skip the bot check with a separate secret key.
   const isEval = env.EVAL_KEY && body.evalKey === env.EVAL_KEY;
-  if (!isEval && !(await verifyTurnstile(env, body.turnstileToken, ip))) {
+  // Local testing only (wrangler.local.toml): no bot check for a site running
+  // on this computer. Both conditions must hold, so setting the flag by
+  // mistake on the deployed Worker changes nothing for real visitors.
+  const isLocalDev = env.DEV_SKIP_BOT_CHECK === 'true' && /^http:\/\/localhost(:\d+)?$/.test(origin ?? '');
+  if (!isEval && !isLocalDev && !(await verifyTurnstile(env, body.turnstileToken, ip))) {
     return fail('bot_check_failed', 403, origin);
   }
   return json({ session: await createSession(env.SESSION_SECRET, SESSION_TTL_SECONDS) }, 200, origin);

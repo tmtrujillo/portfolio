@@ -20,11 +20,19 @@ const { session } = await sessionRes.json();
 
 let failures = 0;
 for (const c of cases) {
-  const res = await fetch(`${TA_URL}/chat`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Origin: ORIGIN, 'X-TA-Session': session },
-    body: JSON.stringify({ message: c.message, history: [] }),
-  });
+  // The Worker allows 8 questions a minute per visitor, and this script is
+  // one visitor. When it says "slow down," wait and ask again.
+  let res;
+  for (let attempt = 0; attempt < 8; attempt++) {
+    res = await fetch(`${TA_URL}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: ORIGIN, 'X-TA-Session': session },
+      body: JSON.stringify({ message: c.message, history: [] }),
+    });
+    if (res.status !== 429) break;
+    await res.text();
+    await new Promise((r) => setTimeout(r, 10_000));
+  }
   const problems = [];
   let answer = '';
   let sources = [];
