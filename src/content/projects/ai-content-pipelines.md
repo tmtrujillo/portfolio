@@ -12,6 +12,7 @@ timeline: "2026"
 order: 6
 featured: true
 cardTitle: AI content pipelines
+thumb: /images/ai-content-pipelines/rule-to-check.svg
 teaser: Course turnaround from 6+ weeks to 3 or fewer, with a person approving every step.
 tracks:
   - ai
@@ -34,8 +35,8 @@ results:
 ---
 
 <figure class="case-figure">
-  <img src="/images/ai-content-pipelines/ai-pipeline.svg" alt="Course builder pipeline with eight stages, each with a human approval gate">
-  <figcaption>Every stage stops for a person to approve before the next one runs.</figcaption>
+  <img src="/images/ai-content-pipelines/ai-pipeline.svg" alt="Course pipeline in nine steps: intake, research, outline, rigor check, draft, shared review, QA, formatting, and lessons learned. A person approves each step before the next one runs. An arrow from lessons learned loops back to the drafting rules.">
+  <figcaption>Every step stops for a person to approve. The last step feeds approved rules back into the first draft of the next course.</figcaption>
 </figure>
 
 ## My role
@@ -107,12 +108,10 @@ Zoom in. If it's blurry at 100%, it will look worse once it's on the page.
 Zoom in. If it's blurry at 100%, it will look worse once it's on the page.
 ```
 
-<!-- FIGURE 2 (hidden until /images/ai-content-pipelines/rule-to-check.svg exists; see fable-packet/drafts/figures.md)
 <figure class="case-figure">
   <img src="/images/ai-content-pipelines/rule-to-check.svg" alt="Three panels. Panel one, the rule: a bold line standing alone is never a heading. Panel two, the check: a linter finding that reads error, bold-as-heading, use a real heading. Panel three, the result: the same lesson before and after, with two new entries in the lesson navigation after the fix.">
   <figcaption>One rule from the style guide, the check that enforces it, and the fix it produces. This defect appeared in 6 of 9 courses before the check existed.</figcaption>
 </figure>
--->
 
 The linter now checks for:
 

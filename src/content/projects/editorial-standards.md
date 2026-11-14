@@ -12,6 +12,7 @@ timeline: "2026"
 order: 7
 featured: false
 cardTitle: Editorial standards
+thumb: /images/editorial-standards/one-rule-three-readers.svg
 teaser: Review feedback turned into rules a person, an AI, and a script can each check.
 tracks:
   - content
@@ -25,12 +26,10 @@ skills:
   - ai
 ---
 
-<!-- FIGURE 1 (hidden until /images/editorial-standards/one-rule-three-readers.svg exists; see fable-packet/drafts/figures.md)
 <figure class="case-figure">
   <img src="/images/editorial-standards/one-rule-three-readers.svg" alt="One rule, no em dashes, shown in three forms. For people: a line in the pre-send checklist. For AI: a hard rule in the instructions file. For drafts: a lint error with a suggested fix.">
   <figcaption>Each standard is written once and delivered three ways, so it holds whether a person or an AI wrote the first draft.</figcaption>
 </figure>
--->
 
 ## My role
 
@@ -81,19 +80,17 @@ In October 2026, I pulled the rules that apply beyond courses into a writing gui
 
 The worked example is where I tell new readers to start. Its subject line shows most of the guide in one change:
 
-| | Subject line |
+| Version | Subject line |
 | --- | --- |
 | Before | Quick update on the onboarding project |
 | After | Decision needed by Oct 9: $18K contractor to hold the Nov 4 onboarding launch |
 
 The numbers in the example are illustrative, and the guide says so. In a real message, every number needs a source the writer can point to.
 
-<!-- FIGURE 2 (hidden until /images/editorial-standards/worked-example.webp exists; see fable-packet/drafts/figures.md)
 <figure class="case-figure">
-  <img src="/images/editorial-standards/worked-example.webp" alt="A status update to leadership shown before and after editing. The before version opens with a greeting and buries a budget request in the fourth paragraph. The after version puts the request, the amount, and the deadline in the subject line and first sentence. Margin notes name the rule behind each change.">
+  <img src="/images/editorial-standards/worked-example.svg" alt="A status update to leadership shown before and after editing. The before version opens with a greeting and buries a budget request below the opening. The after version puts the request, the amount, and the deadline in the subject line and first sentence. Labels name the rule behind each change.">
   <figcaption>The guide's worked example. Each change maps to a named rule, so an edit teaches the rule.</figcaption>
 </figure>
--->
 
 ### Wrote for leadership review
 
