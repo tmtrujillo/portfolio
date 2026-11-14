@@ -58,11 +58,13 @@ const shareImage = new URL(`${base}og-image.png`, Astro.site);
         data-goatcounter-settings='{"no_onload": true}'
       ></script>
     )}
-    <noscript><style>.fade-in { opacity: 1; transform: none; }</style></noscript>
+    <noscript><style>.fade-in { opacity: 1; transform: none; } [data-ta-skip] { display: none; }</style></noscript>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#ta" data-ta-skip>Skip to TA, the site guide</a>
     <Header />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />

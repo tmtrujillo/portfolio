@@ -520,3 +520,55 @@
   }
   .ta-card { transition: none; }
 }
+
+/* --- AI answers: the thinking line, streaming text and "pulled from" links --- */
+.ta-thinking { color: var(--ta-muted); font-weight: 600; }
+.ta-thinking::after {
+  content: '…';
+  display: inline-block;
+  width: 1.2em;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: ta-dots 1.2s steps(4, end) infinite;
+}
+@keyframes ta-dots {
+  from { width: 0; }
+  to { width: 1.2em; }
+}
+.ta-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.ta-msg--ta p.ta-sources { font-weight: 400; }
+.ta-sources-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ta-muted);
+}
+.ta-source {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ta-source:hover { text-decoration-thickness: 2px; background: #fbefc6; }
+.ta-ask button[disabled] { opacity: 0.55; cursor: progress; }
+.ta-botcheck { margin-top: -0.25rem; }
+.ta-botcheck[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-thinking::after { animation: none; width: 1.2em; }
+}
+
+/* The dock stays short while TA is only suggesting. Once the visitor asks a
+   question it can grow, and the conversation always keeps a few lines. */
+.ta[data-mode='dock'] .ta-log { min-height: 4.75rem; }
+.ta[data-mode='dock'][data-talking] .ta-window { max-height: min(600px, calc(100vh - 6rem)); }
+.ta[data-mode='dock'][data-talking] .ta-chip:nth-child(n + 3) { display: none; }

@@ -13,17 +13,17 @@
 //   AI off         → scripted chips, spotlight cards, and an email fallback
 //   AI on          → free-form questions go to the TA Worker (data-endpoint)
 import { TRACK_INFO, getProjects, taCatalog } from '../lib/projects';
+import { TA_ENDPOINT, TURNSTILE_SITE_KEY } from '../lib/ta-config';
 import '../styles/ta.css';
 
 const base = import.meta.env.BASE_URL;
-const TA_ENDPOINT = ''; // e.g. https://ta-worker.<subdomain>.workers.dev once deployed
 const CONTACT_EMAIL = 'hello@taylortrujillo.me';
 
 const catalog = taCatalog(await getProjects(), base);
 const tracks = Object.fromEntries(
   Object.entries(TRACK_INFO).map(([key, t]) => [key, { label: t.label, spotlight: t.spotlight }]),
 );
-const config = { base, email: CONTACT_EMAIL, endpoint: TA_ENDPOINT, tracks, catalog };
+const config = { base, email: CONTACT_EMAIL, endpoint: TA_ENDPOINT, turnstileKey: TURNSTILE_SITE_KEY, tracks, catalog };
 // Until the Worker is live, the question box is honest about what it does:
 // it hands the question to Taylor by email.
 const aiOn = Boolean(TA_ENDPOINT);
@@ -58,7 +58,8 @@ const aiOn = Boolean(TA_ENDPOINT);
         <button type="submit">{aiOn ? 'Ask' : 'Send'}</button>
       </div>
     </form>
-    <p class="ta-foot">{aiOn ? 'TA can make mistakes. Taylor is the source of truth.' : 'Questions go to Taylor by email.'}</p>
+    <p class="ta-foot">{aiOn ? 'TA is an AI and can make mistakes. Questions are logged anonymously.' : 'Questions go to Taylor by email.'}</p>
+    <div class="ta-botcheck" hidden></div>
   </section>
 
   <script type="application/json" id="ta-config" set:html={JSON.stringify(config)} />
@@ -72,7 +73,8 @@ const aiOn = Boolean(TA_ENDPOINT);
     metric: string | null; metricLabel: string | null; teaser: string;
   };
   // bridge: TA's "you're on page X" line. Only the latest one is kept.
-  type Message = { from: 'ta' | 'you'; text: string; card?: string; bridge?: boolean };
+  // asked: a typed question. sources: an AI answer and the files it drew on.
+  type Message = { from: 'ta' | 'you'; text: string; card?: string; bridge?: boolean; asked?: boolean; sources?: string[] };
   type State = {
     messages: Message[];
     pageStart: number; // first message said on the current page
@@ -178,8 +180,11 @@ const aiOn = Boolean(TA_ENDPOINT);
   }
 
   // Phones always rest as the button, so TA never covers what they're reading.
+  // A very short screen (a phone on its side) has no room for the welcome
+  // under the headline, so TA starts as the button there.
+  const tall = window.matchMedia('(min-height: 520px)');
   function wantedMode(y = pendingY ?? window.scrollY): string {
-    if (heroActive(y)) return 'hero';
+    if (heroActive(y) && tall.matches) return 'hero';
     if (state.collapsed === true || !wide.matches) return 'collapsed';
     return 'dock';
   }
@@ -202,13 +207,20 @@ const aiOn = Boolean(TA_ENDPOINT);
     requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
   }
 
-  function setMode(mode: string, { animate = true } = {}) {
-    if (root.dataset.mode === mode) return;
+  // Resolves once the new mode is on screen, so callers can move keyboard
+  // focus to something that is visible by then.
+  function setMode(mode: string, { animate = true } = {}): Promise<void> {
+    if (root.dataset.mode === mode) return Promise.resolve();
     const apply = () => applyMode(mode);
     const canAnimate = animate && !reducedMotion.matches && 'startViewTransition' in document;
+    if (!canAnimate) {
+      apply();
+      return Promise.resolve();
+    }
+    const transition = (document as any).startViewTransition(apply);
     // A skipped animation (e.g. the visitor clicked away mid-move) is fine.
-    if (canAnimate) (document as any).startViewTransition(apply).ready.catch(() => {});
-    else apply();
+    transition.ready.catch(() => {});
+    return transition.updateCallbackDone.catch(() => {});
   }
 
   let ticking = false;
@@ -224,7 +236,7 @@ const aiOn = Boolean(TA_ENDPOINT);
       }
       const mode = root.dataset.mode;
       if (mode === 'hero') placeHero();
-      const hero = heroActive();
+      const hero = heroActive() && tall.matches;
       if (hero && mode !== 'hero') setMode('hero');
       else if (!hero && mode === 'hero') setMode(wantedMode());
     });
@@ -300,9 +312,34 @@ const aiOn = Boolean(TA_ENDPOINT);
         const card = full ? renderCard(m.card) : renderMiniCard(m.card);
         if (card) bubble.append(card);
       }
+      const sources = renderSources(m.sources);
+      if (sources) bubble.append(sources);
       log.append(bubble);
     });
+    // Once the visitor has asked something on this page, the dock may grow
+    // taller so the answer has room (see ta.css).
+    root.toggleAttribute('data-talking', state.messages.slice(earlier).some((m) => m.asked));
     log.scrollTop = log.scrollHeight;
+  }
+
+  // "Pulled from" links under an AI answer: the files TA drew on.
+  function renderSources(slugs?: string[]) {
+    const links = (slugs ?? [])
+      .map((slug) => {
+        if (slug === 'resume') return { title: 'Resume', url: `${config.base}resume/` };
+        const item = bySlug.get(slug);
+        return item ? { title: item.title, url: item.url } : null;
+      })
+      .filter((x): x is { title: string; url: string } => x !== null);
+    if (!links.length) return null;
+    const box = el('p', 'ta-sources');
+    box.append(el('span', 'ta-sources-label', 'Pulled from'));
+    for (const link of links) {
+      const a = el('a', 'ta-source', link.title);
+      a.href = link.url;
+      box.append(a);
+    }
+    return box;
   }
 
   function say(text: string, card?: string) {
@@ -315,6 +352,14 @@ const aiOn = Boolean(TA_ENDPOINT);
     state.messages.push({ from: 'you', text });
     save();
     renderLog();
+  }
+
+  // Keep the newest message in view. If it's taller than the space, show
+  // its first line so the visitor reads an answer from the start.
+  function pinLog() {
+    const last = log.lastElementChild as HTMLElement | null;
+    if (!last) return;
+    log.scrollTop = last.offsetHeight > log.clientHeight ? last.offsetTop - log.offsetTop : log.scrollHeight;
   }
 
   function renderChips(chips: Chip[]) {
@@ -331,6 +376,8 @@ const aiOn = Boolean(TA_ENDPOINT);
       }
       chipsBox.append(node);
     }
+    // The chips changed height, so the conversation did too.
+    pinLog();
   }
 
   // ---- Conversation flows -------------------------------------------------
@@ -464,7 +511,7 @@ const aiOn = Boolean(TA_ENDPOINT);
   async function loadPreset(key: string) {
     if (!config.endpoint) return null;
     try {
-      const res = await fetch(`${config.endpoint}/preset?for=${encodeURIComponent(key)}`);
+      const res = await fetch(`${config.endpoint}/preset?for=${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(4000) });
       if (!res.ok) return null;
       return await res.json();
     } catch {
@@ -481,14 +528,17 @@ const aiOn = Boolean(TA_ENDPOINT);
       state.preset = presetKey;
       state.presetDone = true;
       const preset = await loadPreset(presetKey);
-      if (preset?.featured?.length) {
+      // A key the Worker doesn't know comes back with no track. That visitor
+      // gets the regular welcome below, never an error.
+      if (preset?.track && config.tracks[preset.track] && preset.featured?.length) {
         state.track = preset.track;
-        state.spotlight = preset.featured[0];
+        state.spotlight = bySlug.has(preset.featured[0]) ? preset.featured[0] : config.tracks[preset.track].spotlight;
         state.messages = [];
         state.lastPath = location.pathname;
-        say(preset.company ? preset.greeting : "Hi! I'm TA, Taylor's teaching assistant. Here's where I'd start:", state.spotlight ?? undefined);
+        say(typeof preset.greeting === 'string' && preset.greeting ? preset.greeting : "Hi! I'm TA, Taylor's teaching assistant. Here's where I'd start:", state.spotlight ?? undefined);
         return;
       }
+      state.preset = null;
     }
 
     // Same page as last time (a reload): the conversation already fits it.
@@ -532,37 +582,239 @@ const aiOn = Boolean(TA_ENDPOINT);
   }
 
   // ---- Questions -----------------------------------------------------------
-  form.addEventListener('submit', (event) => {
+  // With no Worker address, a typed question goes to Taylor by email. With
+  // one, TA asks the Worker and streams the answer. Every way that can fail
+  // (Worker down, AI switched off, daily limit, too many questions, no
+  // connection) ends at the same email fallback, and never at an error.
+
+  function fallbackChips(question: string): Chip[] {
+    const subject = page.caseTitle ? `Question about ${page.caseTitle}` : 'Question from your portfolio';
+    return [{ label: 'Email it to Taylor', primary: true, href: emailHref(subject, question) }, ...(page.kind === 'case' ? sectionChips() : spotlightChips()).slice(0, 2)];
+  }
+
+  function emailFallback(question: string, line = "I'll pass this to Taylor. Tap the button to send it from your email.") {
+    state.messages.push({ from: 'ta', text: line });
+    save();
+    renderLog();
+    renderChips(fallbackChips(question));
+  }
+
+  // Why the Worker said no, in TA's voice. Each still offers the email button.
+  const FALLBACK_LINES: Record<string, string> = {
+    slow_down: "I'm answering a lot of questions right now. Give me a minute and ask again, or send this one to Taylor.",
+    message_too_long: "That one's too long for me. Try a shorter question, or send the full version to Taylor.",
+    daily_cap: "I've answered all the questions I can for today. Taylor can take this one by email.",
+    llm_off: "I'm away from my desk right now, so Taylor is taking questions by email.",
+  };
+  const DEFAULT_FALLBACK = "I couldn't reach my lesson plans just now. Taylor can answer this one by email.";
+
+  // --- Bot check and session. One invisible check, then a short-lived pass.
+  const SESSION_KEY = 'ta-session';
+  let turnstileLoading: Promise<void> | null = null;
+  function loadTurnstile() {
+    turnstileLoading ??= new Promise<void>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => { turnstileLoading = null; reject(new Error('bot check unavailable')); };
+      document.head.append(script);
+    });
+    return turnstileLoading;
+  }
+
+  async function botCheckToken(): Promise<string | null> {
+    if (!config.turnstileKey) return null; // local testing: the Worker decides
+    await loadTurnstile();
+    const turnstile = (window as any).turnstile;
+    const holder = root.querySelector<HTMLElement>('.ta-botcheck')!;
+    holder.hidden = false;
+    let widget: string | undefined;
+    return new Promise<string>((resolve, reject) => {
+      const timer = window.setTimeout(() => reject(new Error('bot check timed out')), 15000);
+      // Invisible for almost everyone. If Cloudflare needs a click, the
+      // checkbox appears under the question box.
+      widget = turnstile.render(holder, {
+        sitekey: config.turnstileKey,
+        appearance: 'interaction-only',
+        callback: (token: string) => { clearTimeout(timer); resolve(token); },
+        'error-callback': () => { clearTimeout(timer); reject(new Error('bot check failed')); },
+      });
+    }).finally(() => {
+      try { if (widget) turnstile.remove(widget); } catch { /* already gone */ }
+      holder.replaceChildren();
+      holder.hidden = true;
+    });
+  }
+
+  function savedSession(): string | null {
+    try {
+      const token = sessionStorage.getItem(SESSION_KEY);
+      const expires = Number(token?.split('.')[0]);
+      // Leave a minute's margin so it can't expire mid-question.
+      return token && expires * 1000 > Date.now() + 60_000 ? token : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function getSession(fresh = false): Promise<string> {
+    if (!fresh) {
+      const saved = savedSession();
+      if (saved) return saved;
+    }
+    const turnstileToken = await botCheckToken();
+    const res = await fetch(`${config.endpoint}/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ turnstileToken }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) throw new Error('no session');
+    const { session } = await res.json();
+    try { sessionStorage.setItem(SESSION_KEY, session); } catch { /* private mode */ }
+    return session;
+  }
+
+  // Earlier typed questions and AI answers, oldest first. Scripted lines,
+  // cards and "where you are" notes stay out of what the model sees.
+  function chatHistory() {
+    return state.messages
+      .filter((m) => (m.from === 'you' && m.asked) || (m.from === 'ta' && m.sources))
+      .slice(-6)
+      .map((m) => ({ role: m.from === 'you' ? 'user' : 'assistant', content: m.text }));
+  }
+
+  function splitSources(raw: string): { text: string; sources: string[] | null } {
+    const at = raw.lastIndexOf('\nSOURCES:');
+    if (at < 0) return { text: raw.trim(), sources: null };
+    const list = raw.slice(at + '\nSOURCES:'.length).trim();
+    return { text: raw.slice(0, at).trim(), sources: list && list !== 'none' ? list.split(',').map((x) => x.trim()).filter(Boolean) : [] };
+  }
+
+  let asking = false;
+  function setAsking(on: boolean) {
+    asking = on;
+    form.querySelector('button')!.toggleAttribute('disabled', on);
+    root.toggleAttribute('data-thinking', on);
+  }
+
+  async function askWorker(question: string, history: { role: string; content: string }[]) {
+    // The thinking line and the streaming text sit outside the screen
+    // reader's live updates. The finished answer is announced once.
+    const bubble = el('div', 'ta-msg ta-msg--ta ta-msg--live');
+    bubble.setAttribute('aria-hidden', 'true');
+    const line = el('p', 'ta-thinking', 'Checking my lesson plans');
+    bubble.append(line);
+    log.append(bubble);
+    log.scrollTop = log.scrollHeight;
+    const status = el('p', 'sr-only', 'TA is checking the lesson plans.');
+    status.setAttribute('role', 'status');
+    root.append(status);
+
+    const send = async (session: string) =>
+      fetch(`${config.endpoint}/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-TA-Session': session },
+        body: JSON.stringify({
+          message: question,
+          history,
+          preset: state.preset,
+          track: state.track,
+          context: page.caseSlug ? { slug: page.caseSlug, section: root.dataset.section ?? '' } : undefined,
+        }),
+        signal: AbortSignal.timeout(45000),
+      });
+
+    try {
+      let res = await send(await getSession());
+      if (res.status === 401) res = await send(await getSession(true)); // the pass ran out: get a new one, once
+      if (!res.ok || !res.body) {
+        const reason = await res.json().then((j) => j.error, () => null);
+        return { ok: false as const, reason: typeof reason === 'string' ? reason : null };
+      }
+      const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+      let raw = '';
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        raw += value;
+        const shown = splitSources(raw).text;
+        if (shown) {
+          line.className = '';
+          line.textContent = shown;
+          log.scrollTop = log.scrollHeight;
+        }
+      }
+      const { text, sources } = splitSources(raw);
+      // No SOURCES line means the answer was cut off before the Worker
+      // finished checking it, so don't show it as TA's answer.
+      if (!text || sources === null) return { ok: false as const, reason: null };
+      return { ok: true as const, text, sources };
+    } catch {
+      return { ok: false as const, reason: null };
+    } finally {
+      bubble.remove();
+      status.remove();
+    }
+  }
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (asking) return;
     const question = input.value.trim();
     if (!question) return input.focus();
     input.value = '';
     // Counts that a question was asked, never what it said.
     countEvent('ta-question', 'TA: question asked');
-    heard(question);
-    // AI layer plugs in here when config.endpoint is set (chat step), sending
-    // { message, history, preset: state.preset, track: state.track,
-    //   context: { slug: page.caseSlug, section: root.dataset.section } }.
-    const subject = page.caseTitle ? `Question about ${page.caseTitle}` : 'Question from your portfolio';
-    state.messages.push({ from: 'ta', text: "I'll pass this to Taylor. Tap the button to send it from your email." });
+    const history = chatHistory();
+    state.messages.push({ from: 'you', text: question, asked: true });
     save();
     renderLog();
-    renderChips([{ label: 'Email it to Taylor', primary: true, href: emailHref(subject, question) }, ...(page.kind === 'case' ? sectionChips() : spotlightChips()).slice(0, 2)]);
+
+    if (!config.endpoint) return emailFallback(question);
+
+    setAsking(true);
+    renderChips([]);
+    const answer = await askWorker(question, history);
+    setAsking(false);
+    if (!answer.ok) {
+      countEvent('ta-fallback', `TA: fell back to email (${answer.reason ?? 'unreachable'})`);
+      return emailFallback(question, (answer.reason && FALLBACK_LINES[answer.reason]) || DEFAULT_FALLBACK);
+    }
+    state.messages.push({ from: 'ta', text: answer.text, sources: answer.sources });
+    save();
+    renderLog();
+    const first = answer.sources.map((slug) => bySlug.get(slug)).find((item) => item && item.slug !== page.caseSlug);
+    renderChips([
+      ...(first ? [{ label: `Open: ${first.title}`, primary: true, href: first.url }] : []),
+      { label: 'Ask Taylor directly', href: emailHref(page.caseTitle ? `Question about ${page.caseTitle}` : 'Question from your portfolio', question) },
+      ...(page.kind === 'case' ? sectionChips() : spotlightChips()).slice(0, 1),
+    ]);
+    input.focus({ preventScroll: true });
   });
 
   launcher.addEventListener('click', () => {
     countEvent('ta-open', 'TA: opened from the Ask TA button');
     state.collapsed = false;
     save();
-    setMode(wide.matches ? 'dock' : 'sheet');
-    input.focus({ preventScroll: true });
+    setMode(wide.matches ? 'dock' : 'sheet').then(() => input.focus({ preventScroll: true }));
   });
 
   minimize.addEventListener('click', () => {
     state.collapsed = true;
     save();
-    setMode('collapsed');
-    launcher.focus();
+    setMode('collapsed').then(() => launcher.focus());
+  });
+
+  // "Skip to TA" at the top of every page: keyboard and screen reader users
+  // reach TA without tabbing through the whole page first.
+  document.addEventListener('click', (event) => {
+    const skip = (event.target as HTMLElement).closest?.('[data-ta-skip]');
+    if (!skip) return;
+    event.preventDefault();
+    if (root.dataset.mode === 'collapsed') return launcher.focus();
+    (chipsBox.querySelector<HTMLElement>('.ta-chip') ?? input).focus();
   });
 
   root.addEventListener('keydown', (event) => {
@@ -599,4 +851,5 @@ const aiOn = Boolean(TA_ENDPOINT);
   // The headline's height changes once the web font arrives.
   document.fonts?.ready.then(() => { if (root.dataset.mode === 'hero') placeHero(); });
   wide.addEventListener('change', () => setMode(wantedMode(), { animate: false }));
+  tall.addEventListener('change', () => setMode(wantedMode(), { animate: false }));
 </script>
