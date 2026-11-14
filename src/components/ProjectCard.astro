@@ -8,11 +8,14 @@ interface Props {
   metric?: string;
   metricLabel?: string;
   description?: string;
+  /** Decorative preview of the work. The card's text already says what it is. */
+  thumb?: string;
 }
 
-const { href, title, tag, metric, metricLabel, description } = Astro.props;
+const { href, title, tag, metric, metricLabel, description, thumb } = Astro.props;
 ---
-<a class="project-card" href={href}>
+<a class:list={['project-card', { 'project-card--thumb': thumb }]} href={href}>
+  {thumb && <span class="card-thumb"><img src={thumb} alt="" loading="lazy" decoding="async" width="640" height="360" /></span>}
   {tag && <span class="card-tag">{tag}</span>}
   <h3>{title}</h3>
   {metric && <span class="card-metric">{metric}</span>}

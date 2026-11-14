@@ -14,7 +14,7 @@ export const TRACK_INFO: Record<Track, { label: string; heading: string; intro: 
     label: 'Content strategy',
     heading: 'Content systems people can find and use',
     intro: 'Help centers, in-app resources, documentation and product copy, built to cut support and speed people up.',
-    spotlight: 'resource-center',
+    spotlight: 'editorial-standards',
   },
   ai: {
     label: 'AI enablement',
@@ -45,6 +45,7 @@ export function cardProps(p: Project, base: string, { withMetric = true } = {}) 
     href: `${base}projects/${p.id}/`,
     title: p.data.cardTitle ?? p.data.title,
     tag: p.data.tags[0],
+    thumb: p.data.thumb ? `${base}${p.data.thumb.replace(/^\//, '')}` : undefined,
     metric: withMetric ? result?.value : undefined,
     metricLabel: withMetric ? result?.label.replace(/\*+$/, '') : undefined,
     description: withMetric && result ? undefined : p.data.teaser ?? p.data.summary,

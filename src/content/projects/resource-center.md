@@ -8,6 +8,7 @@ timeline: "2023"
 order: 9
 featured: false
 cardTitle: "In-app resource center"
+thumb: /images/resource-center/resource-center-panel.webp
 teaser: "Reporting-related support cases fell 45% YoY after launch; 1,000+ admins a month used it."
 tracks: ["content", "enablement"]
 skills: ["in-app", "help-center", "information-architecture", "support-deflection", "ux-writing"]

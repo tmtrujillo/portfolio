@@ -5,8 +5,12 @@ import SkillPills from '../components/SkillPills.astro';
 <BaseLayout title="Resume — Taylor Trujillo">
   <section class="resume-section" data-ta-page="resume">
     <div class="container">
-      <h1 class="fade-in">Resume</h1>
+      <div class="resume-head fade-in">
+        <h1>Resume</h1>
+        <a class="resume-download" href={`${import.meta.env.BASE_URL}Taylor_Trujillo_Resume.pdf`} download data-goat="resume-download">Download PDF<span class="sr-only"> of Taylor Trujillo's resume</span></a>
+      </div>
 
+      <h2 class="sr-only">Experience</h2>
       <div class="role-block fade-in">
         <h3>Senior Content Designer — Product Education</h3>
         <span class="role-company">GoFundMe Pro</span>

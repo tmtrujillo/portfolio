@@ -2,6 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { cardProps, getProjects } from '../lib/projects';
+import { existsSync } from 'node:fs';
+
+// Taylor's photo is optional. Drop it at public/images/about/taylor.webp and
+// it appears; until then the section is text only.
+const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', import.meta.url));
 
 const base = import.meta.env.BASE_URL;
 const projects = await getProjects();
@@ -37,8 +42,8 @@ const stagger = (i: number) => `fade-in stagger-${(i % 3) + 1}`;
   <section class="projects-section">
     <div class="container">
       <div class="section-header fade-in">
-        <span class="section-label">Earlier Work</span>
-        <h2 class="section-title">Foundation projects</h2>
+        <span class="section-label">More Work</span>
+        <h2 class="section-title">Standards, docs and product copy</h2>
       </div>
       <div class="tile-grid">
         {foundation.map((p, i) => (
@@ -47,6 +52,22 @@ const stagger = (i: number) => `fade-in stagger-${(i % 3) + 1}`;
             <span class="project-tile-text">{p.data.teaser ?? p.data.summary}</span>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section" aria-labelledby="about-title">
+    <div class="container">
+      <div class:list={['about', 'fade-in', { 'about--photo': hasPhoto }]}>
+        {hasPhoto && <img class="about-photo" src={`${base}images/about/taylor.webp`} alt="Taylor Trujillo" width="240" height="240" loading="lazy" decoding="async" />}
+        <div class="about-text">
+          <span class="section-label">Before tech</span>
+          <h2 id="about-title" class="section-title">I taught first</h2>
+          <p>I taught history in Brooklyn, to more than 90 students a day. Frequent assessments told me what had landed, and I changed the next lesson to match.</p>
+          <p>I also wrote lesson plans used across 50 schools. When classes moved online, I built a template that cut the time to write a lesson from four hours to 90 minutes.</p>
+          <p>I work the same way now. I start from what someone needs to do, keep the lesson as small as the task, and check whether they could do it afterward.</p>
+          <p class="about-links"><a href={`${base}resume/`}>Read my resume</a> <a href="mailto:hello@taylortrujillo.me">Email me</a></p>
+        </div>
       </div>
     </div>
   </section>

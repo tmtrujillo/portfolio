@@ -8,6 +8,7 @@ timeline: "2024"
 order: 4
 featured: true
 cardTitle: "Intelligent Ask Amounts adoption"
+thumb: /images/iaa-adoption/iaa-adoption.svg
 teaser: "From ~20% to 75%+ of eligible campaigns in one year, after our own message data showed a better path."
 tracks: ["enablement", "content"]
 skills: ["adoption", "in-app", "measurement", "cross-functional"]
