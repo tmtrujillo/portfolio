@@ -562,6 +562,31 @@ code {
   color: var(--slate);
 }
 
+/* Tables in case studies: evidence, rules, before and after. */
+.case-content table {
+  width: 100%;
+  margin: 1.25rem 0 1.75rem;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+.case-content th,
+.case-content td {
+  padding: 0.7rem 1rem 0.7rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.case-content th:last-child,
+.case-content td:last-child { padding-right: 0; }
+.case-content thead th {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--deep-teal);
+}
+.case-content tbody tr:last-child td { border-bottom: 0; }
+
 .case-content li::marker {
   color: var(--deep-teal);
 }
