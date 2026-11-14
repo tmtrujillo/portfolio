@@ -1,14 +1,14 @@
 ---
-title: "Growing Intelligent Ask Amounts from 20% to 75%+ adoption in a year"
-summary: "Intelligent Ask Amounts helps nonprofits raise more, but few campaigns used it. Through steady education, well-timed in-app nudges, and advocating for it to become the default, adoption grew nearly fourfold in one year."
-tags: ["Product Adoption", "In-App Education", "Lifecycle", "Appcues"]
+title: "How tracking our own messages took Intelligent Ask Amounts from 20% to 75%+ adoption"
+summary: "Intelligent Ask Amounts helps nonprofits raise more, but few campaigns used it. I wrote, built, and launched the communications for it, saw that in-app prompts led more admins to turn it off than on, and pitched Product on making it the default. Adoption grew nearly fourfold in one year."
+tags: ["Launch Communications", "Product Adoption", "In-App Messaging", "Lifecycle"]
 role: "Content Designer, adoption program lead"
 platform: "Appcues, Skilljar, Wistia"
 timeline: "2024"
 order: 4
 featured: true
 cardTitle: "Intelligent Ask Amounts adoption"
-teaser: "From ~20% to 75%+ of eligible campaigns in one year."
+teaser: "From ~20% to 75%+ of eligible campaigns in one year, after our own message data showed a better path."
 tracks: ["enablement", "content"]
 skills: ["adoption", "in-app", "measurement", "cross-functional"]
 results:
@@ -17,7 +17,7 @@ results:
   - value: "~4x"
     label: "growth in one year"
   - value: "Default"
-    label: "IAA became the default after we advocated for it"
+    label: "IAA became the default after I pitched it to Product"
 links:
   - label: "Intelligent Ask Amounts"
     url: "https://prosupport.gofundme.com/hc/en-us/articles/37288613361051-Intelligent-Ask-Amounts"
@@ -26,31 +26,57 @@ links:
 
 <figure class="case-figure">
   <img src="/images/iaa-adoption/iaa-adoption.svg" alt="Bar chart: about 20% of eligible campaigns used Intelligent Ask Amounts at the start, over 75% a year later">
-  <figcaption>Adoption roughly quadrupled over a year of education, in-app nudges, and making IAA the default.</figcaption>
+  <figcaption>Adoption roughly quadrupled over a year of announcements, in-app prompts, and making IAA the default.</figcaption>
 </figure>
-
-<!-- VISUAL (upgrade if monthly data is available): adoption-over-time line with each touchpoint marked. -->
 
 ## My role
 
-I led the education and in-app adoption work for Intelligent Ask Amounts (IAA) over one year. My team advocated for making IAA the default, educated admins on the feature, and made it easier to turn on.
+I led the adoption effort for Intelligent Ask Amounts (IAA) for one year. I wrote, built, and launched every experience in it: the Academy content, the in-app prompts, and the announcements as the feature expanded.
+
+I also tracked what those messages did. I presented the findings to the product manager and the product marketing manager, and I pitched the change that worked.
 
 ## The problem
 
-IAA uses machine learning to suggest a personalized gift amount to each donor. It helps campaigns raise more, but adoption sat at about 20% of eligible campaigns. Admins either didn't know it existed or didn't trust an automated ask.
+IAA uses machine learning to suggest a personalized gift amount to each donor. It helps campaigns raise more, but only about 20% of eligible campaigns used it.
+
+Admins had two reasons. Some didn't know it existed. Others didn't trust an automated ask on their donation form.
 
 ## What I did
 
-- **Explained the value in the admin's terms:** what IAA does, what stays in their control, and the evidence behind it, through Academy content and a short video on optimizing donation suggestions.
-- **Nudged at the moment of decision:** in-app prompts in the campaign editor for eligible campaigns without IAA, plus timely announcements as IAA expanded to more campaign types and to recurring gifts.
-- **Pushed for the default.** We made the case for IAA to be on by default, so education shifted from "turn it on" to "here's why to keep it." Each update and giving season brought a fresh, targeted prompt rather than one launch announcement.
+### Explained it in the admin's terms
+
+The Academy content and a short video on optimizing donation suggestions covered three points. They said what IAA does, what the admin still controls, and what evidence stands behind it.
+
+### Announced each change and prompted in the product
+
+IAA expanded during the year, to more campaign types and to recurring gifts. Each expansion got its own timely announcement.
+
+In-app prompts appeared in the campaign editor for eligible campaigns that didn't have IAA turned on. Each update and each giving season got a new, targeted prompt in place of one launch announcement.
+
+### Read what the messages did
+
+I looked at what admins did after an in-app message drew their attention to IAA. They were more likely to turn it off than to turn it on.
+
+That finding changed the plan. Drawing attention to the setting was working against adoption.
+
+### Pitched the default
+
+I took the finding to the product manager and the product marketing manager, with a recommendation in two parts:
+
+- Make IAA the default.
+- Stop drawing attention to the setting in the product.
+
+Product made IAA the default. Education shifted from "turn it on" to "here's why to keep it," for admins who came looking. Admins were more likely to leave the feature on, and their campaigns kept the benefit to donation revenue.
 
 ## Results
 
-- IAA adoption grew from **about 20% to over 75% of eligible campaigns** within a year — **nearly 4x**.
+- IAA adoption grew from **about 20% to over 75% of eligible campaigns** within a year, **nearly 4x**.
+- IAA became the default.
 
-The default did much of the lifting and that's the point. Advocating for the default was part of the strategy; education kept admins from switching it off.
+The default did much of the lifting. My part was the evidence for it, which came from tracking our own communications, and the pitch that followed.
 
 ## What I learned
 
-Adoption of an automated feature depends on trust, and trust builds through repeated, well-timed explanations. Sometimes the most effective education is making the right choice the default.
+A message can work against its own goal, and you only find out if you track what people do after they read it.
+
+Sometimes the most effective communication is the case you make inside the company for making the right choice the default.

@@ -1,40 +1,54 @@
 ---
-title: "Refining product copy for Campaign Studio"
-summary: "I revised the product copy for a new campaign builder to improve accessibility, clarity, and style guide alignment — resulting in zero customer complaints about settings copy during beta."
+title: "Clearer settings copy for Campaign Studio"
+summary: "The first draft of Campaign Studio's settings copy was wordy, repeated itself, and strayed from our style guide. I revised it for clarity, accessibility, and style. Beta customers sent more than 100 pieces of feedback on Campaign Studio, and none were about the settings."
 tags: ["Microcopy", "Accessibility", "Style Guide", "UX Writing"]
 role: "Content Designer II"
 platform: "Campaign Studio"
 timeline: "2023"
-order: 9
+order: 10
 featured: false
 cardTitle: "Microcopy"
-teaser: "Product copy revisions for accessibility, clarity, and style guide alignment on Campaign Studio."
+teaser: "Of 100+ pieces of beta feedback on Campaign Studio, none were about the settings copy."
 tracks: ["content"]
 skills: ["ux-writing", "accessibility", "style-guides"]
+results:
+  - value: "100+"
+    label: "pieces of beta feedback on Campaign Studio"
+  - value: "0"
+    label: "about the settings section"
 ---
 
-The launch of Campaign Studio, our new campaign builder, presented an opportunity to refine our product copy to better align with our brand's voice and style guidelines. This project focused on revising the initial draft of the feature's settings to enhance clarity, accessibility, and overall user experience.
+## My role
 
-## Initial feedback
+I revised the product copy for the settings in Campaign Studio, our new campaign builder. I worked from the feature's first draft.
 
-The initial draft of the product copy for Campaign Studio faced several challenges:
+## The problem
 
-- **Non-adherence to style guide:** Certain terms and phrases didn't align with our established style guide, leading to inconsistencies in language use.
-- **Wordiness:** The copy was verbose, potentially overwhelming users with unnecessary information.
-- **Redundant subheadings:** Many subheadings duplicated information, adding to the clutter without providing additional value.
+The first draft of the settings copy had three problems.
 
-These issues highlighted the need for a comprehensive review and revision of the product copy to ensure it met our standards and the needs of our users.
+- **It didn't follow the style guide.** Some terms and phrases broke our standards, so the language was inconsistent.
+- **It was wordy.** Extra words gave admins more to read before they could act.
+- **Subheadings repeated each other.** Many said the same thing twice and added clutter.
 
-## Suggestion
+## What I did
 
-To address the feedback, we undertook a series of revisions:
+### Cut the repeated subheadings
 
-- **Streamlining content:** Subheadings that were found to be redundant were removed to simplify the navigation and readability of the content.
-- **Language adjustment:** We meticulously adjusted the language to ensure it was not only accessible but also fully compliant with our style guide. This involved replacing terms like "allow" and "disable" with more user-friendly language that better reflected our brand's tone and values.
+I removed the subheadings that duplicated others. The settings got shorter and easier to scan.
+
+### Replaced terms the style guide flags
+
+I swapped words like "allow" and "disable" for plainer language that matches our brand voice. Each change brought the copy in line with the style guide and made it easier to read.
 
 ## Results
 
-The product recently transitioned from beta to General Availability (GA), and while comprehensive results are still forthcoming, the initial feedback has been overwhelmingly positive:
+| Evidence | What it shows |
+| --- | --- |
+| Beta customers sent more than 100 pieces of feedback on Campaign Studio | Customers were reading closely and reporting problems |
+| None of that feedback was about the settings section | The settings copy didn't trip up beta customers |
 
-- **Positive beta feedback:** Beta customers provided over 100 pieces of feedback on various aspects of Campaign Studio, yet none pertained to the settings section — a testament to the effectiveness of the copy revisions.
-- **Anticipated impact:** Although it's early days, the lack of feedback on the settings suggests that our revisions have significantly improved the user experience, aligning the product copy with user expectations and our brand's standards.
+Campaign Studio has since moved from beta to general availability. No feedback is weak evidence. Beta customers may have had nothing to say about settings for other reasons.
+
+## What I learned
+
+Settings copy does its job when nobody stops to question it. Most of the work was taking things out.
