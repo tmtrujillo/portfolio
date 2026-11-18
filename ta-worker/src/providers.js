@@ -66,9 +66,18 @@ export async function streamWorkersAI(env, { systemCached, systemVisitor, messag
     messages: [{ role: 'system', content: `${systemCached}\n\n${systemVisitor}` }, ...messages],
     max_tokens: LIMITS.maxOutputTokens,
     stream: true,
+    // Reasoning models (Gemma 4 and others) think before answering by default.
+    // Thinking uses up the token budget and is never shown, so turn it off.
+    chat_template_kwargs: { enable_thinking: false },
   });
-  // Models differ: some send { response }, others OpenAI-style choices.
-  return sseToText(stream, (e) => e.response ?? e.choices?.[0]?.delta?.content ?? '');
+  return sseToText(stream, workersAIText);
+}
+
+// Models differ: some send { response }, others OpenAI-style choices, and some
+// send both with one left empty. Only the answer counts: a reasoning model's
+// thinking (reasoning_content) is never passed on to the visitor.
+export function workersAIText(event) {
+  return event.response || event.choices?.[0]?.delta?.content || '';
 }
 
 // Test-only stand-in for a model. It needs no account and no key, so the

@@ -29,12 +29,12 @@ binding = "AI"
 
 [[kv_namespaces]]
 binding = "PRESETS"
-id = "REPLACE_ME"
+id = "8472a6df10f74d0d9b84f0a9aedfda54" 
 
 [[d1_databases]]
 binding = "DB"
 database_name = "ta-log"
-database_id = "REPLACE_ME"
+database_id = "9e8c9809-fd3c-4c7c-8682-403318ef1be3"
 
 # Per-visitor limit: 8 AI questions a minute.
 [[ratelimits]]

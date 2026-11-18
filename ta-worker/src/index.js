@@ -14,6 +14,7 @@ import SCRIPTED from './scripted.json';
 import { createSession, createSourcesFilter, validateChatRequest, verifySession } from './guard.js';
 import { loadKnowledge, resolveReadingContext } from './knowledge.js';
 import { isValidPresetKey, resolvePreset } from './presets.js';
+import { waitForFirstText } from './stream.js';
 import { streamAnswer } from './providers.js';
 
 const SESSION_TTL_SECONDS = 30 * 60;
@@ -158,6 +159,20 @@ async function handleChat(request, env, ctx, origin, ip) {
     textStream = await streamAnswer(env, { systemCached, systemVisitor, messages });
   } catch (err) {
     ctx.waitUntil(logQuestion(env, { ...logBase, outcome: 'error', answer: String(err) }));
+    return fail('llm_error', 502, origin);
+  }
+
+  // Wait for the first words before answering. A model that sends nothing
+  // (for example, one that spent its whole budget thinking) gets the same
+  // email fallback as an error, instead of an empty reply.
+  try {
+    textStream = await waitForFirstText(textStream);
+  } catch (err) {
+    ctx.waitUntil(logQuestion(env, { ...logBase, outcome: 'error', answer: String(err) }));
+    return fail('llm_error', 502, origin);
+  }
+  if (!textStream) {
+    ctx.waitUntil(logQuestion(env, { ...logBase, outcome: 'empty', answer: '' }));
     return fail('llm_error', 502, origin);
   }
 
