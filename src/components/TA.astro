@@ -21,7 +21,7 @@ const CONTACT_EMAIL = 'hello@taylortrujillo.me';
 
 const catalog = taCatalog(await getProjects(), base);
 const tracks = Object.fromEntries(
-  Object.entries(TRACK_INFO).map(([key, t]) => [key, { label: t.label, spotlight: t.spotlight }]),
+  Object.entries(TRACK_INFO).map(([key, t]) => [key, { label: t.long, spotlight: t.spotlight }]),
 );
 const config = { base, email: CONTACT_EMAIL, endpoint: TA_ENDPOINT, turnstileKey: TURNSTILE_SITE_KEY, tracks, catalog };
 // Until the Worker is live, the question box is honest about what it does:

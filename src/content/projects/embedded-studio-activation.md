@@ -10,8 +10,19 @@ featured: true
 cardTitle: "Embedded form activation"
 thumb: /images/embedded-studio-activation/install-page-after.webp
 cardBlurb: "Nonprofits were creating donation forms for their websites, then stalling at the code. I built install help into the product, with video and Academy courses behind it."
+eyebrow: "Embeddable donation form · Nonprofit fundraising"
+context: |
+  Nonprofits could create a donation form and install it on their own website. Interest was strong. Yet only about a third of organizations that created one went on to collect a donation with it.
+
+  My task was to find out where they were getting stuck and get more of them to their first donation. I owned the install experience from finding the problem to measuring the fix.
+outcome: "About twice as many organizations started taking donations"
+tile:
+  color: lavender
+  device: browser
+  image: /images/embedded-studio-activation/install-page-after.webp
+  stat: "~2x more orgs taking donations"
 teaser: "~2x more orgs started taking donations after in-app, video, and Academy install guidance."
-tracks: ["enablement", "content"]
+tracks: ["build", "enablement", "content"]
 skills: ["in-app", "video", "lms", "adoption", "documentation", "measurement"]
 results:
   - value: "~2x"

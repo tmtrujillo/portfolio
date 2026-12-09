@@ -1,8 +1,12 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Hiring tracks TA and the /for/ pages use to reorder case studies.
-export const TRACKS = ['enablement', 'content', 'ai'] as const;
+// Hiring tracks: the home page filters, the /for/ pages and TA all use these.
+// Order here is the order of the filter pills.
+export const TRACKS = ['build', 'content', 'enablement', 'ai'] as const;
+
+// Case study tile colors (see tokens.css for the values).
+export const TILE_COLORS = ['mint', 'lavender', 'peach', 'sky', 'butter', 'rose'] as const;
 
 // Controlled skills list. Presets match job postings against these, so add
 // new skills here rather than inventing one-off spellings in a case study.
@@ -11,7 +15,7 @@ export const SKILLS = [
   'measurement', 'pilots', 'help-center', 'documentation', 'docs-as-code',
   'api', 'information-architecture', 'ux-writing', 'accessibility',
   'style-guides', 'support-deflection', 'ai', 'content-engineering',
-  'quality-assurance', 'cross-functional',
+  'quality-assurance', 'cross-functional', 'tools',
 ] as const;
 
 const projects = defineCollection({
@@ -21,6 +25,7 @@ const projects = defineCollection({
     summary: z.string(),
     tags: z.array(z.string()),
     role: z.string(),
+    // Not shown on case study pages any more, but TA still reads it.
     platform: z.string(),
     timeline: z.string(),
     order: z.number(),
@@ -40,6 +45,30 @@ const projects = defineCollection({
     links: z
       .array(z.object({ label: z.string(), url: z.string(), source: z.string() }))
       .optional(),
+
+    // --- Home page tile ---
+    tile: z
+      .object({
+        color: z.enum(TILE_COLORS),
+        // The frame the screenshot sits in.
+        device: z.enum(['browser', 'phone']).default('browser'),
+        // A product screenshot under public/. Falls back to `thumb`.
+        image: z.string().optional(),
+        // Badge text. Falls back to the first result.
+        stat: z.string().optional(),
+      })
+      .optional(),
+
+    // --- Case study opening ---
+    // Small label above the title: a plain description, no product names.
+    eyebrow: z.string().optional(),
+    // One or two short paragraphs on the problem and the ask. Separate
+    // paragraphs with a blank line.
+    context: z.string().optional(),
+    // One plain sentence for the Outcome row.
+    outcome: z.string().optional(),
+    // The case study to link at the end. Defaults to the next one by `order`.
+    next: reference('projects').optional(),
   }),
 });
 
