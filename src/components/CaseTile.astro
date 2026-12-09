@@ -31,8 +31,7 @@ const touchLine = tile.highlights.find((h) => !repeatsBadge(h));
     data-tile={tile.color}
     data-device={tile.device}
     style={`--tilt: ${tilt}`}
-    aria-labelledby={titleId}
-    aria-describedby={tile.stat ? statId : undefined}
+    aria-labelledby={tile.stat ? `${titleId} ${statId}` : titleId}
   >
     <h2 id={titleId} class="case-tile-title">{tile.title}</h2>
 

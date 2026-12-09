@@ -21,11 +21,13 @@ const pills = [
   ...(Object.keys(TRACK_INFO) as Track[]).map((t) => ({ id: t, label: TRACK_INFO[t].label, href: `${base}for/${t}/` })),
 ];
 ---
-<nav class="filter-pills" aria-label="Filter case studies by track" data-filter-pills={mode}>
+<!-- A div with a role, not <nav>: with JavaScript on, the links become
+     toggle buttons and the role changes to group, which <nav> doesn't allow. -->
+<div class="filter-pills" role="navigation" aria-label="Filter case studies by track" data-filter-pills={mode}>
   {pills.map((p) => (
     <a class="filter-pill" href={p.href} data-track={p.id} aria-current={p.id === current ? 'page' : undefined}>{p.label}</a>
   ))}
-</nav>
+</div>
 <p class="sr-only" role="status" data-filter-status></p>
 
 <script>
