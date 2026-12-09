@@ -257,16 +257,6 @@
   font-size: 0.875rem;
 }
 
-/* Result callout (older case studies): a soft panel, no border. */
-.result-callout {
-  margin: var(--space-5) auto;
-  padding: 1.5rem 1.75rem;
-  border-radius: var(--radius-card);
-  background: var(--surface-results);
-}
-.result-callout ul { margin-bottom: 0; }
-.result-callout li:last-child { margin-bottom: 0; }
-
 /* --- Story sections ------------------------------------------------------- */
 .story {
   display: grid;

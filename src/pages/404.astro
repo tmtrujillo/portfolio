@@ -1,15 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Tangerine from '../components/Tangerine.astro';
 
 const base = import.meta.env.BASE_URL;
 ---
-<BaseLayout title="Page Not Found — Taylor Trujillo">
+<BaseLayout title="Page not found · Taylor Trujillo">
   <section class="four-oh-four">
-    <div class="container">
-      <p class="four-oh-four-number" aria-hidden="true">404</p>
-      <h1>This page doesn't exist</h1>
-      <p>The rest of the portfolio does.</p>
-      <a href={base}>Back to home</a>
-    </div>
+    <Tangerine size={88} />
+    <p class="four-oh-four-label">404 · Page not found</p>
+    <h1>This page doesn't exist</h1>
+    <p>The rest of the portfolio does.</p>
+    <a class="four-oh-four-home lift" href={`${base}#work`}>See all work</a>
   </section>
 </BaseLayout>

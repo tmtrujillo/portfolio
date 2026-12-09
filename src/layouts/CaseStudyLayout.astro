@@ -35,6 +35,11 @@ const facts = [
   ...(data.outcome ? [{ label: 'Outcome', value: data.outcome }] : []),
 ];
 const isDiagram = tile.image?.endsWith('.svg');
+// Skip the hero card when the body opens with the same image: the body's
+// figure already shows it, with alt text and a caption.
+const heroSource = data.tile?.image ?? data.thumb;
+const leadImage = (entry.body ?? '').split(/^## /m)[0].match(/<img[^>]*\ssrc="([^"]+)"/)?.[1];
+const showHero = Boolean(tile.image) && leadImage !== heroSource;
 ---
 <BaseLayout title={`${data.title} · Taylor Trujillo`} description={data.summary}>
   <div class="case" data-tile={tile.color}>
@@ -48,7 +53,7 @@ const isDiagram = tile.image?.endsWith('.svg');
       <p class="case-summary">{data.summary}</p>
     </header>
 
-    {tile.image && (
+    {showHero && (
       <div class="case-hero" data-device={tile.device}>
         <div class="case-hero-frame">
           {tile.device !== 'phone' && <span class="case-hero-bar" aria-hidden="true"><span></span><span></span><span></span></span>}

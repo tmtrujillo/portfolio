@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SkillPills from '../components/SkillPills.astro';
 ---
-<BaseLayout title="Resume — Taylor Trujillo">
+<BaseLayout title="Resume · Taylor Trujillo">
   <section class="resume-section" data-ta-page="resume">
-    <div class="container">
+    <div class="resume">
       <div class="resume-head fade-in">
         <h1>Resume</h1>
         <a class="resume-download" href={`${import.meta.env.BASE_URL}Taylor_Trujillo_Resume.pdf`} download data-goat="resume-download">Download PDF<span class="sr-only"> of Taylor Trujillo's resume</span></a>
@@ -12,13 +12,13 @@ import SkillPills from '../components/SkillPills.astro';
 
       <h2 class="sr-only">Experience</h2>
       <div class="role-block fade-in">
-        <h3>Senior Content Designer — Product Education</h3>
+        <h3>Senior Content Designer, Product Education</h3>
         <span class="role-company">GoFundMe Pro</span>
         <span class="role-dates">April 2021 – Present · Seattle, WA</span>
 
         <h4>Curriculum development and instructional design</h4>
         <ul>
-          <li>Design and produce Academy courses in Skilljar covering payment features, campaign tools, and platform migrations — shipped <strong>5 courses in a single quarter</strong> for giving season, each with defined learning objectives and completion tracking</li>
+          <li>Design and produce Academy courses in Skilljar covering payment features, campaign tools, and platform migrations; shipped <strong>5 courses in a single quarter</strong> for giving season, each with defined learning objectives and completion tracking</li>
           <li>Create product education video at scale across 21+ production areas including recurring payments, donation forms, live events, and reporting</li>
           <li>Develop in-app learning experiences through Appcues, guiding users through multi-step technical workflows like embeddable form setup and campaign configuration</li>
           <li>Host live webinars on technical setup, such as installing embedded donation forms on WordPress, Squarespace, and Wix sites</li>
@@ -51,7 +51,7 @@ import SkillPills from '../components/SkillPills.astro';
           <li>Created a campaign URL builder with QR code generation using embedded JavaScript, print-size exports, and UTM attribution tracking</li>
         </ul>
 
-        <p class="role-dates" style="text-align: right; margin-top: 1rem;">Progression: Technical Writer I → Technical Writer II → Senior Content Designer</p>
+        <p class="role-progression">Progression: Technical Writer I → Technical Writer II → Senior Content Designer</p>
       </div>
 
       <div class="role-block fade-in">
@@ -76,8 +76,8 @@ import SkillPills from '../components/SkillPills.astro';
 
       <div class="education-block fade-in">
         <h3>Education</h3>
-        <p class="education-item"><strong>Master of Arts in Teaching</strong> — Relay Graduate School of Education, 2019</p>
-        <p class="education-item"><strong>Bachelor of Arts in English and Communications</strong> — Florida State University, 2014</p>
+        <p class="education-item"><strong>Master of Arts in Teaching</strong> · Relay Graduate School of Education, 2019</p>
+        <p class="education-item"><strong>Bachelor of Arts in English and Communications</strong> · Florida State University, 2014</p>
       </div>
 
       <div class="role-block fade-in">

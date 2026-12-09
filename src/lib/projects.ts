@@ -52,34 +52,9 @@ export async function getProjects(): Promise<Project[]> {
   return (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 }
 
-// Case studies for a track: primary fits first, then the rest in site order.
-export function projectsForTrack(projects: Project[], track: Track): Project[] {
-  return projects
-    .filter((p) => p.data.tracks.includes(track))
-    .sort((a, b) => {
-      const primary = Number(b.data.tracks[0] === track) - Number(a.data.tracks[0] === track);
-      return primary || a.data.order - b.data.order;
-    });
-}
-
 // Result labels can end in a footnote marker (*). Cards and tiles drop it.
 const cleanLabel = (label: string) => label.replace(/\*+$/, '');
 const withBase = (base: string, path: string) => `${base}${path.replace(/^\//, '')}`;
-
-// Props for ProjectCard from a case study.
-export function cardProps(p: Project, base: string, { withMetric = true } = {}) {
-  const result = p.data.results?.[0];
-  return {
-    href: `${base}projects/${p.id}/`,
-    title: p.data.cardTitle ?? p.data.title,
-    tag: p.data.tags[0],
-    thumb: p.data.thumb ? withBase(base, p.data.thumb) : undefined,
-    metric: withMetric ? result?.value : undefined,
-    metricLabel: withMetric && result ? cleanLabel(result.label) : undefined,
-    description: withMetric && result ? undefined : p.data.teaser ?? p.data.summary,
-    blurb: p.data.cardBlurb,
-  };
-}
 
 // Props for CaseTile from a case study. `color` is undefined for case studies
 // without a `tile`; the home page decides what to do with those.

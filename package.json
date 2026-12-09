@@ -15,9 +15,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^6.3.11",
     "@astrojs/mdx": "^4.3.14",
-    "@iconify-json/lucide": "^1.2.149",
-    "astro": "^5.18.2",
-    "astro-icon": "^1.2.0"
+    "astro": "^5.18.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
