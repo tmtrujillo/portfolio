@@ -11,7 +11,7 @@ platform: Claude, Skilljar, Appcues, Google Drive
 timeline: "2026"
 order: 7
 featured: false
-cardTitle: Editorial standards
+cardTitle: "Style rules for people and AI"
 thumb: /images/editorial-standards/one-rule-three-readers.svg
 teaser: Review feedback turned into rules a person, an AI, and a script can each check.
 tracks:

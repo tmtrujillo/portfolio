@@ -7,7 +7,7 @@ platform: "Skilljar, Wistia, Appcues"
 timeline: "2024"
 order: 5
 featured: false
-cardTitle: "Scaled onboarding"
+cardTitle: "Onboarding new nonprofits"
 thumb: /images/onboarding-time-to-value/new-admin-home.webp
 cardBlurb: "New nonprofits were stalling before their first donation. I built one guided path that tied Academy courses, short videos, in-app prompts and emails to a single milestone."
 teaser: "New orgs reaching our success milestone rose from ~40% to 75%."

@@ -7,7 +7,7 @@ platform: "Help Center, developer portal"
 timeline: "Second half of 2025"
 order: 10
 featured: false
-cardTitle: "Developer documentation"
+cardTitle: "Docs for developers"
 teaser: "Webhooks guide, API docs, and payments docs for GoFundMe Pay, which runs on Stripe."
 tracks: ["enablement", "content"]
 skills: ["api", "documentation"]

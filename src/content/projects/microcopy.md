@@ -7,7 +7,7 @@ platform: "Campaign Studio"
 timeline: "2023"
 order: 11
 featured: false
-cardTitle: "Microcopy"
+cardTitle: "Clearer settings copy"
 teaser: "Of 100+ pieces of beta feedback on the campaign builder, none were about the settings copy."
 tracks: ["content"]
 skills: ["ux-writing", "accessibility", "style-guides"]

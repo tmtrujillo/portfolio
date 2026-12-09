@@ -7,7 +7,7 @@ platform: "Appcues, Skilljar, Wistia"
 timeline: "2024"
 order: 9
 featured: false
-cardTitle: "Intelligent Ask Amounts adoption"
+cardTitle: "Suggested donation amounts"
 thumb: /images/iaa-adoption/iaa-adoption.svg
 teaser: "From ~20% to 75%+ of eligible campaigns in one year, after our own message data showed a better path."
 tracks: ["enablement", "content"]

@@ -11,7 +11,7 @@ platform: Skilljar, Wistia, Figma
 timeline: "2026"
 order: 8
 featured: false
-cardTitle: An Academy people finish
+cardTitle: "Online courses people finish"
 thumb: /images/academy-redesign/academy-home.webp
 teaser: Short courses finish ~2x as often; task videos hold viewers for half or more of their runtime.
 tracks:

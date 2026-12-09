@@ -19,7 +19,7 @@ interface TrackInfo {
 // Keys in filter order. A key missing from TRACKS fails the type check.
 export const TRACK_INFO: Record<Track, TrackInfo> = {
   build: {
-    label: 'Design + build',
+    label: 'Design',
     long: 'Design and build',
     // DRAFT: Taylor to approve the heading and intro.
     heading: 'Product experiences I designed and built',
@@ -55,6 +55,10 @@ export async function getProjects(): Promise<Project[]> {
 
 // Result labels can end in a footnote marker (*). Cards and tiles drop it.
 const cleanLabel = (label: string) => label.replace(/\*+$/, '');
+// A result as one line: "20% → 75%+ of eligible campaigns…". When the label is
+// already a full sentence (it starts with a capital), it stands on its own.
+const resultLine = (r: { value: string; label: string }) =>
+  /^[A-Z]/.test(r.label) ? cleanLabel(r.label) : `${r.value} ${cleanLabel(r.label)}`;
 const withBase = (base: string, path: string) => `${base}${path.replace(/^\//, '')}`;
 
 // Props for CaseTile from a case study. `color` is undefined for case studies
@@ -73,8 +77,8 @@ export function tileProps(p: Project, base: string) {
     // The image's size, so the tile and hero reserve its space before it loads.
     width: size?.width,
     height: size?.height,
-    stat: tile?.stat ?? (first ? `${first.value} ${cleanLabel(first.label)}` : undefined),
-    highlights: results.slice(0, 3).map((r) => `${r.value} ${cleanLabel(r.label)}`),
+    stat: tile?.stat ?? (first ? resultLine(first) : undefined),
+    highlights: results.slice(0, 3).map(resultLine),
     tracks: tracks.map((t) => ({ id: t, label: TRACK_INFO[t].label })),
   };
 }
