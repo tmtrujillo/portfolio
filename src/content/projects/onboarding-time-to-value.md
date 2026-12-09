@@ -32,9 +32,9 @@ links:
     source: "Help Center"
 eyebrow: "Onboarding · New nonprofit admins"
 context: |
-  New nonprofits had to set up payments, build a first campaign and share their page before they could raise anything. One-to-one onboarding didn't scale, and self-serve help was scattered.
+  New nonprofits had to set up payments, build a first campaign, and share their page before they could raise anything. One-to-one onboarding didn't scale, and self-serve help was scattered, so many organizations stalled before their first donations.
 
-  Many organizations stalled before their first donations. My task was to build onboarding that worked without a person on every call.
+  I designed and built the scaled onboarding program on the Academy: the learner paths, the video lessons, and the supporting in-app guidance.
 outcome: "The share of new organizations reaching the success milestone rose from about 40% to 75%"
 tile:
   color: lavender
@@ -46,14 +46,6 @@ tile:
   <img src="/images/onboarding-time-to-value/onboarding-paths.svg" alt="Getting Started path with two routes, new account or joining a team, leading to payments, first campaign, and first donations">
   <figcaption>New admins and invited teammates start in different places, so the path splits early and rejoins at payments.</figcaption>
 </figure>
-
-## My role
-
-I designed and built the scaled onboarding program on the Academy: the learner paths, the video lessons, and the supporting in-app guidance.
-
-## The problem
-
-New nonprofits had to set up payments, build a first campaign, and share their page before they could raise anything. One-to-one onboarding didn't scale, and self-serve help was scattered, so many organizations stalled before their first donations.
 
 ## What I did
 

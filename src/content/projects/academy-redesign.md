@@ -45,9 +45,9 @@ links:
     source: Wistia
 eyebrow: "Learning platform · Nonprofit admins"
 context: |
-  The Academy was organized by internal product area, so nonprofits had to know which product to look under before they could find help. Some courses ran long.
+  The Academy was organized by internal product area, so nonprofits had to know which product to look under before they could find help. Courses sometimes ran long, and success was measured by enrollments and completion rather than product success.
 
-  Success was measured by enrollments and completion, not by whether people succeeded in the product. I run the Academy's front end and published every course released in 2026.
+  I run the Academy's front end, and I edited and published every course released in 2026, including those drafted by our broader team. I was involved in scripting, filming, and editing every product video except for our live trainings.
 outcome: "Academy sessions rose about a third in 2026"
 tile:
   color: rose
@@ -59,14 +59,6 @@ tile:
   <img src="/images/academy-redesign/academy-home.webp" alt="Academy home page showing courses grouped by customer task: giving season, get started, donation forms, marketing, integrations, peer-to-peer, and events">
   <figcaption>Admins start from the job they need to do, not the product they'd have to know to look under.</figcaption>
 </figure>
-
-## My role
-
-I run the Academy's front end, and I edited and published every course released in 2026, including those drafted by our broader team. I was involved in scripting, filming, and editing every product video except for our live trainings.
-
-## The problem
-
-The Academy was organized by internal product area, so nonprofits had to know which product to look under before they could find help. Courses sometimes ran long, and success was measured by enrollments and completion rather than product success.
 
 ## What I did
 
@@ -136,7 +128,6 @@ My newest how-to, on saved templates and linked campaigns, shows the process. Th
 | A summer 2026 series of short Live Events courses has a 75% completion rate                                                    | The short format works in practice        |
 | Quick how-to videos are watched about 50–80% through on average; our newest videos match instructional-video benchmarks (about 74%) | Task-first video holds attention          |
 | How-tos made since spring trend higher than earlier ones                                                                            | The craft improved over the year          |
-
 
 <figure class="case-figure">
   <img src="/images/academy-redesign/academy-completion-by-length.svg" alt="Bar chart: completion by course length, highest for 2 to 3 lesson courses at about 56%">

@@ -9,6 +9,7 @@
 // The article keeps data-case-* so the guide follows along by section.
 import BaseLayout from './BaseLayout.astro';
 import { homeTiles, nextProject, type Project } from '../lib/projects';
+import { renderContext } from '../lib/markdown';
 import '../styles/case.css';
 
 interface Props {
@@ -26,7 +27,8 @@ const tile = tiles.find((t) => t.id === entry.id)!;
 const next = nextProject(projects, entry);
 const nextTile = next && tiles.find((t) => t.id === next.id);
 
-const contextParagraphs = (data.context ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+// The context is Markdown: paragraphs, lists and links.
+const contextHtml = data.context ? await renderContext(data.context) : '';
 const facts = [
   { label: 'My role', value: data.role },
   { label: 'Timeline', value: data.timeline },
@@ -57,7 +59,7 @@ const isDiagram = tile.image?.endsWith('.svg');
     )}
 
     <article class="case-content" data-case-slug={entry.id} data-case-title={data.cardTitle ?? data.title} data-case-track={data.tracks[0]}>
-      <section class:list={['case-context', { 'case-context--facts-only': contextParagraphs.length === 0 }]} aria-label={contextParagraphs.length ? undefined : 'About this project'} aria-labelledby={contextParagraphs.length ? 'case-context-title' : undefined}>
+      <section class:list={['case-context', { 'case-context--facts-only': !contextHtml }]} aria-label={contextHtml ? undefined : 'About this project'} aria-labelledby={contextHtml ? 'case-context-title' : undefined}>
         <dl class="case-facts">
           {facts.map((f) => (
             <div>
@@ -66,10 +68,10 @@ const isDiagram = tile.image?.endsWith('.svg');
             </div>
           ))}
         </dl>
-        {contextParagraphs.length > 0 && (
+        {contextHtml && (
           <div class="case-context-text">
             <h2 id="case-context-title">Context</h2>
-            {contextParagraphs.map((p) => <p>{p}</p>)}
+            <Fragment set:html={contextHtml} />
           </div>
         )}
       </section>

@@ -40,7 +40,8 @@ export const GET: APIRoute = async () => {
       tracks: entry.data.tracks,
       skills: entry.data.skills,
       results: entry.data.results ?? [],
-      body: [toPlainText(entry.body ?? ''), chartText(entry.data.chart)].filter(Boolean).join('\n\n'),
+      // The context holds the problem and my role, so it leads the body.
+      body: [entry.data.context?.trim(), toPlainText(entry.body ?? ''), chartText(entry.data.chart)].filter(Boolean).join('\n\n'),
     }));
 
   return new Response(

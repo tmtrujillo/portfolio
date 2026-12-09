@@ -34,9 +34,13 @@ results:
     label: in-app guide drafts since April 2026
 eyebrow: "Content operations · AI"
 context: |
-  A small team supported courses, in-app guides and videos for a growing product. A course could take six weeks or more from intake to publish.
+  A small team supported courses, in-app guides, and videos for a growing product. A course could take six weeks or more from intake to publish.
 
-  We already drafted with AI, and our style rules were written down. Reviews still caught the same mechanical errors on almost every course.
+  We were already drafting with AI, and our style rules were detailed and written down. Reviews still caught the same mechanical errors on almost every course. Every round spent on formatting was a round we didn't spend on accuracy and teaching.
+
+  I designed and built three content pipelines in Claude: one for courses, one for in-app guides, and one that reads questions from the field. I packaged the course pipeline as plugins my team installs.
+
+  Teammates use the same process to draft their own courses. I pull their drafts from our shared Drive, edit them, and publish. I own the standards the pipelines enforce, and I decide which new rules reach the whole team.
 outcome: "Course turnaround dropped from 6+ weeks to 3 or fewer"
 tile:
   color: sky
@@ -48,18 +52,6 @@ tile:
   <img src="/images/ai-content-pipelines/ai-pipeline.svg" alt="Course pipeline in nine steps: intake, research, outline, rigor check, draft, shared review, QA, formatting, and lessons learned. A person approves each step before the next one runs. An arrow from lessons learned loops back to the drafting rules.">
   <figcaption>Every step stops for a person to approve. The last step feeds approved rules back into the first draft of the next course.</figcaption>
 </figure>
-
-## My role
-
-I designed and built three content pipelines in Claude: one for courses, one for in-app guides, and one that reads questions from the field. I packaged the course pipeline as plugins my team installs.
-
-Teammates use the same process to draft their own courses. I pull their drafts from our shared Drive, edit them, and publish. I own the standards the pipelines enforce, and I decide which new rules reach the whole team.
-
-## The problem
-
-A small team supported courses, in-app guides, and videos for a growing product. A course could take six weeks or more from intake to publish.
-
-We were already drafting with AI, and our style rules were detailed and written down. Reviews still caught the same mechanical errors on almost every course. Every round spent on formatting was a round we didn't spend on accuracy and teaching.
 
 ## What I did
 

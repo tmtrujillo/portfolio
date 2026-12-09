@@ -26,9 +26,20 @@ skills:
   - ai
 eyebrow: "Content standards · People and AI"
 context: |
-  We had style guidance, but it failed in three ways. Soft rules didn't hold, AI drafts carried their own habits, and claims drifted from their sources.
+  We had style guidance. It failed in three ways.
 
-  I write and maintain the standards our customer education content follows, and I edit and publish the team's courses.
+  - **Soft rules didn't hold.** In a review of nine courses, bold lines stood in for headings in six, and em dashes appeared in five. Both rules were already written down.
+  - **AI drafts carried their own habits.** Readers spot machine-written phrasing quickly. Once they do, they trust the rest of the message less.
+  - **Claims drifted from their sources.** A course revision failed QA with eight accuracy failures. Each one was a claim taken from internal planning material instead of a product source.
+
+  I write and maintain the standards our customer education content follows:
+
+  - The writing contract for Academy courses, which applies GoFundMe Pro's brand voice to lessons
+  - Copy rules for in-app guides
+  - A writing guide for messages to leadership
+  - Message spines that set the approved terms and claims for a launch
+
+  I guided a team of four content creators who produced written and multimedia content for onboarding and product adoption. I also edit and publish the team's courses, so I see where the standards hold and where they fail.
 tile:
   color: butter
   device: browser
@@ -38,25 +49,6 @@ tile:
   <img src="/images/editorial-standards/one-rule-three-readers.svg" alt="One rule, no em dashes, shown in three forms. For people: a line in the pre-send checklist. For AI: a hard rule in the instructions file. For drafts: a lint error with a suggested fix.">
   <figcaption>Each standard is written once and delivered three ways, so it holds whether a person or an AI wrote the first draft.</figcaption>
 </figure>
-
-## My role
-
-I write and maintain the standards our customer education content follows:
-
-- The writing contract for Academy courses, which applies GoFundMe Pro's brand voice to lessons
-- Copy rules for in-app guides
-- A writing guide for messages to leadership
-- Message spines that set the approved terms and claims for a launch
-
-I guided a team of four content creators who produced written and multimedia content for onboarding and product adoption. I also edit and publish the team's courses, so I see where the standards hold and where they fail.
-
-## The problem
-
-We had style guidance. It failed in three ways.
-
-- **Soft rules didn't hold.** In a review of nine courses, bold lines stood in for headings in six, and em dashes appeared in five. Both rules were already written down.
-- **AI drafts carried their own habits.** Readers spot machine-written phrasing quickly. Once they do, they trust the rest of the message less.
-- **Claims drifted from their sources.** A course revision failed QA with eight accuracy failures. Each one was a claim taken from internal planning material instead of a product source.
 
 ## What I did
 

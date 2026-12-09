@@ -20,29 +20,21 @@ results:
     label: "for beta docs, sign-up links, expected timelines, and release notes"
 eyebrow: "Beta documentation · Docs as code"
 context: |
-  Product marketing managers wrote beta docs in Google Docs shared directly with customers. Nobody could find them, support often didn't have them, and Content Design came in too late.
+  Product marketing managers wrote the documentation for their own features. Each one lived in a Google Doc shared directly with customers.
 
-  We evaluated a docs-as-code approach for beta features, and I built the help center.
+  - **Nobody could find it.** The docs were spread out, so they were hard to track.
+  - **Support worked without it.** Our customer growth and support teams often didn't have access, or didn't know a doc existed. They couldn't answer customer questions well.
+  - **Content Design came in too late.** Requests for official docs arrived close to release. That left too little time for review and feedback from subject matter experts.
+
+  We were also paying for a content management system that underperformed and that few people used.
+
+  We evaluated a docs-as-code approach for features in open and closed beta, and I built the help center. Content Design used it to draft, review, and publish beta documentation.
 outcome: "By Q4 2023, every new feature was documented as part of its release"
 tile:
   color: sky
   device: browser
   stat: "All new features documented at release"
 ---
-
-## My role
-
-We evaluated a docs-as-code approach for features in open and closed beta, and I built the help center. Content Design used it to draft, review, and publish beta documentation.
-
-## The problem
-
-Product marketing managers wrote the documentation for their own features. Each one lived in a Google Doc shared directly with customers.
-
-- **Nobody could find it.** The docs were spread out, so they were hard to track.
-- **Support worked without it.** Our customer growth and support teams often didn't have access, or didn't know a doc existed. They couldn't answer customer questions well.
-- **Content Design came in too late.** Requests for official docs arrived close to release. That left too little time for review and feedback from subject matter experts.
-
-We were also paying for a content management system that underperformed and that few people used.
 
 ## What I did
 

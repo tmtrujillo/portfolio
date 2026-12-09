@@ -20,21 +20,13 @@ links:
     source: "Developer docs"
 eyebrow: "Developer docs · Integration partners"
 context: |
-  Integration partners and nonprofit developers needed to keep their own systems in sync with donations as they happened. Polling the API was slow and wasteful.
+  Integration partners and nonprofit developers needed to keep their own systems, such as CRMs and reporting tools, in sync with donations as they happened. Polling the API for changes was slow and wasteful, and a webhook integration has failure modes that a first-time integrator doesn't see coming.
 
-  A webhook integration has failure modes that a first-time integrator doesn't see coming. I wrote the guide that walks them through it.
+  I wrote and maintain developer-facing documentation for GoFundMe Pro: the [webhooks guide](https://prosupport.gofundme.com/hc/en-us/articles/41221411214619-Using-webhooks), pages in the [developer docs](https://developers.gofundme.com/pro/docs), and the payments documentation for GoFundMe Pay, which runs on Stripe.
 tile:
   color: peach
   device: browser
 ---
-
-## My role
-
-I wrote and maintain developer-facing documentation for GoFundMe Pro: the [webhooks guide](https://prosupport.gofundme.com/hc/en-us/articles/41221411214619-Using-webhooks), pages in the [developer docs](https://developers.gofundme.com/pro/docs), and the payments documentation for GoFundMe Pay, which runs on Stripe.
-
-## The problem
-
-Integration partners and nonprofit developers needed to keep their own systems, such as CRMs and reporting tools, in sync with donations as they happened. Polling the API for changes was slow and wasteful, and a webhook integration has failure modes that a first-time integrator doesn't see coming.
 
 ## What I did
 

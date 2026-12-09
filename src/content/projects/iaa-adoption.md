@@ -25,9 +25,13 @@ links:
     source: "Help Center"
 eyebrow: "Product adoption · Fundraising feature"
 context: |
-  Intelligent Ask Amounts uses machine learning to suggest a gift amount to each donor. It helps campaigns raise more, but only about 20% of eligible campaigns used it.
+  Intelligent Ask Amounts uses machine learning to suggest a personalized gift amount to each donor. It helps campaigns raise more, but only about 20% of eligible campaigns used it.
 
-  Some admins didn't know it existed. Others didn't trust an automated ask on their donation form. I led the adoption effort for a year.
+  Admins had two reasons. Some didn't know it existed. Others didn't trust an automated ask on their donation form.
+
+  I led the adoption effort for the feature for one year. I wrote, built, and launched every experience in it: the Academy content, the in-app prompts, and the announcements as the feature expanded.
+
+  I also tracked what those messages did. I presented the findings to the product manager and the product marketing manager, and I pitched the change that worked.
 outcome: "Adoption rose from 20% to over 75% of eligible campaigns, and it became the default"
 tile:
   color: mint
@@ -39,18 +43,6 @@ tile:
   <img src="/images/iaa-adoption/iaa-adoption.svg" alt="Bar chart: about 20% of eligible campaigns used the feature at the start, over 75% a year later">
   <figcaption>Adoption roughly quadrupled over a year of announcements, in-app prompts, and making it the default.</figcaption>
 </figure>
-
-## My role
-
-I led the adoption effort for the feature for one year. I wrote, built, and launched every experience in it: the Academy content, the in-app prompts, and the announcements as the feature expanded.
-
-I also tracked what those messages did. I presented the findings to the product manager and the product marketing manager, and I pitched the change that worked.
-
-## The problem
-
-The feature uses machine learning to suggest a personalized gift amount to each donor. It helps campaigns raise more, but only about 20% of eligible campaigns used it.
-
-Admins had two reasons. Some didn't know it existed. Others didn't trust an automated ask on their donation form.
 
 ## What I did
 

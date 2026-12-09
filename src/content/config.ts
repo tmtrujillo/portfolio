@@ -62,8 +62,8 @@ const projects = defineCollection({
     // --- Case study opening ---
     // Small label above the title: a plain description, no product names.
     eyebrow: z.string().optional(),
-    // One or two short paragraphs on the problem and the ask. Separate
-    // paragraphs with a blank line.
+    // The problem and my part in it, shown beside the facts list. Markdown:
+    // separate paragraphs with a blank line; lists and links work.
     context: z.string().optional(),
     // One plain sentence for the Outcome row.
     outcome: z.string().optional(),

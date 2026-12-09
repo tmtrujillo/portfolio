@@ -18,27 +18,19 @@ results:
     label: "about the settings section"
 eyebrow: "Product copy · Campaign builder"
 context: |
-  The first draft of the settings copy in our new campaign builder broke the style guide, was wordy, and repeated itself in its subheadings.
+  The first draft of the settings copy had three problems.
 
-  I revised it from the feature's first draft.
+  - **It didn't follow the style guide.** Some terms and phrases broke our standards, so the language was inconsistent.
+  - **It was wordy.** Extra words gave admins more to read before they could act.
+  - **Subheadings repeated each other.** Many said the same thing twice and added clutter.
+
+  I revised the product copy for the settings in our new campaign builder. I worked from the feature's first draft.
 outcome: "No beta feedback about the settings, out of 100+ pieces"
 tile:
   color: lavender
   device: browser
   stat: "0 of 100+ beta notes on settings"
 ---
-
-## My role
-
-I revised the product copy for the settings in our new campaign builder. I worked from the feature's first draft.
-
-## The problem
-
-The first draft of the settings copy had three problems.
-
-- **It didn't follow the style guide.** Some terms and phrases broke our standards, so the language was inconsistent.
-- **It was wordy.** Extra words gave admins more to read before they could act.
-- **Subheadings repeated each other.** Many said the same thing twice and added clutter.
 
 ## What I did
 
