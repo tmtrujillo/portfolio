@@ -49,6 +49,7 @@ export function cardProps(p: Project, base: string, { withMetric = true } = {}) 
     metric: withMetric ? result?.value : undefined,
     metricLabel: withMetric ? result?.label.replace(/\*+$/, '') : undefined,
     description: withMetric && result ? undefined : p.data.teaser ?? p.data.summary,
+    blurb: p.data.cardBlurb,
   };
 }
 

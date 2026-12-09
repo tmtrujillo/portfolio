@@ -407,6 +407,47 @@ code {
 
 .project-card:hover .card-arrow { transform: translateX(4px); }
 
+.project-card .card-blurb {
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+
+.project-card .card-result {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e4e0d5;
+}
+
+.card-result strong {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--deep-teal);
+  margin-right: 0.25rem;
+}
+
+/* More work: one quiet line of links under the featured projects. */
+.more-work {
+  margin: 2rem 0 0;
+  color: #4a5d61;
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+.more-work a {
+  color: var(--deep-teal);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.more-work a + a::before {
+  content: '·';
+  display: inline-block;
+  margin: 0 0.55rem;
+  color: #8a9a9d;
+  text-decoration: none;
+  font-weight: 400;
+}
+
 /* Foundation projects: quieter tiles, two across so titles stay on one line */
 .tile-grid {
   display: grid;
@@ -857,7 +898,8 @@ code {
    Responsive
    ========================================================================== */
 @media (max-width: 900px) {
-  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Three cards don't split evenly into two columns, so stack them. */
+  .projects-grid { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
   .hero-grid { grid-template-columns: 1fr; }
 }
 

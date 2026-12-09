@@ -1,6 +1,7 @@
 ---
-// A case study card: what it is, then the headline result. Cards without a
-// metric show a one-line description instead.
+// A case study card: what it is, then the headline result. With a blurb, the
+// card leads with what the project was and shows the result as one quiet line.
+// Cards without a metric show a one-line description instead.
 interface Props {
   href: string;
   title: string;
@@ -8,18 +9,22 @@ interface Props {
   metric?: string;
   metricLabel?: string;
   description?: string;
+  /** One or two sentences on what the project was. Leads the card when set. */
+  blurb?: string;
   /** Decorative preview of the work. The card's text already says what it is. */
   thumb?: string;
 }
 
-const { href, title, tag, metric, metricLabel, description, thumb } = Astro.props;
+const { href, title, tag, metric, metricLabel, description, thumb, blurb } = Astro.props;
 ---
 <a class:list={['project-card', { 'project-card--thumb': thumb }]} href={href}>
   {thumb && <span class="card-thumb"><img src={thumb} alt="" loading="lazy" decoding="async" width="640" height="360" /></span>}
   {tag && <span class="card-tag">{tag}</span>}
   <h3>{title}</h3>
-  {metric && <span class="card-metric">{metric}</span>}
-  {metricLabel && <span class="card-metric-label">{metricLabel}</span>}
+  {blurb && <p class="card-blurb">{blurb}</p>}
+  {blurb && metric && <p class="card-result"><strong>{metric}</strong> {metricLabel}</p>}
+  {!blurb && metric && <span class="card-metric">{metric}</span>}
+  {!blurb && metricLabel && <span class="card-metric-label">{metricLabel}</span>}
   {description && <p>{description}</p>}
   <span class="card-link-text">View case study <span class="card-arrow" aria-hidden="true">→</span></span>
 </a>

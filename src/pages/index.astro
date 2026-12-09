@@ -11,7 +11,10 @@ const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', imp
 const base = import.meta.env.BASE_URL;
 const projects = await getProjects();
 const featured = projects.filter((p) => p.data.featured);
-const foundation = projects.filter((p) => !p.data.featured);
+// More work: newer pieces get a quiet link on the home page. The older ones
+// stay live for TA and the track pages.
+const MORE_WORK = ['ai-content-pipelines', 'academy-redesign', 'iaa-adoption', 'editorial-standards', 'developer-docs'];
+const moreWork = MORE_WORK.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
 const stagger = (i: number) => `fade-in stagger-${(i % 3) + 1}`;
 ---
 <BaseLayout title="Taylor Trujillo — Product Education & Curriculum Design" taHero>
@@ -27,7 +30,7 @@ const stagger = (i: number) => `fade-in stagger-${(i % 3) + 1}`;
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-label">Featured Projects</span>
-        <h2 class="section-title">Selected outcomes</h2>
+        <h2 class="section-title">Education built into the product</h2>
       </div>
       <div class="projects-grid">
         {featured.map((p, i) => (
@@ -36,23 +39,9 @@ const stagger = (i: number) => `fade-in stagger-${(i % 3) + 1}`;
           </div>
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="projects-section">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-label">More Work</span>
-        <h2 class="section-title">Standards, docs and product copy</h2>
-      </div>
-      <div class="tile-grid">
-        {foundation.map((p, i) => (
-          <a class={`project-tile ${stagger(i)}`} href={`${base}projects/${p.id}/`}>
-            <span class="project-tile-title">{p.data.cardTitle ?? p.data.title}</span>
-            <span class="project-tile-text">{p.data.teaser ?? p.data.summary}</span>
-          </a>
-        ))}
-      </div>
+      <p class="more-work fade-in">More work: {moreWork.map((p) => (
+        <a href={`${base}projects/${p.id}/`}>{p.data.cardTitle ?? p.data.title}</a>
+      ))}</p>
     </div>
   </section>
 
@@ -63,9 +52,9 @@ const stagger = (i: number) => `fade-in stagger-${(i % 3) + 1}`;
         <div class="about-text">
           <span class="section-label">Before tech</span>
           <h2 id="about-title" class="section-title">I taught first</h2>
-          <p>I taught history in Brooklyn, to more than 90 students a day. Frequent assessments told me what had landed, and I changed the next lesson to match.</p>
-          <p>I also wrote lesson plans used across 50 schools. When classes moved online, I built a template that cut the time to write a lesson from four hours to 90 minutes.</p>
-          <p>I work the same way now. I start from what someone needs to do, keep the lesson as small as the task, and check whether they could do it afterward.</p>
+          <p>I started out teaching history in Brooklyn and writing lesson plans for other teachers. I moved into software because I wanted to be closer to technology and keep learning. I still teach myself something new for almost every project.</p>
+          <p>Teaching still shapes how I work. I start from what someone needs to do, keep the lesson as small as the task, and check whether they could do it afterward.</p>
+          <p>I'm still a history person, too. Most of my free time goes to reading, watching and listening to things from the past.</p>
           <p class="about-links"><a href={`${base}resume/`}>Read my resume</a> <a href="mailto:hello@taylortrujillo.me">Email me</a></p>
         </div>
       </div>

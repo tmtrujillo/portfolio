@@ -10,7 +10,7 @@ role: Senior Content Designer — Academy editor, publisher, and video producer
 platform: Skilljar, Wistia, Figma
 timeline: "2026"
 order: 5
-featured: true
+featured: false
 cardTitle: An Academy people finish
 thumb: /images/academy-redesign/academy-home.webp
 teaser: Short courses finish ~2x as often; task videos hold viewers for half or more of their runtime.

@@ -10,7 +10,7 @@ role: Senior Content Designer — designer, builder, editor, and publisher
 platform: Claude, Skilljar, Highspot, Appcues, Figma, Google Drive
 timeline: "2026"
 order: 6
-featured: true
+featured: false
 cardTitle: AI content pipelines
 thumb: /images/ai-content-pipelines/rule-to-check.svg
 teaser: Course turnaround from 6+ weeks to 3 or fewer, with a person approving every step.

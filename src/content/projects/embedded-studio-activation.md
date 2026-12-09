@@ -9,6 +9,7 @@ order: 1
 featured: true
 cardTitle: "Embedded form activation"
 thumb: /images/embedded-studio-activation/install-page-after.webp
+cardBlurb: "Nonprofits were creating donation forms for their websites, then stalling at the code. I built install help into the product, with video and Academy courses behind it."
 teaser: "~2x more orgs started taking donations after in-app, video, and Academy install guidance."
 tracks: ["enablement", "content"]
 skills: ["in-app", "video", "lms", "adoption", "documentation", "measurement"]

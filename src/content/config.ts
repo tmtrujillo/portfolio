@@ -30,6 +30,8 @@ const projects = defineCollection({
     // Card thumbnail: a path under public/, e.g. /images/<slug>/<file>.webp.
     thumb: z.string().optional(),
     teaser: z.string().optional(),
+    // Home page card: one or two plain sentences on what the project was.
+    cardBlurb: z.string().optional(),
     tracks: z.array(z.enum(TRACKS)).min(1),
     skills: z.array(z.enum(SKILLS)).default([]),
     results: z

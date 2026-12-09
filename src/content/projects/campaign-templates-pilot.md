@@ -9,12 +9,13 @@ order: 2
 featured: true
 cardTitle: "Campaign templates pilot"
 thumb: /images/campaign-templates-pilot/template-picker.webp
+cardBlurb: "Before any code was written, I ran a hands-on pilot of campaign templates with about 200 nonprofits. The results convinced Product to build templates into the platform."
 teaser: "A hands-on pilot with ~200 orgs cut time to an active campaign by 50%+ and got templates built."
 tracks: ["enablement", "ai"]
 skills: ["pilots", "adoption", "onboarding", "cross-functional", "measurement"]
 results:
   - value: "50%+"
-    label: "faster to an active campaign — under a week"
+    label: "faster to an active campaign, in under a week"
   - value: "~200"
     label: "organizations in a 3-month pilot"
   - value: "Built"
