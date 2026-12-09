@@ -1,0 +1,350 @@
+/* ==========================================================================
+   Home and /for/ pages: intro, filter pills, case study tiles, about.
+   ========================================================================== */
+
+.home {
+  padding: var(--space-6) var(--gutter) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* --- Intro -------------------------------------------------------------- */
+.home-intro {
+  max-width: var(--width-intro);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+.home-intro h1 {
+  font-size: 2.25rem; /* 36px */
+  font-weight: var(--weight-bold);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+.home-role {
+  font-size: 1.125rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  color: var(--outline);
+}
+.home-line {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.home-proof {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+  color: var(--text-proof);
+}
+
+/* "Viewing as: Content · See all work" on /for/ pages. */
+.home-viewing {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+.home-viewing strong { color: var(--text-primary); font-weight: var(--weight-semibold); }
+.home-viewing a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.home-viewing a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+
+/* --- Filter pills --------------------------------------------------------- */
+.work {
+  width: 100%;
+  max-width: var(--width-grid);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.filter-pills {
+  align-self: center;
+  max-width: 100%;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-neutral);
+  /* On phones the row scrolls sideways instead of wrapping. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter-pills::-webkit-scrollbar { display: none; }
+
+.filter-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease), box-shadow var(--ease);
+}
+.filter-pill:hover { color: var(--text-primary); }
+.filter-pill[aria-pressed='true'],
+.filter-pill[aria-current='page'] {
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(42, 26, 12, 0.10);
+}
+/* The focus ring sits inside, so the scrolling row doesn't clip it. */
+.filter-pill:focus-visible { outline-offset: -3px; }
+
+/* --- Tile grid ------------------------------------------------------------ */
+.case-grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: 100%;
+  /* One column until two fit; capped so a lone tile never fills a tablet. */
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.case-tile-item[hidden] { display: none; }
+
+.case-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-tile);
+  background: var(--tile-bg);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text-primary);
+  /* Shared by the device's size and position below. */
+  --device-top: 30%;
+  --device-width: 80%;
+  --phone-top: 20%;
+  --phone-height: 66%;
+  --tilt-deg: 3deg;
+}
+.case-tile:hover { color: var(--text-primary); }
+.case-tile:focus-visible { outline-offset: 4px; }
+
+.case-tile-title {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  max-width: calc(100% - 36px);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(42, 26, 12, 0.08);
+  font-size: 1rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--text-primary);
+}
+
+/* The device: a browser window or a phone, tilted a little. */
+.case-tile-device {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) rotate(calc(var(--tilt) * var(--tilt-deg)));
+  box-shadow: var(--shadow-device);
+  overflow: hidden;
+}
+[data-device='browser'] .case-tile-device {
+  top: var(--device-top);
+  width: var(--device-width);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.case-tile-bar {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  background: var(--hairline);
+}
+.case-tile-bar span { width: 7px; height: 7px; border-radius: 50%; }
+.case-tile-bar span:nth-child(1) { background: #E2A07A; }
+.case-tile-bar span:nth-child(2) { background: #E9CB7E; }
+.case-tile-bar span:nth-child(3) { background: #9CC79A; }
+.case-tile-screen { display: block; }
+[data-device='browser'] .case-tile-screen { aspect-ratio: 16 / 10; }
+.case-tile-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  background: var(--surface);
+}
+
+[data-device='phone'] .case-tile-device {
+  top: var(--phone-top);
+  height: var(--phone-height);
+  aspect-ratio: 9 / 19;
+  padding: 7px;
+  border-radius: 30px;
+  background: var(--text-primary);
+  --tilt-deg: 5deg;
+}
+[data-device='phone'] .case-tile-screen { height: 100%; border-radius: 23px; overflow: hidden; }
+
+.case-tile-screen img.is-diagram { object-fit: contain; object-position: center; padding: 6%; }
+
+/* No screenshot yet: a quiet stand-in in the tile's pale tint. */
+.case-tile-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 14%;
+  background: var(--tile-panel);
+}
+.case-tile-empty span { height: 8px; border-radius: 4px; background: var(--tile-bg); }
+.case-tile-empty span:nth-child(2) { width: 80%; }
+.case-tile-empty span:nth-child(3) { width: 60%; }
+
+/* The stat badge: one line at rest, so it never covers the device. */
+.case-tile-badge {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  max-width: calc(100% - 36px);
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: var(--tile-dark);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  transition: max-width 0.25s ease;
+}
+.case-tile-stat {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.case-tile-more {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-weight: var(--weight-regular);
+  transition: max-height 0.3s ease, opacity 0.2s ease, margin 0.3s ease;
+}
+.case-tile-more ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.case-tile-more li { display: flex; gap: 8px; align-items: flex-start; }
+.case-tile-more svg { flex-shrink: 0; margin-top: 3px; }
+.case-tile-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; color: inherit; }
+.case-tile-tags span {
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+}
+
+/* Open: on hover with a mouse, or keyboard focus anywhere. The open badge is
+   a solid overlay and may cover the device. */
+.case-tile:focus-visible .case-tile-badge { max-width: min(340px, calc(100% - 36px)); }
+.case-tile:focus-visible .case-tile-stat { white-space: normal; }
+.case-tile:focus-visible .case-tile-more { max-height: 260px; opacity: 1; margin-top: 10px; }
+@media (hover: hover) and (pointer: fine) {
+  .case-tile:hover .case-tile-badge { max-width: min(340px, calc(100% - 36px)); }
+  .case-tile:hover .case-tile-stat { white-space: normal; }
+  .case-tile:hover .case-tile-more { max-height: 260px; opacity: 1; margin-top: 10px; }
+}
+
+/* Touch screens: no hover, so one highlight sits under the tile. */
+.case-tile-touch { display: none; }
+@media (hover: none) {
+  .case-tile-touch {
+    display: block;
+    margin: 12px 6px 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+}
+
+/* --- About ("Before tech"): plain text, no box --------------------------- */
+.home-about {
+  width: 100%;
+  max-width: var(--width-intro);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--hairline);
+}
+.home-about--photo {
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.home-about-photo { width: 180px; height: 180px; object-fit: cover; border-radius: var(--radius-card); }
+.home-about-label {
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--text-proof);
+}
+.home-about h2 {
+  margin: 6px 0 var(--space-4);
+  font-size: 1.75rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+.home-about p { margin: 0 0 var(--space-4); }
+.home-about-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-weight: var(--weight-semibold); }
+.home-about-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.home-about-links a:hover { text-decoration-thickness: 2px; }
+
+/* --- Wider screens -------------------------------------------------------- */
+@media (min-width: 768px) {
+  .home { padding: 44px 32px var(--space-9); gap: 44px; }
+  .home-intro h1 { font-size: 3.5rem; /* 56px */ }
+  .home-role { font-size: 1.375rem; }
+  .home-line { font-size: 1.0625rem; }
+  .case-tile {
+    aspect-ratio: 1 / 1;
+    --device-top: 24%;
+    --device-width: 74%;
+    --phone-top: 17%;
+    --phone-height: 64%;
+    --tilt-deg: 2deg;
+  }
+  [data-device='phone'] .case-tile-device { --tilt-deg: 4deg; padding: 8px; border-radius: 34px; }
+  .case-tile-title { top: 22px; left: 22px; max-width: calc(100% - 44px); padding: 9px 18px; font-size: 1.125rem; }
+  .case-tile-badge { right: 20px; bottom: 20px; max-width: calc(100% - 40px); }
+  .case-tile-bar { height: 26px; gap: 6px; padding: 0 12px; }
+  .case-tile-bar span { width: 8px; height: 8px; }
+}
+
+@media (min-width: 900px) {
+  .case-grid {
+    max-width: var(--width-grid);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .home-about--photo { grid-template-columns: 1fr; }
+}
+
+/* The global reduced-motion rule stops the raise and the badge animation.
+   Tilts stay: a static angle isn't motion. */

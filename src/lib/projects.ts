@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { TRACKS } from '../content/config';
+import { TILE_COLORS, TRACKS } from '../content/config';
 
 export type Project = CollectionEntry<'projects'>;
 export type Track = (typeof TRACKS)[number];
@@ -98,6 +98,27 @@ export function tileProps(p: Project, base: string) {
     tracks: tracks.map((t) => ({ id: t, label: TRACK_INFO[t].label })),
   };
 }
+
+// Tiles for the home grid and /for/ pages, featured first, then by `order`.
+// A case study without `tile` gets a stand-in color from the palette, so the
+// grid works before Phase 6 fills in every file. `placeholder` marks those.
+export function homeTiles(projects: Project[], base: string) {
+  const sorted = [...projects].sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order);
+  const colors: string[] = [];
+  let next = 0;
+  return sorted.map((p) => {
+    const props = tileProps(p, base);
+    // A stand-in color differs from the two tiles before it, so no two
+    // neighbors match in one column or two.
+    let color: (typeof TILE_COLORS)[number] | undefined = props.color;
+    while (!color || (!props.color && colors.slice(-2).includes(color))) {
+      color = TILE_COLORS[next++ % TILE_COLORS.length];
+    }
+    colors.push(color);
+    return { ...props, id: p.id, color, placeholder: !p.data.tile };
+  });
+}
+export type HomeTile = ReturnType<typeof homeTiles>[number];
 
 // The case study to link at the end of another: `next` if set, otherwise the
 // next one by `order`, wrapping around to the first.

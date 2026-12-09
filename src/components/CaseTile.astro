@@ -1,0 +1,67 @@
+---
+// One case study on the home grid: a colored tile with the title in a white
+// pill, the product on a tilted device, and a stat badge that opens on hover
+// or keyboard focus to show highlights and tracks. Everything it shows comes
+// from the case study file (see homeTiles in src/lib/projects.ts).
+import type { HomeTile } from '../lib/projects';
+
+interface Props {
+  tile: HomeTile;
+  /** Position in the grid; tiles alternate their tilt. */
+  index: number;
+}
+
+const { tile, index } = Astro.props;
+const titleId = `tile-${tile.id}-title`;
+const statId = `tile-${tile.id}-stat`;
+const tilt = index % 2 === 0 ? -1 : 1;
+// Diagrams (SVG) show whole; screenshots fill the frame from the top.
+const isDiagram = tile.image?.endsWith('.svg');
+// On touch screens there's no hover, so one highlight shows under the tile.
+// Skip the one that repeats the badge.
+const touchLine = tile.highlights.find((h) => h !== tile.stat) ?? tile.highlights[0];
+---
+<li class="case-tile-item" data-tracks={tile.tracks.map((t) => t.id).join(' ')} data-slug={tile.id}>
+  <a
+    href={tile.href}
+    class="case-tile lift"
+    data-tile={tile.color}
+    data-device={tile.device}
+    style={`--tilt: ${tilt}`}
+    aria-labelledby={titleId}
+    aria-describedby={tile.stat ? statId : undefined}
+  >
+    <h2 id={titleId} class="case-tile-title">{tile.title}</h2>
+
+    <div class="case-tile-device" aria-hidden="true">
+      {tile.device === 'browser' && (
+        <span class="case-tile-bar"><span></span><span></span><span></span></span>
+      )}
+      <span class="case-tile-screen">
+        {tile.image
+          ? <img class:list={[{ 'is-diagram': isDiagram }]} src={tile.image} alt="" loading="lazy" decoding="async" />
+          : <span class="case-tile-empty"><span></span><span></span><span></span></span>}
+      </span>
+    </div>
+
+    {tile.stat && (
+      <div class="case-tile-badge">
+        <span id={statId} class="case-tile-stat">{tile.stat}</span>
+        <div class="case-tile-more">
+          {tile.highlights.length > 0 && (
+            <ul>
+              {tile.highlights.map((h) => (
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p class="case-tile-tags">{tile.tracks.map((t) => <span>{t.label}</span>)}</p>
+        </div>
+      </div>
+    )}
+  </a>
+  {touchLine && <p class="case-tile-touch">{touchLine}</p>}
+</li>

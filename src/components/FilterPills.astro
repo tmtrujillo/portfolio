@@ -1,0 +1,96 @@
+---
+// Track filters above the case study grid: All, Design + build, Content,
+// Enablement, AI, in a rounded track.
+//
+//   no JavaScript  each pill is a link: /for/<track>/, and All goes to /
+//   filter mode    (home) the script turns the links into toggle buttons that
+//                  filter the grid in place and keep ?track= in the URL
+//   links mode     (/for/ pages) the pills stay links, so each track keeps
+//                  its own page
+import { TRACK_INFO, type Track } from '../lib/projects';
+
+interface Props {
+  current: Track | 'all';
+  mode?: 'filter' | 'links';
+}
+
+const { current, mode = 'filter' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const pills = [
+  { id: 'all', label: 'All', href: base },
+  ...(Object.keys(TRACK_INFO) as Track[]).map((t) => ({ id: t, label: TRACK_INFO[t].label, href: `${base}for/${t}/` })),
+];
+---
+<nav class="filter-pills" aria-label="Filter case studies by track" data-filter-pills={mode}>
+  {pills.map((p) => (
+    <a class="filter-pill" href={p.href} data-track={p.id} aria-current={p.id === current ? 'page' : undefined}>{p.label}</a>
+  ))}
+</nav>
+<p class="sr-only" role="status" data-filter-status></p>
+
+<script>
+  type Preset = { track?: string; featured?: string[] };
+
+  function setup() {
+    const nav = document.querySelector<HTMLElement>('[data-filter-pills="filter"]');
+    const grid = document.querySelector<HTMLElement>('[data-case-grid]');
+    if (!nav || !grid || nav.dataset.ready) return;
+    nav.dataset.ready = '';
+    const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+    // Links become toggle buttons: they change the grid, not the page.
+    nav.setAttribute('role', 'group');
+    nav.querySelectorAll<HTMLAnchorElement>('.filter-pill').forEach((link) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = link.className;
+      button.dataset.track = link.dataset.track;
+      button.textContent = link.textContent;
+      button.addEventListener('click', () => select(button.dataset.track!, { announce: true }));
+      link.replaceWith(button);
+    });
+
+    function select(track: string, { announce = false, updateUrl = true } = {}) {
+      const items = Array.from(grid!.querySelectorAll<HTMLElement>('[data-tracks]'));
+      let shown = 0;
+      for (const item of items) {
+        const match = track === 'all' || item.dataset.tracks!.split(' ').includes(track);
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      nav!.querySelectorAll<HTMLButtonElement>('.filter-pill').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.track === track));
+      });
+      if (updateUrl) {
+        const url = new URL(location.href);
+        if (track === 'all') url.searchParams.delete('track');
+        else url.searchParams.set('track', track);
+        history.replaceState(history.state, '', url);
+      }
+      if (announce && status) {
+        const label = nav!.querySelector(`[data-track="${track}"]`)?.textContent ?? '';
+        const noun = shown === 1 ? 'case study' : 'case studies';
+        status.textContent = track === 'all' ? `Showing all ${shown} ${noun}` : `Showing ${shown} ${noun}: ${label}`;
+      }
+    }
+
+    const wanted = new URLSearchParams(location.search).get('track');
+    const known = wanted && nav.querySelector(`[data-track="${CSS.escape(wanted)}"]`);
+    select(known ? wanted! : 'all', { updateUrl: false });
+
+    // A tailored link (?for=…) from the guide: its case studies go first and
+    // its track is preselected. The guide fires this once the Worker answers.
+    document.addEventListener('ta:preset', ((event: CustomEvent<Preset>) => {
+      if (!grid!.isConnected) return;
+      const featured = event.detail.featured ?? [];
+      for (const slug of [...featured].reverse()) {
+        const item = grid!.querySelector<HTMLElement>(`[data-slug="${CSS.escape(slug)}"]`);
+        if (item) grid!.prepend(item);
+      }
+      const track = event.detail.track;
+      if (track && nav!.querySelector(`[data-track="${CSS.escape(track)}"]`)) select(track);
+    }) as EventListener, { once: true });
+  }
+
+  document.addEventListener('astro:page-load', setup);
+</script>

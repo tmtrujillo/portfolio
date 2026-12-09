@@ -1,63 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { cardProps, getProjects } from '../lib/projects';
-import { existsSync } from 'node:fs';
+import HomeView from '../components/HomeView.astro';
+import { getProjects } from '../lib/projects';
 
-// Taylor's photo is optional. Drop it at public/images/about/taylor.webp and
-// it appears; until then the section is text only.
-const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', import.meta.url));
-
-const base = import.meta.env.BASE_URL;
 const projects = await getProjects();
-const featured = projects.filter((p) => p.data.featured);
-// More work: newer pieces get a quiet link on the home page. The older ones
-// stay live for TA and the track pages.
-const MORE_WORK = ['ai-content-pipelines', 'academy-redesign', 'iaa-adoption', 'editorial-standards', 'developer-docs'];
-const moreWork = MORE_WORK.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
-const stagger = (i: number) => `fade-in stagger-${(i % 3) + 1}`;
 ---
-<BaseLayout title="Taylor Trujillo — Product Education & Curriculum Design">
-  <section class="ta-stage" aria-label="Welcome">
-    <div class="ta-stage-inner">
-      <p class="ta-stage-brand"><span class="ta-stage-brand-name">Taylor Trujillo · </span>Product education &amp; curriculum design</p>
-      <h1 class="ta-stage-headline">Teacher turned content designer, <span class="hl">still teaching.</span></h1>
-      <a class="ta-stage-more" href="#work">See the work <span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-
-  <section id="work" class="projects-section">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-label">Featured Projects</span>
-        <h2 class="section-title">Education built into the product</h2>
-      </div>
-      <div class="projects-grid">
-        {featured.map((p, i) => (
-          <div class={stagger(i)}>
-            <ProjectCard {...cardProps(p, base)} />
-          </div>
-        ))}
-      </div>
-      <p class="more-work fade-in">More work: {moreWork.map((p) => (
-        <a href={`${base}projects/${p.id}/`}>{p.data.cardTitle ?? p.data.title}</a>
-      ))}</p>
-    </div>
-  </section>
-
-  <section id="about" class="about-section" aria-labelledby="about-title">
-    <div class="container">
-      <div class:list={['about', 'fade-in', { 'about--photo': hasPhoto }]}>
-        {hasPhoto && <img class="about-photo" src={`${base}images/about/taylor.webp`} alt="Taylor Trujillo" width="240" height="240" loading="lazy" decoding="async" />}
-        <div class="about-text">
-          <span class="section-label">Before tech</span>
-          <h2 id="about-title" class="section-title">I taught first</h2>
-          <p>I started out teaching history in Brooklyn and writing lesson plans for other teachers. I moved into software because I wanted to be closer to technology and keep learning. I still teach myself something new for almost every project.</p>
-          <p>Teaching still shapes how I work. I start from what someone needs to do, keep the lesson as small as the task, and check whether they could do it afterward.</p>
-          <p>I'm still a history person, too. Most of my free time goes to reading, watching and listening to things from the past.</p>
-          <p class="about-links"><a href={`${base}resume/`}>Read my resume</a> <a href="mailto:hello@taylortrujillo.me">Email me</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
+<BaseLayout title="Taylor Trujillo · Content designer">
+  <HomeView projects={projects} />
 </BaseLayout>

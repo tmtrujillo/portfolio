@@ -154,46 +154,6 @@ code {
 main:focus { outline: none; }
 
 /* ==========================================================================
-   Home intro (interim: Phase 4 rebuilds the home page)
-   The old full-screen stage paused the scroll for TA's hero mode, which the
-   pill replaces. Until Phase 4, it's a plain centered intro.
-   ========================================================================== */
-.ta-stage { padding: var(--space-8) var(--gutter) var(--space-7); }
-.ta-stage-inner {
-  max-width: var(--width-title);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  text-align: center;
-}
-.ta-stage-brand {
-  font-size: 0.78rem;
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-proof);
-}
-.ta-stage-headline {
-  font-size: clamp(2rem, 4.2vw, 3.2rem);
-  line-height: 1.08;
-  letter-spacing: var(--tracking-tight);
-  color: var(--text-primary);
-  text-wrap: balance;
-}
-.ta-stage-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: var(--touch);
-  padding: 0 1rem;
-  font-weight: var(--weight-bold);
-  color: var(--link);
-}
-.ta-stage-more:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
-
-/* ==========================================================================
    Track page intro (/for/, rebuilt in Phase 4)
    ========================================================================== */
 .hero { padding: 4.5rem 0 3rem; }
@@ -781,34 +741,42 @@ main:focus { outline: none; }
 }
 
 /* ==========================================================================
-   Footer (rebuilt in Phase 4)
+   Footer: two pills, the email as text, and LinkedIn
    ========================================================================== */
 .site-footer {
-  border-top: 1px solid var(--hairline);
-  padding: 3rem 0;
-}
-
-.footer-inner {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 14px;
+  padding: var(--space-7) var(--gutter) var(--space-8);
+  text-align: center;
 }
-
-.footer-tagline {
-  font-size: 0.9rem;
+.footer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.footer-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.footer-pill:hover { color: var(--text-primary); }
+/* Dark text on tangerine: white would fail contrast. */
+.footer-pill--hello { background: var(--tangerine); }
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
-  margin: 0;
 }
-
-.footer-links { display: flex; gap: 1.5rem; }
-
-.footer-links a {
-  font-size: 0.9rem;
-  font-weight: var(--weight-semibold);
-  color: var(--link);
-}
-.footer-links a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+.footer-meta a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.footer-meta a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 /* ==========================================================================
    404
@@ -903,7 +871,6 @@ main:focus { outline: none; }
   .case-hero h1 { font-size: 2rem; }
   .case-content { padding: 2rem var(--gutter) 4rem; }
 
-  .footer-inner { flex-direction: column; gap: 0.75rem; text-align: center; }
 }
 
 @media (max-width: 640px) {

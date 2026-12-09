@@ -1,13 +1,14 @@
 ---
+const base = import.meta.env.BASE_URL;
+const EMAIL = 'hello@taylortrujillo.me';
 ---
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-inner">
-      <p class="footer-tagline">Product education, curriculum design, and knowledge systems.</p>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/taylor-trujillo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:hello@taylortrujillo.me">Email</a>
-      </div>
-    </div>
+  <div class="footer-actions">
+    <a class="footer-pill lift" href={`${base}resume/`}>Resume</a>
+    <a class="footer-pill footer-pill--hello lift" href={`mailto:${EMAIL}`}>Say hello</a>
   </div>
+  <p class="footer-meta">
+    <span>{EMAIL}</span>
+    <a href="https://www.linkedin.com/in/taylor-trujillo/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+  </p>
 </footer>

@@ -508,6 +508,8 @@ export function initGuide(root: HTMLElement) {
         state.spotlight = bySlug.has(preset.featured[0]) ? preset.featured[0] : config.tracks[preset.track].spotlight;
         state.messages = [];
         state.lastPath = location.pathname;
+        // The home grid puts this preset's case studies first (FilterPills.astro).
+        document.dispatchEvent(new CustomEvent('ta:preset', { detail: { track: preset.track, featured: preset.featured } }));
         say(typeof preset.greeting === 'string' && preset.greeting ? preset.greeting : "Hi! Here's where I'd start:", state.spotlight ?? undefined);
         return;
       }

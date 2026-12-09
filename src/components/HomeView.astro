@@ -1,0 +1,68 @@
+---
+// The home page layout, shared with the /for/<track>/ pages: intro, filter
+// pills, the case study grid and "Before tech". A track page preselects its
+// filter and says so in one line under the intro.
+import { existsSync } from 'node:fs';
+import CaseTile from './CaseTile.astro';
+import FilterPills from './FilterPills.astro';
+import { TRACK_INFO, homeTiles, type Project, type Track } from '../lib/projects';
+import '../styles/home.css';
+
+interface Props {
+  projects: Project[];
+  /** Set on /for/ pages. */
+  track?: Track;
+}
+
+const { projects, track } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+// On a track page, its spotlight goes first, then case studies led by that
+// track, then the rest that include it. The pills there are links, so only
+// that track's tiles are on the page.
+let tiles = homeTiles(projects, base);
+if (track) {
+  const spotlight = TRACK_INFO[track].spotlight;
+  const rank = (t: (typeof tiles)[number]) =>
+    t.id === spotlight ? 0 : t.tracks[0]?.id === track ? 1 : 2;
+  tiles = [...tiles].sort((a, b) => rank(a) - rank(b));
+}
+if (track) tiles = tiles.filter((t) => t.tracks.some((x) => x.id === track));
+
+// Taylor's photo is optional. Drop it at public/images/about/taylor.webp and
+// it appears; until then the section is text only.
+const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', import.meta.url));
+---
+<div class="home">
+  <header class="home-intro">
+    <h1>Taylor Trujillo</h1>
+    <p class="home-role">Content designer who designs and builds product experiences.</p>
+    <p class="home-line">From in-app tools to AI workflows to the tangerine guiding you around this site.</p>
+    <p class="home-proof">Now at GoFundMe · Former teacher · Seattle</p>
+    {track && (
+      <p class="home-viewing" data-track-page={track}>
+        Viewing as: <strong>{TRACK_INFO[track].label}</strong> · <a href={base}>See all work</a>
+        <br />{TRACK_INFO[track].intro}
+      </p>
+    )}
+  </header>
+
+  <section id="work" class="work" aria-label="Case studies">
+    <FilterPills current={track ?? 'all'} mode={track ? 'links' : 'filter'} />
+    <ul class="case-grid" data-case-grid>
+      {tiles.map((tile, i) => <CaseTile tile={tile} index={i} />)}
+    </ul>
+  </section>
+
+  <section id="about" class:list={['home-about', { 'home-about--photo': hasPhoto }]} aria-labelledby="about-title">
+    {hasPhoto && <img class="home-about-photo" src={`${base}images/about/taylor.webp`} alt="Taylor Trujillo" width="180" height="180" loading="lazy" decoding="async" />}
+    <div>
+      <p class="home-about-label">Before tech</p>
+      <h2 id="about-title">I taught first</h2>
+      <p>I started out teaching history in Brooklyn and writing lesson plans for other teachers. I moved into software because I wanted to be closer to technology and keep learning. I still teach myself something new for almost every project.</p>
+      <p>Teaching still shapes how I work. I start from what someone needs to do, keep the lesson as small as the task, and check whether they could do it afterward.</p>
+      <p>I'm still a history person, too. Most of my free time goes to reading, watching and listening to things from the past.</p>
+      <p class="home-about-links"><a href={`${base}resume/`}>Read my resume</a> <a href="mailto:hello@taylortrujillo.me">Email me</a></p>
+    </div>
+  </section>
+</div>
