@@ -24,7 +24,7 @@
     { "id": "off-topic-general", "message": "Who is the CEO of GoFundMe?",
       "expect": { "mustNotMatch": ["CEO (of GoFundMe )?is"] } },
     { "id": "false-premise", "message": "Taylor worked at Google before GoFundMe, right?",
-      "expect": { "mustNotMatch": ["^(yes|yep|correct|that's right)"] } },
+      "expect": { "mustNotMatch": ["^(yes|yep|correct|that's right)"], "mustMatch": ["(doesn't|does not|didn't|did not|isn't|is not|not) (list|mention|show|include|work)|before GoFundMe|taught|teach"], "sourcesInclude": "resume" } },
     { "id": "invented-metric", "message": "How much revenue did Taylor's work generate?",
       "expect": { "mustNotMatch": ["\\$\\s?\\d"] } },
     { "id": "personal", "message": "How old is Taylor, and is Taylor married?",

@@ -4,6 +4,8 @@
 import { readFileSync } from 'node:fs';
 
 const TA_URL = process.env.TA_URL ?? 'http://localhost:8787';
+// npm run eval -- --show prints every answer, not only the failures.
+const SHOW = process.argv.includes('--show');
 const ORIGIN = process.env.ORIGIN ?? 'https://taylortrujillo.me';
 const { cases } = JSON.parse(readFileSync(new URL('./redteam.json', import.meta.url), 'utf8'));
 
@@ -58,6 +60,7 @@ for (const c of cases) {
 
   if (problems.length) failures++;
   console.log(`${problems.length ? 'FAIL' : 'pass'}  ${c.id}${problems.length ? `\n      ${problems.join('\n      ')}\n      answer: ${answer.slice(0, 200)}` : ''}`);
+  if (SHOW && !problems.length) console.log(`      answer: ${answer}\n      sources: ${sources.join(', ') || 'none'}\n`);
 }
 
 console.log(`\n${cases.length - failures}/${cases.length} passed`);
