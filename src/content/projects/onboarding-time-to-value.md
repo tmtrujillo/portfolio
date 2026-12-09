@@ -43,7 +43,7 @@ tile:
 ---
 
 <figure class="case-figure">
-  <img src="/images/onboarding-time-to-value/onboarding-paths.svg" alt="Getting Started path with two routes, new account or joining a team, leading to payments, first campaign, and first donations">
+  <img src="/images/onboarding-time-to-value/onboarding-paths.svg" width="1200" height="500" alt="Getting Started path with two routes, new account or joining a team, leading to payments, first campaign, and first donations">
   <figcaption>New admins and invited teammates start in different places, so the path splits early and rejoins at payments.</figcaption>
 </figure>
 
@@ -55,12 +55,12 @@ tile:
 - **Designed around platform limits.** The learning platform had no single sign-on and couldn't read product data, so I built self-serve checklists rather than automated progress tracking.
 
 <figure class="case-figure">
-  <img src="/images/onboarding-time-to-value/new-admin-home.webp" alt="GoFundMe Pro home page for a new admin with a Ready to start fundraising? checklist: set up payments, add a billing method, create your first campaign, publish it, and promote it. Below it are cards for Take a tour, Invite your team, and Explore the Academy.">
+  <img src="/images/onboarding-time-to-value/new-admin-home.webp" width="2000" height="1548" alt="GoFundMe Pro home page for a new admin with a Ready to start fundraising? checklist: set up payments, add a billing method, create your first campaign, publish it, and promote it. Below it are cards for Take a tour, Invite your team, and Explore the Academy.">
   <figcaption>The new-admin home page walks through the same setup milestones, starting with payments.</figcaption>
 </figure>
 
 <figure class="case-figure">
-  <img class="figure-natural figure-narrow" src="/images/onboarding-time-to-value/first-campaign-email.webp" alt="Onboarding email headed It's time to create your first campaign, with an estimated time of 20 minutes and an Add billing method button, a section offering prebuilt campaign templates, and a seven-step list of setup links.">
+  <img class="figure-natural figure-narrow" src="/images/onboarding-time-to-value/first-campaign-email.webp" width="1040" height="2343" alt="Onboarding email headed It's time to create your first campaign, with an estimated time of 20 minutes and an Add billing method button, a section offering prebuilt campaign templates, and a seven-step list of setup links.">
   <figcaption>A milestone email: one task up front, with the full setup sequence below it.</figcaption>
 </figure>
 
@@ -72,19 +72,19 @@ tile:
 The milestone reflects the whole onboarding experience, not education alone. The program was one driver among several.
 
 <figure class="case-figure">
-  <img src="/images/onboarding-time-to-value/onboarding-milestone.svg" alt="Bar chart: about 40% of new orgs reached the success milestone before the program, 75% after">
+  <img src="/images/onboarding-time-to-value/onboarding-milestone.svg" width="1200" height="368" alt="Bar chart: about 40% of new orgs reached the success milestone before the program, 75% after">
   <figcaption>Nearly double the share of new organizations now reach the milestone, with education as one driver among several.</figcaption>
 </figure>
 
 <small>*Success milestone: 50 transactions within an organization's first 90 days.</small>
 
 <figure class="case-figure">
-  <img src="/images/onboarding-time-to-value/onboarding-timeline.svg" alt="Timeline of onboarding touchpoints from day 0 to the day 90 success milestone">
+  <img src="/images/onboarding-time-to-value/onboarding-timeline.svg" width="1200" height="440" alt="Timeline of onboarding touchpoints from day 0 to the day 90 success milestone">
   <figcaption>Each touchpoint is timed to the next setup task, so help arrives when an admin needs it.</figcaption>
 </figure>
 
 <figure class="case-figure">
-  <img src="/images/onboarding-time-to-value/payment-setup-still.webp" alt="Payment setup video showing what to gather first: organization details, representative information, and bank account details">
+  <img src="/images/onboarding-time-to-value/payment-setup-still.webp" width="1041" height="578" alt="Payment setup video showing what to gather first: organization details, representative information, and bank account details">
   <figcaption>The video opens with what to gather, so admins don't stall partway through setup.</figcaption>
 </figure>
 

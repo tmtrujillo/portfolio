@@ -18,8 +18,11 @@ const tilt = index % 2 === 0 ? -1 : 1;
 // Diagrams (SVG) show whole; screenshots fill the frame from the top.
 const isDiagram = tile.image?.endsWith('.svg');
 // On touch screens there's no hover, so one highlight shows under the tile.
-// Skip the one that repeats the badge.
-const touchLine = tile.highlights.find((h) => h !== tile.stat) ?? tile.highlights[0];
+// Skip any that repeats the badge: same text, or the same leading number
+// ("45% fewer…" on the badge and "−45% reporting-related…" in the results).
+const leadNumber = (text: string) => text.match(/\d[\d.,]*/)?.[0];
+const repeatsBadge = (h: string) => h === tile.stat || (!!leadNumber(h) && !!tile.stat?.includes(leadNumber(h)!));
+const touchLine = tile.highlights.find((h) => !repeatsBadge(h));
 ---
 <li class="case-tile-item" data-tracks={tile.tracks.map((t) => t.id).join(' ')} data-slug={tile.id}>
   <a
@@ -39,7 +42,7 @@ const touchLine = tile.highlights.find((h) => h !== tile.stat) ?? tile.highlight
       )}
       <span class="case-tile-screen">
         {tile.image
-          ? <img class:list={[{ 'is-diagram': isDiagram }]} src={tile.image} alt="" loading="lazy" decoding="async" />
+          ? <img class:list={[{ 'is-diagram': isDiagram }]} src={tile.image} alt="" width={tile.width} height={tile.height} loading="lazy" decoding="async" />
           : <span class="case-tile-empty"><span></span><span></span><span></span></span>}
       </span>
     </div>

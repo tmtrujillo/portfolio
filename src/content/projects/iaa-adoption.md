@@ -40,7 +40,7 @@ tile:
 ---
 
 <figure class="case-figure">
-  <img src="/images/iaa-adoption/iaa-adoption.svg" alt="Bar chart: about 20% of eligible campaigns used the feature at the start, over 75% a year later">
+  <img src="/images/iaa-adoption/iaa-adoption.svg" width="1200" height="368" alt="Bar chart: about 20% of eligible campaigns used the feature at the start, over 75% a year later">
   <figcaption>Adoption roughly quadrupled over a year of announcements, in-app prompts, and making it the default.</figcaption>
 </figure>
 

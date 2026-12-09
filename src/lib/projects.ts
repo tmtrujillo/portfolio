@@ -1,3 +1,4 @@
+import { imageSize } from './image-size';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { TILE_COLORS, TRACKS } from '../content/config';
 
@@ -61,6 +62,7 @@ const withBase = (base: string, path: string) => `${base}${path.replace(/^\//, '
 export function tileProps(p: Project, base: string) {
   const { tile, results = [], tracks } = p.data;
   const image = tile?.image ?? p.data.thumb;
+  const size = imageSize(image);
   const first = results[0];
   return {
     title: p.data.cardTitle ?? p.data.title,
@@ -68,6 +70,9 @@ export function tileProps(p: Project, base: string) {
     color: tile?.color,
     device: tile?.device ?? 'browser',
     image: image ? withBase(base, image) : undefined,
+    // The image's size, so the tile and hero reserve its space before it loads.
+    width: size?.width,
+    height: size?.height,
     stat: tile?.stat ?? (first ? `${first.value} ${cleanLabel(first.label)}` : undefined),
     highlights: results.slice(0, 3).map((r) => `${r.value} ${cleanLabel(r.label)}`),
     tracks: tracks.map((t) => ({ id: t, label: TRACK_INFO[t].label })),

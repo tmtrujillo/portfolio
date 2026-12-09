@@ -281,11 +281,13 @@ main:focus { outline: none; }
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 16px;
+  align-items: center;
+  gap: 0 16px;
   font-size: 0.8125rem;
   color: var(--text-secondary);
 }
-.footer-meta a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+/* Tall enough to tap (44px) without looking bigger. */
+.footer-meta a { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 4px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .footer-meta a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 /* ==========================================================================

@@ -273,6 +273,8 @@
 /* Touch screens: no hover, so one highlight sits under the tile. */
 .case-tile-touch { display: none; }
 @media (hover: none) {
+  /* No hover to expand the badge, so the stat wraps instead of cutting off. */
+  .case-tile-stat { white-space: normal; text-wrap: balance; }
   .case-tile-touch {
     display: block;
     margin: 12px 6px 0;
@@ -310,8 +312,8 @@
   color: var(--text-primary);
 }
 .home-about p { margin: 0 0 var(--space-4); }
-.home-about-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-weight: var(--weight-semibold); }
-.home-about-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.home-about-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-weight: var(--weight-semibold); }
+.home-about-links a { display: inline-flex; align-items: center; min-height: var(--touch); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .home-about-links a:hover { text-decoration-thickness: 2px; }
 
 /* --- Wider screens -------------------------------------------------------- */

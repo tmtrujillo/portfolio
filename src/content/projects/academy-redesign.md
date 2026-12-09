@@ -56,7 +56,7 @@ tile:
 ---
 
 <figure class="case-figure">
-  <img src="/images/academy-redesign/academy-home.webp" alt="Academy home page showing courses grouped by customer task: giving season, get started, donation forms, marketing, integrations, peer-to-peer, and events">
+  <img src="/images/academy-redesign/academy-home.webp" width="1905" height="990" alt="Academy home page showing courses grouped by customer task: giving season, get started, donation forms, marketing, integrations, peer-to-peer, and events">
   <figcaption>Admins start from the job they need to do, not the product they'd have to know to look under.</figcaption>
 </figure>
 
@@ -68,7 +68,7 @@ tile:
 - **Audited the data and changed how we read it.** Open-access courses don't create enrollments, so I combined LMS data with page views to see real use and compared these metrics to available product data.
 
 <figure class="case-figure">
-  <img src="/images/academy-redesign/qr-code-course.webp" alt="Academy lesson titled Turn your campaign URL into a QR code, with an On this page outline (Overview, Why use a QR code, Create your QR code, Place it on your mailer, Put it into practice), three numbered steps, a video for copying the campaign URL, and a coach's tip about building a separate QR code for each version of a mailer.">
+  <img src="/images/academy-redesign/qr-code-course.webp" width="1876" height="1726" alt="Academy lesson titled Turn your campaign URL into a QR code, with an On this page outline (Overview, Why use a QR code, Create your QR code, Place it on your mailer, Put it into practice), three numbered steps, a video for copying the campaign URL, and a coach's tip about building a separate QR code for each version of a mailer.">
   <figcaption>A course for direct mailers: one task per step, with a coach's tip for tracking each version of an appeal.</figcaption>
 </figure>
 
@@ -98,7 +98,7 @@ tile:
 Since launch, we've seen the course and URL builder visited by ~4,000 users and have seen more than 2,000 nonprofit organizations adopt tracking parameters on their links.
 
 <figure class="case-figure">
-  <img class="figure-natural" src="/images/academy-redesign/url-builder.webp" alt="Campaign URL builder titled Build a tracked link and QR code, with fields for the campaign link and source codes, expandable sections for pass-through and UTM parameters, a Create link button, a Copy link button, and a space where the QR code appears.">
+  <img class="figure-natural" src="/images/academy-redesign/url-builder.webp" width="1400" height="1513" alt="Campaign URL builder titled Build a tracked link and QR code, with fields for the campaign link and source codes, expandable sections for pass-through and UTM parameters, a Create link button, a Copy link button, and a space where the QR code appears.">
   <figcaption>The URL builder the course teaches: add tracking, then copy the link or download a QR code for print.</figcaption>
 </figure>
 
@@ -107,12 +107,12 @@ Since launch, we've seen the course and URL builder visited by ~4,000 users and 
 My newest how-to, on saved templates and linked campaigns, shows the process. The presenter's script ran about seven minutes. Instead of asking her to re-record, I built a paper edit from lines she had already recorded, planned 29 screen shots across three sessions, and cut it to 3:40.
 
 <figure class="case-figure">
-  <img src="/images/academy-redesign/video-process.svg" alt="Process strip: a 7-minute script, proposed trims, a paper edit with no re-record, a 29-shot list, and a 3:40 final cut">
+  <img src="/images/academy-redesign/video-process.svg" width="1200" height="400" alt="Process strip: a 7-minute script, proposed trims, a paper edit with no re-record, a 29-shot list, and a 3:40 final cut">
   <figcaption>A paper edit built from lines already recorded avoided a re-shoot and cut the runtime about in half.</figcaption>
 </figure>
 
 <figure class="case-figure">
-  <video src="/videos/academy-redesign/saved-templates-hook.mp4" poster="/videos/academy-redesign/poster-hook.webp" autoplay muted loop playsinline aria-label="Opening of the saved templates video: the presenter introduces saved templates, a change is made to the template, and it syncs to every linked campaign"></video>
+  <video src="/videos/academy-redesign/saved-templates-hook.mp4" width="1280" height="720" poster="/videos/academy-redesign/poster-hook.webp" autoplay muted loop playsinline aria-label="Opening of the saved templates video: the presenter introduces saved templates, a change is made to the template, and it syncs to every linked campaign"></video>
   <figcaption>The first 15 seconds of the finished 3:40 how-to. <a href="https://classy.wistia.com/s/s0y74y53iuc6mck" target="_blank" rel="noopener">Watch the full video</a>.</figcaption>
 </figure>
 
@@ -130,12 +130,12 @@ My newest how-to, on saved templates and linked campaigns, shows the process. Th
 | How-tos made since spring trend higher than earlier ones                                                                            | The craft improved over the year          |
 
 <figure class="case-figure">
-  <img src="/images/academy-redesign/academy-completion-by-length.svg" alt="Bar chart: completion by course length, highest for 2 to 3 lesson courses at about 56%">
+  <img src="/images/academy-redesign/academy-completion-by-length.svg" width="1200" height="516" alt="Bar chart: completion by course length, highest for 2 to 3 lesson courses at about 56%">
   <figcaption>Completion drops as courses get longer, which is why new courses are cut to the size of the task.</figcaption>
 </figure>
 
 <figure class="case-figure">
-  <img src="/images/academy-redesign/academy-video-watch.svg" alt="Typical share watched by video type: task how-tos 50 to 80%, feature announcements 25 to 35%, webinar recordings 10 to 15%">
+  <img src="/images/academy-redesign/academy-video-watch.svg" width="1200" height="474" alt="Typical share watched by video type: task how-tos 50 to 80%, feature announcements 25 to 35%, webinar recordings 10 to 15%">
   <figcaption>Task how-tos hold viewers best; feature announcements have the most room to grow.</figcaption>
 </figure>
 

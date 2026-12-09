@@ -57,7 +57,7 @@ const showHero = Boolean(tile.image) && leadImage !== heroSource;
       <div class="case-hero" data-device={tile.device}>
         <div class="case-hero-frame">
           {tile.device !== 'phone' && <span class="case-hero-bar" aria-hidden="true"><span></span><span></span><span></span></span>}
-          <img class:list={[{ 'is-diagram': isDiagram }]} src={tile.image} alt="" decoding="async" />
+          <img class:list={[{ 'is-diagram': isDiagram }]} src={tile.image} alt="" width={tile.width} height={tile.height} decoding="async" />
         </div>
         {tile.stat && <p class="case-hero-badge">{tile.stat}</p>}
       </div>

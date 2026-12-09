@@ -46,7 +46,7 @@ tile:
 ---
 
 <figure class="case-figure">
-  <img src="/images/editorial-standards/one-rule-three-readers.svg" alt="One rule, no em dashes, shown in three forms. For people: a line in the pre-send checklist. For AI: a hard rule in the instructions file. For drafts: a lint error with a suggested fix.">
+  <img src="/images/editorial-standards/one-rule-three-readers.svg" width="1200" height="496" alt="One rule, no em dashes, shown in three forms. For people: a line in the pre-send checklist. For AI: a hard rule in the instructions file. For drafts: a lint error with a suggested fix.">
   <figcaption>Each standard is written once and delivered three ways, so it holds whether a person or an AI wrote the first draft.</figcaption>
 </figure>
 
@@ -88,7 +88,7 @@ The worked example is where I tell new readers to start. Its subject line shows 
 The numbers in the example are illustrative, and the guide says so. In a real message, every number needs a source the writer can point to.
 
 <figure class="case-figure">
-  <img src="/images/editorial-standards/worked-example.svg" alt="A status update to leadership shown before and after editing. The before version opens with a greeting and buries a budget request below the opening. The after version puts the request, the amount, and the deadline in the subject line and first sentence. Labels name the rule behind each change.">
+  <img src="/images/editorial-standards/worked-example.svg" width="1200" height="752" alt="A status update to leadership shown before and after editing. The before version opens with a greeting and buries a budget request below the opening. The after version puts the request, the amount, and the deadline in the subject line and first sentence. Labels name the rule behind each change.">
   <figcaption>The guide's worked example. Each change maps to a named rule, so an edit teaches the rule.</figcaption>
 </figure>
 

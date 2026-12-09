@@ -49,7 +49,7 @@ tile:
 ---
 
 <figure class="case-figure">
-  <img src="/images/ai-content-pipelines/ai-pipeline.svg" alt="Course pipeline in nine steps: intake, research, outline, rigor check, draft, shared review, QA, formatting, and lessons learned. A person approves each step before the next one runs. An arrow from lessons learned loops back to the drafting rules.">
+  <img src="/images/ai-content-pipelines/ai-pipeline.svg" width="1200" height="504" alt="Course pipeline in nine steps: intake, research, outline, rigor check, draft, shared review, QA, formatting, and lessons learned. A person approves each step before the next one runs. An arrow from lessons learned loops back to the drafting rules.">
   <figcaption>Every step stops for a person to approve. The last step feeds approved rules back into the first draft of the next course.</figcaption>
 </figure>
 
@@ -111,7 +111,7 @@ Zoom in. If it's blurry at 100%, it will look worse once it's on the page.
 ```
 
 <figure class="case-figure">
-  <img src="/images/ai-content-pipelines/rule-to-check.svg" alt="Three panels. Panel one, the rule: a bold line standing alone is never a heading. Panel two, the check: a linter finding that reads error, bold-as-heading, use a real heading. Panel three, the result: the same lesson before and after, with two new entries in the lesson navigation after the fix.">
+  <img src="/images/ai-content-pipelines/rule-to-check.svg" width="1200" height="530" alt="Three panels. Panel one, the rule: a bold line standing alone is never a heading. Panel two, the check: a linter finding that reads error, bold-as-heading, use a real heading. Panel three, the result: the same lesson before and after, with two new entries in the lesson navigation after the fix.">
   <figcaption>One rule from the style guide, the check that enforces it, and the fix it produces. This defect appeared in 6 of 9 courses before the check existed.</figcaption>
 </figure>
 
