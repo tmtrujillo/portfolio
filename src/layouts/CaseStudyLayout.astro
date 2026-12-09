@@ -47,9 +47,9 @@ const isDiagram = tile.image?.endsWith('.svg');
     </header>
 
     {tile.image && (
-      <div class="case-hero">
+      <div class="case-hero" data-device={tile.device}>
         <div class="case-hero-frame">
-          <span class="case-hero-bar" aria-hidden="true"><span></span><span></span><span></span></span>
+          {tile.device !== 'phone' && <span class="case-hero-bar" aria-hidden="true"><span></span><span></span><span></span></span>}
           <img class:list={[{ 'is-diagram': isDiagram }]} src={tile.image} alt="" decoding="async" />
         </div>
         {tile.stat && <p class="case-hero-badge">{tile.stat}</p>}

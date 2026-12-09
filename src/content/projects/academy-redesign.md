@@ -6,10 +6,10 @@ tags:
   - Information Architecture
   - Video Production
   - Learning Measurement
-role: Senior Content Designer — Academy editor, publisher, and video producer
+role: Senior Content Designer; Academy editor, publisher, and video producer
 platform: Skilljar, Wistia, Figma
 timeline: "2026"
-order: 5
+order: 8
 featured: false
 cardTitle: An Academy people finish
 thumb: /images/academy-redesign/academy-home.webp
@@ -43,6 +43,16 @@ links:
   - label: Saved templates video
     url: https://classy.wistia.com/s/s0y74y53iuc6mck
     source: Wistia
+eyebrow: "Learning platform · Nonprofit admins"
+context: |
+  The Academy was organized by internal product area, so nonprofits had to know which product to look under before they could find help. Some courses ran long.
+
+  Success was measured by enrollments and completion, not by whether people succeeded in the product. I run the Academy's front end and published every course released in 2026.
+outcome: "Academy sessions rose about a third in 2026"
+tile:
+  color: rose
+  device: browser
+  stat: "~33% more Academy sessions"
 ---
 
 <figure class="case-figure">
@@ -62,7 +72,7 @@ The Academy was organized by internal product area, so nonprofits had to know wh
 
 - **Reorganized the Academy around customer tasks:** a use-case-first home page, a filterable library, and reusable components I built myself.
 - **Kept learning short and task-sized.** In the first half of 2026, we shipped 25 self-paced courses, plus a campaign URL builder with print-ready QR codes that became the Academy's third most-visited page in 2026.
-- **Made video a system, not a solo act:** short how-tos, recording guidelines so the Care team can contribute footage, and the library mapped to the SEO team's target keywords for a YouTube launch.
+- **Made video a system, not a solo act:** short how-tos, recording guidelines so the support team can contribute footage, and the library mapped to the SEO team's target keywords for a YouTube launch.
 - **Audited the data and changed how we read it.** Open-access courses don't create enrollments, so I combined LMS data with page views to see real use and compared these metrics to available product data.
 
 <figure class="case-figure">

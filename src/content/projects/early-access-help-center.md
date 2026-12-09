@@ -1,11 +1,11 @@
 ---
 title: "One home for beta documentation: a docs-as-code help center"
-summary: "Beta documentation lived in Google Docs that product marketing shared straight with customers, and Care often couldn't see it. I built a docs-as-code help center in MkDocs. By Q4 2023 it was part of the release process for every new feature, and Content Design started drafting months before release."
+summary: "Beta documentation lived in Google Docs that product marketing shared straight with customers, and support often couldn't see it. I built a docs-as-code help center in MkDocs. By Q4 2023 it was part of the release process for every new feature, and Content Design started drafting months before release."
 tags: ["Documentation", "Docs-as-Code", "MkDocs", "Git"]
 role: "Content Designer II"
 platform: "MkDocs, GitHub, Markdown"
 timeline: "2023"
-order: 11
+order: 12
 featured: false
 cardTitle: "Docs-as-code help center"
 teaser: "Docs-as-code help center for beta features, adopted across the entire release process."
@@ -18,6 +18,16 @@ results:
     label: "new features documented in the help center as part of release, by Q4 2023"
   - value: "1 place"
     label: "for beta docs, sign-up links, expected timelines, and release notes"
+eyebrow: "Beta documentation · Docs as code"
+context: |
+  Product marketing managers wrote beta docs in Google Docs shared directly with customers. Nobody could find them, support often didn't have them, and Content Design came in too late.
+
+  We evaluated a docs-as-code approach for beta features, and I built the help center.
+outcome: "By Q4 2023, every new feature was documented as part of its release"
+tile:
+  color: sky
+  device: browser
+  stat: "All new features documented at release"
 ---
 
 ## My role
@@ -29,7 +39,7 @@ We evaluated a docs-as-code approach for features in open and closed beta, and I
 Product marketing managers wrote the documentation for their own features. Each one lived in a Google Doc shared directly with customers.
 
 - **Nobody could find it.** The docs were spread out, so they were hard to track.
-- **Support worked without it.** Our customer growth and Care teams often didn't have access, or didn't know a doc existed. They couldn't answer customer questions well.
+- **Support worked without it.** Our customer growth and support teams often didn't have access, or didn't know a doc existed. They couldn't answer customer questions well.
 - **Content Design came in too late.** Requests for official docs arrived close to release. That left too little time for review and feedback from subject matter experts.
 
 We were also paying for a content management system that underperformed and that few people used.

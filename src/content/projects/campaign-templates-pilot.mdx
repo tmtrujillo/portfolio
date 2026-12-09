@@ -1,0 +1,113 @@
+---
+title: "Proving campaign templates before engineering built anything"
+summary: "New admins found the campaign builder's flexibility intimidating, so campaigns sat unpublished for days. I designed campaign templates and tested them by hand with about 200 organizations. The pilot convinced Product to build templates and a guided creation flow, and I designed its publish checklist."
+tags: ["Content Design", "Product Discovery", "Pilot Design", "Time to Value"]
+role: "Content Designer; designed the templates, the pilot, and the publish checklist"
+platform: "Campaign Studio, Appcues, Postman"
+timeline: "2025"
+order: 2
+featured: true
+cardTitle: "Campaign templates"
+thumb: /images/campaign-templates-pilot/template-picker.webp
+cardBlurb: "Campaigns sat unpublished because a blank builder was intimidating. I designed templates, proved them by hand with ~200 nonprofits, and designed the checklist that shipped in the product."
+eyebrow: "Campaign builder · Nonprofit fundraising"
+context: |
+  New admins found the campaign builder's flexibility intimidating. Many created a campaign and then sat on it for days before publishing, so donations started late.
+
+  Templates could help, but they didn't exist in the product yet, and the team needed evidence before building them. I led a pilot to find out.
+outcome: "Organizations reached an active campaign 50%+ faster, and Product built templates"
+tile:
+  color: butter
+  device: browser
+  image: /images/campaign-templates-pilot/template-picker.webp
+  stat: "50%+ faster to an active campaign"
+teaser: "A hand-run pilot with ~200 orgs cut time to an active campaign by 50%+ and got templates built into the product."
+tracks: ["content", "build", "enablement"]
+skills: ["pilots", "adoption", "onboarding", "cross-functional", "measurement", "ux-writing"]
+results:
+  - value: "50%+"
+    label: "faster to an active campaign in the pilot"
+  - value: "~5x"
+    label: "faster publishing once the guided flow shipped"
+  - value: "8 vs 17"
+    label: "days to first meaningful donations, with vs. without the flow"
+links:
+  - label: "Using Studio templates"
+    url: "https://prosupport.gofundme.com/hc/en-us/articles/49436489436571-Using-Studio-templates"
+    source: "Help Center"
+  - label: "Giving season campaign ideas"
+    url: "https://proacademy.gofundme.com/campaign-ideas"
+    source: "Academy"
+---
+
+import Story from '../../components/Story.astro';
+
+## My role
+
+I designed the campaign templates, the pilot that tested them, and the publish checklist that shipped in the product. My team set up pilot templates by hand, and I presented the results to Product and Technology.
+
+## Where admins stalled
+
+The campaign builder's flexibility is one of its strengths. For new admins, it was also a blank page with too many choices. Many created a campaign, then sat on it for days before publishing. Donations started late.
+
+Templates could help, but they didn't exist in the product. The team needed evidence before building them.
+
+<Story
+  side="left"
+  image="/images/campaign-templates-pilot/request-template-button.webp"
+  alt="Campaigns page with a Get a prebuilt campaign template button next to the page title. Callout: Takes user to our template sign up form for the experiment."
+  caption="The entry point: a button on the Campaigns page that opened the template request form."
+>
+
+## What I designed
+
+### Templates built around a fundraising need
+
+Each template answered one need an organization already had: general giving, monthly giving, emergency relief, in honor or memory, GivingTuesday, and year-end. I designed the layout, messaging, and settings for each one using what we knew worked. An admin started from a page that was nearly ready instead of an empty builder.
+
+### A way in, right where campaigns start
+
+I designed an in-app path into the pilot. A button on the Campaigns page and an in-app guide led eligible admins to a request page.
+
+</Story>
+
+## How I tested it
+
+I ran the pilot by hand, so it cost no engineering time. When an admin requested a template, my team added it to their account in batches with a Postman runner. I measured time to an active campaign, the outcome Product cared about, rather than requests alone.
+
+<figure class="case-figure">
+  <img src="/images/campaign-templates-pilot/templates-pilot-flow.svg" alt="Pilot flow: in-app guide, request page, template added by hand, results to Product, built into the campaign builder" />
+  <figcaption>Everything before Product built it was done by hand.</figcaption>
+</figure>
+
+About 200 organizations joined over three months. Pilot campaigns reached activation more than 50% faster, in under a week. Product and Technology prioritized building templates and a guided creation flow into the campaign builder.
+
+<Story
+  side="right"
+  image="/images/campaign-templates-pilot/publish-step.webp"
+  alt="Publish step of the guided creation flow: a checklist confirming the page is optimized for mobile, has personalized ask amounts, a custom thank-you page, and branded email receipts, beside an interactive preview of a GivingTuesday donation page. Callouts read: Included assurances their page is ready to go. Included page preview users could interact with."
+  caption="The publish checklist I designed for the guided flow, beside a live preview of the page."
+>
+
+## What shipped
+
+Templates moved into the campaign builder, with a picker organized by fundraising need.
+
+The guided flow ends at a publish step, and I designed its checklist. It confirms the page works on mobile and has personalized ask amounts, a custom thank-you page, and branded receipts. A live preview sits beside it so admins can see exactly what donors will see.
+
+</Story>
+
+## Results
+
+Once the guided flow shipped, campaigns created with it published about 5x faster. They were about twice as likely to publish the same day. They reached their first meaningful donations about twice as fast, in around 8 days versus 17.
+
+<figure class="case-figure">
+  <img src="/images/campaign-templates-pilot/templates-days.svg" alt="Bar chart: about 17 days to first donations without the guided flow, about 8 days with it" />
+  <figcaption>With the guided flow, campaigns reached their first meaningful donations in about half the time.</figcaption>
+</figure>
+
+Admins opted into the pilot, and the later comparison wasn't randomized either. The direction held across both stages.
+
+## What I learned
+
+A small manual pilot is the cheapest way to earn a product investment. Doing it by hand first proved both demand and value. It also meant the content was designed and tested before the product existed to hold it.

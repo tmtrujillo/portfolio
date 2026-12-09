@@ -1,12 +1,12 @@
 ---
 title: "Nearly doubling the share of new organizations that succeed"
-summary: "I built a scaled onboarding program on the Academy — milestone-based learning paths, short video lessons, and connected in-app and email touchpoints. The share of new organizations reaching our success milestone rose from about 40% to 75%."
+summary: "I built a scaled onboarding program on the Academy: milestone-based learning paths, short video lessons, and connected in-app and email touchpoints. The share of new organizations reaching our success milestone rose from about 40% to 75%."
 tags: ["Onboarding", "Curriculum Design", "Video", "Time to Value"]
 role: "Content Designer, onboarding program lead"
 platform: "Skilljar, Wistia, Appcues"
 timeline: "2024"
-order: 3
-featured: true
+order: 5
+featured: false
 cardTitle: "Scaled onboarding"
 thumb: /images/onboarding-time-to-value/new-admin-home.webp
 cardBlurb: "New nonprofits were stalling before their first donation. I built one guided path that tied Academy courses, short videos, in-app prompts and emails to a single milestone."
@@ -30,6 +30,16 @@ links:
   - label: "Set up a payment processor"
     url: "https://prosupport.gofundme.com/hc/en-us/articles/37288736669083-Set-up-a-payment-processor"
     source: "Help Center"
+eyebrow: "Onboarding · New nonprofit admins"
+context: |
+  New nonprofits had to set up payments, build a first campaign and share their page before they could raise anything. One-to-one onboarding didn't scale, and self-serve help was scattered.
+
+  Many organizations stalled before their first donations. My task was to build onboarding that worked without a person on every call.
+outcome: "The share of new organizations reaching the success milestone rose from about 40% to 75%"
+tile:
+  color: lavender
+  device: browser
+  stat: "40% → 75% reached the success milestone"
 ---
 
 <figure class="case-figure">
@@ -47,7 +57,7 @@ New nonprofits had to set up payments, build a first campaign, and share their p
 
 ## What I did
 
-- **Built a Getting Started path with two routes:** setting up a new account, or joining a team's existing one. Each step maps to an onboarding milestone — payments active, first campaign live, first donations.
+- **Built a Getting Started path with two routes:** setting up a new account, or joining a team's existing one. Each step maps to an onboarding milestone: payments active, first campaign live, first donations.
 - **Produced the core video lessons:** account tour, payment setup, campaign creation, donate button, sharing, and reporting. Each is short and covers one task.
 - **Connected the channels:** a live "new user essentials" training, in-app prompts for new admins, and milestone emails at days 7, 14, and 30, all pointing to the same path.
 - **Designed around platform limits.** The learning platform had no single sign-on and couldn't read product data, so I built self-serve checklists rather than automated progress tracking.
@@ -64,7 +74,7 @@ New nonprofits had to set up payments, build a first campaign, and share their p
 
 ## Results
 
-- **75% of new organizations reached our success milestone**, up from about 40% — nearly double.
+- **75% of new organizations reached our success milestone**, up from about 40%, nearly double.
 - The core setup videos are among the Academy's most-watched, with each held on average for about 55–60% of its runtime.
 
 The milestone reflects the whole onboarding experience, not education alone. The program was one driver among several.

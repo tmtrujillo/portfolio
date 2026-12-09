@@ -113,6 +113,14 @@
 .case-hero-bar span:nth-child(3) { background: #9CC79A; }
 .case-hero-frame img { display: block; width: 100%; height: auto; }
 .case-hero-frame img.is-diagram { padding: 4%; }
+/* Phone: a dark bezel around a tall screenshot, centered. */
+.case-hero[data-device='phone'] .case-hero-frame {
+  width: min(260px, 62%);
+  padding: 8px;
+  border-radius: 34px;
+  background: var(--text-primary);
+}
+.case-hero[data-device='phone'] .case-hero-frame img { border-radius: 26px; }
 .case-hero-badge {
   position: absolute;
   left: 16px;
@@ -373,6 +381,7 @@
   .case-summary { font-size: 1.1875rem; }
   .case-hero { padding: 56px 0 80px; }
   .case-hero-frame { width: 58%; }
+  .case-hero[data-device='phone'] .case-hero-frame { width: 300px; }
   .case-hero-bar { height: 28px; padding: 0 14px; }
   .case-hero-bar span { width: 9px; height: 9px; }
   .case-hero-badge { left: 24px; bottom: 24px; font-size: 0.9375rem; }

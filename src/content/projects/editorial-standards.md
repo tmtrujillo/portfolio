@@ -6,7 +6,7 @@ tags:
   - Content Governance
   - Style Guides
   - AI Systems
-role: Senior Content Designer — author and maintainer of the standards, editor and publisher
+role: Senior Content Designer; author and maintainer of the standards, editor and publisher
 platform: Claude, Skilljar, Appcues, Google Drive
 timeline: "2026"
 order: 7
@@ -24,6 +24,14 @@ skills:
   - content-engineering
   - cross-functional
   - ai
+eyebrow: "Content standards · People and AI"
+context: |
+  We had style guidance, but it failed in three ways. Soft rules didn't hold, AI drafts carried their own habits, and claims drifted from their sources.
+
+  I write and maintain the standards our customer education content follows, and I edit and publish the team's courses.
+tile:
+  color: butter
+  device: browser
 ---
 
 <figure class="case-figure">
@@ -129,7 +137,7 @@ The rules it sets:
 - Cite the archived link when the live page will change next quarter.
 - When two numbers seem to conflict, say what each one measures.
 
-**Studio migration, in progress.** I wrote this spine after the course revision above failed QA. It adds rules for terms:
+**Campaign builder migration, in progress.** I wrote this spine after the course revision above failed QA. It adds rules for terms:
 
 - Customer-facing words come from the live landing page.
 - Internal project and platform names never appear in customer copy.

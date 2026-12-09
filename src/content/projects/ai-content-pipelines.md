@@ -6,7 +6,7 @@ tags:
   - Content Engineering
   - Editorial Governance
   - Quality Assurance
-role: Senior Content Designer — designer, builder, editor, and publisher
+role: Senior Content Designer; designer, builder, editor, and publisher
 platform: Claude, Skilljar, Highspot, Appcues, Figma, Google Drive
 timeline: "2026"
 order: 6
@@ -32,6 +32,16 @@ results:
     label: contributors producing courses at peak
   - value: 120+
     label: in-app guide drafts since April 2026
+eyebrow: "Content operations · AI"
+context: |
+  A small team supported courses, in-app guides and videos for a growing product. A course could take six weeks or more from intake to publish.
+
+  We already drafted with AI, and our style rules were written down. Reviews still caught the same mechanical errors on almost every course.
+outcome: "Course turnaround dropped from 6+ weeks to 3 or fewer"
+tile:
+  color: sky
+  device: browser
+  stat: "Course turnaround cut in half"
 ---
 
 <figure class="case-figure">
@@ -193,7 +203,7 @@ It also said what it couldn't show. A low click rate doesn't mean admins weren't
 
 ### Listened before building
 
-A third agent recommends what goes into intake. Each week it reads the channel where our Care team asks content questions, plus support tickets when access allows. It clusters the questions into themes, ties each one to a company priority, and recommends an edit or a new course. It only reads. Every recommendation cites its evidence, and a monthly roll-up merges the weeks.
+A third agent recommends what goes into intake. Each week it reads the channel where our support team asks content questions, plus support tickets when access allows. It clusters the questions into themes, ties each one to a company priority, and recommends an edit or a new course. It only reads. Every recommendation cites its evidence, and a monthly roll-up merges the weeks.
 
 It also audits freshness. It lists every help article our live courses cite and checks whether each one changed after the course shipped.
 

@@ -5,7 +5,7 @@ tags: ["Developer Documentation", "API", "Webhooks", "Payments"]
 role: "Technical writer"
 platform: "Help Center, developer portal"
 timeline: "Second half of 2025"
-order: 8
+order: 10
 featured: false
 cardTitle: "Developer documentation"
 teaser: "Webhooks guide, API docs, and payments docs for GoFundMe Pay, which runs on Stripe."
@@ -18,6 +18,14 @@ links:
   - label: "GoFundMe Pro API docs"
     url: "https://developers.gofundme.com/pro/docs"
     source: "Developer docs"
+eyebrow: "Developer docs · Integration partners"
+context: |
+  Integration partners and nonprofit developers needed to keep their own systems in sync with donations as they happened. Polling the API was slow and wasteful.
+
+  A webhook integration has failure modes that a first-time integrator doesn't see coming. I wrote the guide that walks them through it.
+tile:
+  color: peach
+  device: browser
 ---
 
 ## My role
