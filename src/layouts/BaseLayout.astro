@@ -1,7 +1,6 @@
 ---
-import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import TA from '../components/TA.astro';
+import Pill from '../components/Pill.astro';
 import { ClientRouter } from 'astro:transitions';
 import { GOATCOUNTER_CODE } from '../lib/analytics';
 import '../styles/tokens.css';
@@ -10,18 +9,16 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
-  /** The home page opens with TA full screen. */
-  taHero?: boolean;
 }
 
-const { title, description = 'Taylor Trujillo is a content designer who designs and builds product experiences.', taHero = false } = Astro.props;
+const { title, description = 'Taylor Trujillo is a content designer who designs and builds product experiences.' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 // Link previews (LinkedIn, Slack, email) need absolute URLs.
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const shareImage = new URL(`${base}og-image.png`, Astro.site);
 ---
 <!doctype html>
-<html lang="en" class:list={[{ 'ta-is-hero': taHero }]}>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -59,17 +56,16 @@ const shareImage = new URL(`${base}og-image.png`, Astro.site);
         data-goatcounter-settings='{"no_onload": true}'
       ></script>
     )}
-    <noscript><style>.fade-in { opacity: 1; transform: none; } [data-ta-skip] { display: none; }</style></noscript>
+    <noscript><style>.fade-in { opacity: 1 !important; transform: none !important; } [data-ta-skip], .pill-toggle, .pill-ask, .pill-panel { display: none !important; } .pill-links { display: flex !important; }</style></noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <a class="skip-link" href="#ta" data-ta-skip>Skip to TA, the site guide</a>
-    <Header />
+    <a class="skip-link" href="#pill" data-ta-skip>Skip to the site guide</a>
+    <Pill />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
-    <TA />
     <script>
       import { countPage } from '../lib/analytics';
       document.addEventListener('astro:page-load', countPage);

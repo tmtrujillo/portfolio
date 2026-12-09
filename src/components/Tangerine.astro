@@ -1,0 +1,22 @@
+---
+// The site's mascot: a 1950s cartoon tangerine. It's the pill's icon and the
+// avatar beside the guide's replies. Taylor may redraw it, so it lives only
+// here. Colors come from tokens.css, with the same values as fallbacks.
+interface Props {
+  /** Width and height in px. */
+  size?: number;
+  /** Give a label only where the mascot means something on its own. */
+  label?: string;
+  class?: string;
+}
+
+const { size = 36, label, class: className } = Astro.props;
+const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
+---
+<svg class:list={['tangerine', className]} width={size} height={size} viewBox="0 0 100 100" focusable="false" {...a11y}>
+  <path d="M52 20 C62 6 82 4 92 10 C80 12 70 18 60 26 Z" style="fill: var(--leaf, #5E9E3A); stroke: var(--outline, #4A2A12)" stroke-width="4" stroke-linejoin="round" />
+  <circle cx="50" cy="58" r="34" style="fill: var(--tangerine, #F28C28); stroke: var(--outline, #4A2A12)" stroke-width="4.5" />
+  <ellipse cx="40" cy="55" rx="5" ry="6.5" style="fill: var(--text-primary, #2A1A0C)" />
+  <ellipse cx="60" cy="55" rx="5" ry="6.5" style="fill: var(--text-primary, #2A1A0C)" />
+  <path d="M36 67 Q50 82 64 67 Z" style="fill: var(--outline, #4A2A12)" />
+</svg>

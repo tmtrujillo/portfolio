@@ -1,0 +1,103 @@
+---
+// The pill: the site's menu and its guide in one control, sticky at the top
+// center of every page. It persists across page changes, so a conversation
+// follows the visitor. Markup lives here; the logic is in src/lib/guide.ts.
+//
+//   collapsed  tangerine + "Taylor" (or "Ask about this project") + chevron
+//   open       the pill becomes the question box; a panel drops below it
+//              with the menu view (links + starter chips) or the chat view
+//   no JS      a plain row of links (shown by the <noscript> style in BaseLayout)
+import Tangerine from './Tangerine.astro';
+import { TRACK_INFO, getProjects, taCatalog } from '../lib/projects';
+import { TA_ENDPOINT, TURNSTILE_SITE_KEY } from '../lib/ta-config';
+import '../styles/pill.css';
+
+const base = import.meta.env.BASE_URL;
+const CONTACT_EMAIL = 'hello@taylortrujillo.me';
+
+const catalog = taCatalog(await getProjects(), base);
+const tracks = Object.fromEntries(
+  Object.entries(TRACK_INFO).map(([key, t]) => [key, { label: t.long, spotlight: t.spotlight }]),
+);
+const config = { base, email: CONTACT_EMAIL, endpoint: TA_ENDPOINT, turnstileKey: TURNSTILE_SITE_KEY, tracks, catalog };
+// Until the Worker is live, the question box is honest about what it does:
+// it hands the question to Taylor by email.
+const aiOn = Boolean(TA_ENDPOINT);
+const askLabel = aiOn ? "Ask about Taylor's work" : 'Send Taylor a question';
+
+const links = [
+  { label: 'Work', href: `${base}#work`, icon: 'work' },
+  { label: 'About', href: `${base}#about`, icon: 'about' },
+  { label: 'Resume', href: `${base}resume/`, icon: 'resume' },
+  { label: 'Contact', href: `mailto:${CONTACT_EMAIL}`, icon: 'contact' },
+];
+---
+<div id="pill" class="pill-guide" data-state="closed" transition:persist="pill">
+  <nav class="pill-links" aria-label="Main">
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+  </nav>
+
+  <button type="button" class="pill-toggle lift" aria-expanded="false" aria-controls="pill-panel">
+    <Tangerine size={36} />
+    <span class="pill-toggle-label">Taylor</span><span class="sr-only">, menu and site guide</span>
+    <svg class="pill-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+  </button>
+
+  <form class="pill-ask" novalidate>
+    <Tangerine size={36} />
+    <label id="pill-question-label" for="pill-question" class="sr-only">{askLabel}</label>
+    <input id="pill-question" class="pill-input" name="question" type="text" maxlength="500" autocomplete="off" placeholder={askLabel} />
+    <button type="submit" class="pill-send pill-icon-button" aria-label={aiOn ? 'Ask' : 'Send'}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </button>
+    <button type="button" class="pill-close pill-icon-button" aria-label="Close" aria-controls="pill-panel">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </form>
+
+  <section id="pill-panel" class="pill-panel" aria-labelledby="pill-question-label" hidden>
+    <div class="pill-menu">
+      <nav class="pill-menu-links" aria-label="Main">
+        {links.map((link) => (
+          <a href={link.href} class="pill-menu-link">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {link.icon === 'work' && <><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></>}
+              {link.icon === 'about' && <><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></>}
+              {link.icon === 'resume' && <><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M8 13h8M8 17h5" /></>}
+              {link.icon === 'contact' && <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 7l9 6 9-6" /></>}
+            </svg>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <div class="pill-ask-more">
+        <p class="pill-ask-more-label" id="pill-starters-label">Or ask the tangerine</p>
+        <div class="pill-starters" role="group" aria-labelledby="pill-starters-label"></div>
+      </div>
+    </div>
+
+    <div class="pill-chat" hidden>
+      <div class="pill-chat-top">
+        <button type="button" class="pill-back">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          Menu
+        </button>
+        <span class="pill-context" hidden></span>
+      </div>
+      <div class="pill-thread">
+        <div class="pill-log" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <div class="pill-chips" role="group" aria-label="Suggestions"></div>
+      </div>
+      <p class="pill-foot">{aiOn ? 'Answers come from an AI and can be wrong. Questions are logged anonymously.' : 'Questions go to Taylor by email.'}</p>
+      <div class="pill-botcheck" hidden></div>
+    </div>
+  </section>
+
+  <template class="pill-avatar"><Tangerine size={28} class="pill-avatar-icon" /></template>
+  <script type="application/json" set:html={JSON.stringify(config)} />
+</div>
+
+<script>
+  import { initGuide } from '../lib/guide';
+  initGuide(document.getElementById('pill')!);
+</script>

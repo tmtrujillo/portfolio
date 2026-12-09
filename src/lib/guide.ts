@@ -1,111 +1,81 @@
----
-// TA, Taylor's teaching assistant: one element that lives in the layout and
-// persists across page changes, so the conversation follows the visitor.
+// The site guide's logic: what it says, which chips it offers, and how it asks
+// the TA Worker. Pill.astro holds the markup and calls initGuide() once; the
+// pill persists across page changes, so the conversation follows the visitor.
 //
-// Modes (data-mode):
-//   hero      full-screen welcome at the top of the home page
-//   dock      small open panel in the corner (desktop default elsewhere)
-//   collapsed just the "Ask TA" button (phones, or when minimized)
-//   sheet     opened from the button on a phone
+// Layers, so the guide is never broken:
+//   no JavaScript  → the pill is a plain row of links (see Pill.astro)
+//   AI off         → scripted chips, spotlight cards and an email fallback
+//   AI on          → typed questions go to the TA Worker (config.endpoint)
 //
-// Layers, so TA is never broken:
-//   no JavaScript  → the home page's own links and case studies still work
-//   AI off         → scripted chips, spotlight cards, and an email fallback
-//   AI on          → free-form questions go to the TA Worker (data-endpoint)
-import { TRACK_INFO, getProjects, taCatalog } from '../lib/projects';
-import { TA_ENDPOINT, TURNSTILE_SITE_KEY } from '../lib/ta-config';
-import '../styles/ta.css';
+// "TA" stays in code identifiers, storage keys, analytics names and the
+// Worker. The visible UI uses no name until Taylor picks one.
+import { countEvent } from './analytics';
 
-const base = import.meta.env.BASE_URL;
-const CONTACT_EMAIL = 'hello@taylortrujillo.me';
+type CatalogItem = {
+  slug: string; url: string; title: string; tag: string; track: string;
+  metric: string | null; metricLabel: string | null; teaser: string;
+};
+export type GuideConfig = {
+  base: string;
+  email: string;
+  endpoint: string;
+  turnstileKey: string;
+  tracks: Record<string, { label: string; spotlight: string }>;
+  catalog: CatalogItem[];
+};
+// bridge: the "you're on page X" line. Only the latest one is kept.
+// asked: a typed question. sources: an AI answer and the files it drew on.
+type Message = { from: 'ta' | 'you'; text: string; card?: string; bridge?: boolean; asked?: boolean; sources?: string[] };
+type View = 'menu' | 'chat';
+type State = {
+  messages: Message[];
+  pageStart: number; // first message said on the current page
+  track: string | null;
+  preset: string | null;
+  presetDone: boolean;
+  spotlight: string | null;
+  lastPath: string | null; // the page the guide last spoke on
+  view: View; // the panel view to show when the pill opens
+};
+// jump: scrolls the page to a section, so it closes the panel instead of
+// switching to the chat.
+type Chip = { label: string; primary?: boolean; href?: string; run?: () => void; jump?: boolean };
+type Page = {
+  kind: 'home' | 'case' | 'track' | 'resume' | 'other';
+  caseSlug?: string; caseTitle?: string; caseTrack?: string; trackKey?: string;
+};
 
-const catalog = taCatalog(await getProjects(), base);
-const tracks = Object.fromEntries(
-  Object.entries(TRACK_INFO).map(([key, t]) => [key, { label: t.long, spotlight: t.spotlight }]),
-);
-const config = { base, email: CONTACT_EMAIL, endpoint: TA_ENDPOINT, turnstileKey: TURNSTILE_SITE_KEY, tracks, catalog };
-// Until the Worker is live, the question box is honest about what it does:
-// it hands the question to Taylor by email.
-const aiOn = Boolean(TA_ENDPOINT);
----
-<div id="ta" class="ta" data-mode="collapsed" transition:persist="ta">
-  <button type="button" class="ta-launcher" aria-controls="ta-window" aria-expanded="false">
-    <span class="ta-sprite ta-sprite--small" aria-hidden="true"><span>TA</span></span>
-    <span>Ask TA</span>
-  </button>
+const STORE_KEY = 'ta-state';
+const SESSION_KEY = 'ta-session';
+const MAX_MESSAGES = 30;
 
-  <section id="ta-window" class="ta-window" aria-labelledby="ta-title">
-    <header class="ta-bar">
-      <!-- Replace with the TA sprite when the pixel art is ready. -->
-      <span class="ta-sprite" aria-hidden="true"><span>TA</span></span>
-      <span class="ta-bar-text">
-        <span id="ta-title" class="ta-name">TA</span>
-        <span class="ta-role">Taylor's AI teaching assistant</span>
-        <span class="ta-context" hidden></span>
-      </span>
-      <button type="button" class="ta-minimize" aria-label="Minimize TA">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
-      </button>
-    </header>
+export function initGuide(root: HTMLElement) {
+  const config: GuideConfig = JSON.parse(root.querySelector('script[type="application/json"]')!.textContent!);
+  const aiOn = Boolean(config.endpoint);
+  const bySlug = new Map(config.catalog.map((c) => [c.slug, c]));
+  const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
 
-    <div class="ta-log" role="log" aria-live="polite" aria-label="Conversation with TA"></div>
-    <div class="ta-chips" role="group" aria-label="Suggestions"></div>
-
-    <form class="ta-ask" novalidate>
-      <label for="ta-question" class="ta-ask-label">{aiOn ? 'Ask TA a question' : 'Send Taylor a question'}</label>
-      <div class="ta-ask-row">
-        <input id="ta-question" name="question" type="text" maxlength="500" autocomplete="off" placeholder={aiOn ? "Ask about Taylor's work…" : 'Send Taylor a question…'} />
-        <button type="submit">{aiOn ? 'Ask' : 'Send'}</button>
-      </div>
-    </form>
-    <p class="ta-foot">{aiOn ? 'TA is an AI and can make mistakes. Questions are logged anonymously.' : 'Questions go to Taylor by email.'}</p>
-    <div class="ta-botcheck" hidden></div>
-  </section>
-
-  <script type="application/json" id="ta-config" set:html={JSON.stringify(config)} />
-</div>
-
-<script>
-  import { countEvent } from '../lib/analytics';
-
-  type CatalogItem = {
-    slug: string; url: string; title: string; tag: string; track: string;
-    metric: string | null; metricLabel: string | null; teaser: string;
-  };
-  // bridge: TA's "you're on page X" line. Only the latest one is kept.
-  // asked: a typed question. sources: an AI answer and the files it drew on.
-  type Message = { from: 'ta' | 'you'; text: string; card?: string; bridge?: boolean; asked?: boolean; sources?: string[] };
-  type State = {
-    messages: Message[];
-    pageStart: number; // first message said on the current page
-    track: string | null;
-    preset: string | null;
-    presetDone: boolean;
-    spotlight: string | null;
-    lastPath: string | null; // the page TA last spoke on
-    collapsed: boolean | null; // the visitor's own choice, if they made one
-  };
-  type Chip = { label: string; primary?: boolean; href?: string; run?: () => void };
-
-  const STORE_KEY = 'ta-state';
-  const root = document.getElementById('ta')!;
-  const config = JSON.parse(document.getElementById('ta-config')!.textContent!);
-  const catalog: CatalogItem[] = config.catalog;
-  const bySlug = new Map(catalog.map((c) => [c.slug, c]));
-  const log = root.querySelector<HTMLElement>('.ta-log')!;
-  const chipsBox = root.querySelector<HTMLElement>('.ta-chips')!;
-  const contextLine = root.querySelector<HTMLElement>('.ta-context')!;
-  const launcher = root.querySelector<HTMLButtonElement>('.ta-launcher')!;
-  const minimize = root.querySelector<HTMLButtonElement>('.ta-minimize')!;
-  const form = root.querySelector<HTMLFormElement>('.ta-ask')!;
-  const input = root.querySelector<HTMLInputElement>('#ta-question')!;
+  const toggle = $<HTMLButtonElement>('.pill-toggle');
+  const toggleLabel = $<HTMLElement>('.pill-toggle-label');
+  const form = $<HTMLFormElement>('.pill-ask');
+  const input = $<HTMLInputElement>('.pill-input');
+  const sendButton = $<HTMLButtonElement>('.pill-send');
+  const closeButton = $<HTMLButtonElement>('.pill-close');
+  const panel = $<HTMLElement>('.pill-panel');
+  const menuView = $<HTMLElement>('.pill-menu');
+  const chatView = $<HTMLElement>('.pill-chat');
+  const backButton = $<HTMLButtonElement>('.pill-back');
+  const contextLine = $<HTMLElement>('.pill-context');
+  const starters = $<HTMLElement>('.pill-starters');
+  const thread = $<HTMLElement>('.pill-thread');
+  const log = $<HTMLElement>('.pill-log');
+  const chipsBox = $<HTMLElement>('.pill-chips');
+  const avatar = root.querySelector<HTMLTemplateElement>('template.pill-avatar');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  // Keep 1200px in step with the docked layout rules in ta.css.
-  const wide = window.matchMedia('(min-width: 1200px)');
 
   // ---- State -------------------------------------------------------------
   function load(): State {
-    const blank: State = { messages: [], pageStart: 0, track: null, preset: null, presetDone: false, spotlight: null, lastPath: null, collapsed: null };
+    const blank: State = { messages: [], pageStart: 0, track: null, preset: null, presetDone: false, spotlight: null, lastPath: null, view: 'menu' };
     try {
       return { ...blank, ...JSON.parse(sessionStorage.getItem(STORE_KEY) ?? '{}') };
     } catch {
@@ -113,7 +83,6 @@ const aiOn = Boolean(TA_ENDPOINT);
     }
   }
   const state = load();
-  const MAX_MESSAGES = 30;
   function save() {
     const extra = state.messages.length - MAX_MESSAGES;
     if (extra > 0) {
@@ -123,15 +92,11 @@ const aiOn = Boolean(TA_ENDPOINT);
     try {
       sessionStorage.setItem(STORE_KEY, JSON.stringify(state));
     } catch {
-      /* private mode: TA still works, it just forgets on reload */
+      /* private mode: the guide still works, it just forgets on reload */
     }
   }
 
   // ---- Page context ------------------------------------------------------
-  type Page = {
-    kind: 'home' | 'case' | 'track' | 'resume' | 'other';
-    caseSlug?: string; caseTitle?: string; caseTrack?: string; trackKey?: string;
-  };
   let page: Page = { kind: 'other' };
   let sections: HTMLElement[] = [];
   let currentSection = -1;
@@ -142,104 +107,49 @@ const aiOn = Boolean(TA_ENDPOINT);
     if (article) {
       return { kind: 'case', caseSlug: article.dataset.caseSlug, caseTitle: article.dataset.caseTitle, caseTrack: article.dataset.caseTrack };
     }
-    if (document.querySelector('.ta-stage')) return { kind: 'home' };
+    const path = location.pathname.replace(/index\.html$/, '');
+    if (path === config.base || path === config.base.replace(/\/$/, '')) return { kind: 'home' };
     const trackPage = document.querySelector<HTMLElement>('[data-track-page]');
     if (trackPage) return { kind: 'track', trackKey: trackPage.dataset.trackPage };
     if (document.querySelector('[data-ta-page="resume"]')) return { kind: 'resume' };
     return { kind: 'other' };
   }
 
-  // ---- Modes -------------------------------------------------------------
-  function heroActive(y = window.scrollY) {
-    const stage = document.querySelector<HTMLElement>('.ta-stage');
-    if (!stage) return false;
-    const pin = Math.max(stage.offsetHeight - window.innerHeight, 0);
-    // Dock halfway through the pause, while the stage is still pinned.
-    return y < pin * 0.5 + 1;
+  // ---- Open, close and views ---------------------------------------------
+  function isOpen() {
+    return root.dataset.state === 'open';
   }
 
-  // Where a page change is headed. The page smooth-scrolls to a #link or back
-  // to a saved spot after it appears, so the scroll position at that moment is
-  // still the top. Deciding from the destination keeps TA from flashing to
-  // the center on the way to the project grid.
-  let pendingY: number | null = null;
-  let pendingTimer = 0;
-  function destinationY(): number | null {
-    const saved = history.state?.scrollY;
-    if (typeof saved === 'number' && saved > 0) return saved;
-    const id = decodeURIComponent(location.hash.slice(1));
-    const target = id ? document.getElementById(id) : null;
-    if (target) return target.getBoundingClientRect().top + window.scrollY;
-    return null;
-  }
-  function expectScrollTo(y: number | null) {
-    pendingY = y;
-    clearTimeout(pendingTimer);
-    // Stop waiting if the scroll never arrives (e.g. the visitor took over).
-    if (y !== null) pendingTimer = window.setTimeout(() => { pendingY = null; onScroll(); }, 1500);
+  function showView(view: View) {
+    state.view = view;
+    save();
+    menuView.hidden = view !== 'menu';
+    chatView.hidden = view !== 'chat';
+    root.dataset.view = view;
+    if (view === 'chat') requestAnimationFrame(pinLog);
   }
 
-  // Phones always rest as the button, so TA never covers what they're reading.
-  // A very short screen (a phone on its side) has no room for the welcome
-  // under the headline, so TA starts as the button there.
-  const tall = window.matchMedia('(min-height: 520px)');
-  function wantedMode(y = pendingY ?? window.scrollY): string {
-    if (heroActive(y) && tall.matches) return 'hero';
-    if (state.collapsed === true || !wide.matches) return 'collapsed';
-    return 'dock';
+  function open() {
+    if (isOpen()) return;
+    countEvent('ta-open', 'TA: opened the pill');
+    root.dataset.state = 'open';
+    toggle.setAttribute('aria-expanded', 'true');
+    panel.hidden = false;
+    showView(state.view);
+    input.focus({ preventScroll: true });
   }
 
-  // In hero mode TA sits just under the home headline, so the visitor sees
-  // who Taylor is before the chat.
-  function placeHero() {
-    const headline = document.querySelector<HTMLElement>('.ta-stage-headline');
-    if (!headline) return;
-    root.style.setProperty('--ta-hero-top', `${Math.round(headline.getBoundingClientRect().bottom + 28)}px`);
+  /** returnFocus: put focus back on the pill (Esc and the close button). */
+  function close({ returnFocus = false } = {}) {
+    if (!isOpen()) return;
+    root.dataset.state = 'closed';
+    toggle.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    if (returnFocus) toggle.focus();
   }
 
-  function applyMode(mode: string) {
-    if (mode === 'hero') placeHero();
-    root.dataset.mode = mode;
-    launcher.setAttribute('aria-expanded', String(mode !== 'collapsed'));
-    document.documentElement.classList.toggle('ta-is-hero', mode === 'hero');
-    document.documentElement.classList.toggle('ta-docked', mode === 'dock');
-    // The window changed size: keep the newest message in view.
-    requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
-  }
-
-  // Resolves once the new mode is on screen, so callers can move keyboard
-  // focus to something that is visible by then.
-  function setMode(mode: string, { animate = true } = {}): Promise<void> {
-    if (root.dataset.mode === mode) return Promise.resolve();
-    const apply = () => applyMode(mode);
-    const canAnimate = animate && !reducedMotion.matches && 'startViewTransition' in document;
-    if (!canAnimate) {
-      apply();
-      return Promise.resolve();
-    }
-    const transition = (document as any).startViewTransition(apply);
-    // A skipped animation (e.g. the visitor clicked away mid-move) is fine.
-    transition.ready.catch(() => {});
-    return transition.updateCallbackDone.catch(() => {});
-  }
-
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      // Mid-way through a page change's scroll: hold still until it lands.
-      if (pendingY !== null) {
-        if (Math.abs(window.scrollY - pendingY) > 2) return;
-        expectScrollTo(null);
-      }
-      const mode = root.dataset.mode;
-      if (mode === 'hero') placeHero();
-      const hero = heroActive() && tall.matches;
-      if (hero && mode !== 'hero') setMode('hero');
-      else if (!hero && mode === 'hero') setMode(wantedMode());
-    });
+  function setLabel() {
+    toggleLabel.textContent = page.kind === 'case' ? 'Ask about this project' : 'Taylor';
   }
 
   // ---- Rendering (DOM nodes only: visitor text is never parsed as HTML) --
@@ -253,18 +163,18 @@ const aiOn = Boolean(TA_ENDPOINT);
   function renderCard(slug: string) {
     const item = bySlug.get(slug);
     if (!item) return null;
-    const card = el('a', 'ta-card');
+    const card = el('a', 'pill-card');
     card.href = item.url;
     // Same order as the site's project cards: what it is, then the result.
-    card.append(el('span', 'ta-card-tag', item.tag));
-    card.append(el('span', 'ta-card-title', item.title));
+    card.append(el('span', 'pill-card-tag', item.tag));
+    card.append(el('span', 'pill-card-title', item.title));
     if (item.metric) {
-      card.append(el('span', 'ta-card-metric', item.metric));
-      if (item.metricLabel) card.append(el('span', 'ta-card-label', item.metricLabel));
+      card.append(el('span', 'pill-card-metric', item.metric));
+      if (item.metricLabel) card.append(el('span', 'pill-card-label', item.metricLabel));
     } else {
-      card.append(el('span', 'ta-card-label', item.teaser));
+      card.append(el('span', 'pill-card-label', item.teaser));
     }
-    card.append(el('span', 'ta-card-open', 'Open the case study →'));
+    card.append(el('span', 'pill-card-open', 'Open the case study →'));
     return card;
   }
 
@@ -273,10 +183,19 @@ const aiOn = Boolean(TA_ENDPOINT);
     const item = bySlug.get(slug);
     if (!item) return null;
     const reading = page.caseSlug === slug;
-    const link = el('a', 'ta-card-mini', reading ? `${item.title} (you're here)` : `${item.title} →`);
+    const link = el('a', 'pill-card-mini', reading ? `${item.title} (you're here)` : `${item.title} →`);
     link.href = item.url;
     if (reading) link.setAttribute('aria-current', 'page');
     return link;
+  }
+
+  // A reply: the tangerine avatar beside a light tangerine bubble.
+  function replyRow(className = '') {
+    const row = el('div', `pill-msg pill-msg--ta ${className}`.trim());
+    if (avatar) row.append(avatar.content.cloneNode(true));
+    const bubble = el('div', 'pill-bubble');
+    row.append(bubble);
+    return { row, bubble };
   }
 
   // Each page starts the log fresh: earlier messages wait behind a button, so
@@ -287,25 +206,34 @@ const aiOn = Boolean(TA_ENDPOINT);
     log.replaceChildren();
     const earlier = Math.min(state.pageStart, state.messages.length);
     if (earlier > 0) {
-      const toggle = el('button', 'ta-earlier', showEarlier ? 'Hide earlier messages' : `Show earlier messages (${earlier})`);
-      toggle.type = 'button';
-      toggle.setAttribute('aria-expanded', String(showEarlier));
-      toggle.addEventListener('click', () => {
+      const button = el('button', 'pill-earlier', showEarlier ? 'Hide earlier messages' : `Show earlier messages (${earlier})`);
+      button.type = 'button';
+      button.setAttribute('aria-expanded', String(showEarlier));
+      button.addEventListener('click', () => {
         showEarlier = !showEarlier;
         renderLog();
-        if (showEarlier) log.scrollTop = 0;
-        log.querySelector<HTMLButtonElement>('.ta-earlier')?.focus();
+        if (showEarlier) thread.scrollTop = 0;
+        log.querySelector<HTMLButtonElement>('.pill-earlier')?.focus();
       });
-      log.append(toggle);
+      log.append(button);
     }
-    // A card shows in full only while it's TA's latest message and isn't the
-    // page on screen. Older ones shrink to a link, so the chat doesn't keep
-    // pointing at a case study the visitor has moved past.
+    // A card shows in full only while it's the guide's latest message and
+    // isn't the page on screen. Older ones shrink to a link.
     const newest = state.messages.length - 1;
     state.messages.forEach((m, i) => {
       if (i < earlier && !showEarlier) return;
-      if (i === earlier && earlier > 0 && showEarlier) log.append(el('p', 'ta-divider', 'On this page'));
-      const bubble = el('div', `ta-msg ta-msg--${m.from}`);
+      if (i === earlier && earlier > 0 && showEarlier) log.append(el('p', 'pill-divider', 'On this page'));
+      let bubble: HTMLElement;
+      if (m.from === 'ta') {
+        const reply = replyRow();
+        log.append(reply.row);
+        bubble = reply.bubble;
+      } else {
+        const row = el('div', 'pill-msg pill-msg--you');
+        bubble = el('div', 'pill-bubble');
+        row.append(bubble);
+        log.append(row);
+      }
       bubble.append(el('p', '', m.text));
       if (m.card) {
         const full = i === newest && m.card !== page.caseSlug;
@@ -314,15 +242,11 @@ const aiOn = Boolean(TA_ENDPOINT);
       }
       const sources = renderSources(m.sources);
       if (sources) bubble.append(sources);
-      log.append(bubble);
     });
-    // Once the visitor has asked something on this page, the dock may grow
-    // taller so the answer has room (see ta.css).
-    root.toggleAttribute('data-talking', state.messages.slice(earlier).some((m) => m.asked));
-    log.scrollTop = log.scrollHeight;
+    pinLog();
   }
 
-  // "Pulled from" links under an AI answer: the files TA drew on.
+  // "Pulled from" links under an AI answer: the files the answer drew on.
   function renderSources(slugs?: string[]) {
     const links = (slugs ?? [])
       .map((slug) => {
@@ -332,10 +256,10 @@ const aiOn = Boolean(TA_ENDPOINT);
       })
       .filter((x): x is { title: string; url: string } => x !== null);
     if (!links.length) return null;
-    const box = el('p', 'ta-sources');
-    box.append(el('span', 'ta-sources-label', 'Pulled from'));
+    const box = el('p', 'pill-sources');
+    box.append(el('span', 'pill-sources-label', 'Pulled from'));
     for (const link of links) {
-      const a = el('a', 'ta-source', link.title);
+      const a = el('a', 'pill-source', link.title);
       a.href = link.url;
       box.append(a);
     }
@@ -357,30 +281,53 @@ const aiOn = Boolean(TA_ENDPOINT);
   // Keep the newest message in view. If it's taller than the space, show
   // its first line so the visitor reads an answer from the start.
   function pinLog() {
+    if (chatView.hidden) return;
     const last = log.lastElementChild as HTMLElement | null;
     if (!last) return;
-    log.scrollTop = last.offsetHeight > log.clientHeight ? last.offsetTop - log.offsetTop : log.scrollHeight;
+    const lastTop = last.getBoundingClientRect().top - thread.getBoundingClientRect().top + thread.scrollTop;
+    thread.scrollTop = last.offsetHeight > thread.clientHeight ? lastTop : thread.scrollHeight;
+  }
+
+  function chipNode(chip: Chip, onRun?: () => void) {
+    const node = chip.href ? el('a', 'pill-chip', chip.label) : el('button', 'pill-chip', chip.label);
+    if (chip.primary) node.classList.add('pill-chip--primary');
+    if (chip.href) {
+      (node as HTMLAnchorElement).href = chip.href;
+      if (chip.href.startsWith('mailto:')) node.addEventListener('click', () => countEvent('ta-email', `TA: email button (${chip.label})`));
+    } else {
+      (node as HTMLButtonElement).type = 'button';
+      node.addEventListener('click', () => {
+        onRun?.();
+        chip.run?.();
+      });
+    }
+    return node;
   }
 
   function renderChips(chips: Chip[]) {
-    chipsBox.replaceChildren();
-    for (const chip of chips) {
-      const node = chip.href ? el('a', 'ta-chip', chip.label) : el('button', 'ta-chip', chip.label);
-      if (chip.primary) node.classList.add('ta-chip--primary');
-      if (chip.href) {
-        (node as HTMLAnchorElement).href = chip.href;
-        if (chip.href.startsWith('mailto:')) node.addEventListener('click', () => countEvent('ta-email', `TA: email button (${chip.label})`));
-      } else {
-        (node as HTMLButtonElement).type = 'button';
-        node.addEventListener('click', () => chip.run?.());
-      }
-      chipsBox.append(node);
-    }
+    chipsBox.replaceChildren(...chips.map((chip) => chipNode(chip)));
     // The chips changed height, so the conversation did too.
     pinLog();
   }
 
+  // The menu's "Or ask the tangerine" chips. A chip that talks switches the
+  // panel to the chat; focus follows to the chat's first chip.
+  function renderStarters() {
+    const chips = starterChips().slice(0, 3);
+    starters.replaceChildren(...chips.map((chip) => chipNode(chip, chip.jump ? undefined : () => showView('chat'))));
+    starters.closest<HTMLElement>('.pill-ask-more')!.hidden = chips.length === 0;
+  }
+
+  function focusChat() {
+    (chipsBox.querySelector<HTMLElement>('.pill-chip') ?? input).focus({ preventScroll: true });
+  }
+
   // ---- Conversation flows -------------------------------------------------
+  // A label mid-sentence: lowercase, except acronyms ("AI enablement").
+  function inSentence(label: string) {
+    return label.replace(/\S+/g, (word) => (word.length > 1 && word === word.toUpperCase() ? word : word.toLowerCase()));
+  }
+
   function trackLabel(key: string | null) {
     return key ? config.tracks[key]?.label ?? null : null;
   }
@@ -391,8 +338,9 @@ const aiOn = Boolean(TA_ENDPOINT);
     state.track = key;
     state.spotlight = track.spotlight;
     heard(track.label);
-    say(`Here's where I'd start for ${track.label.toLowerCase()} roles:`, track.spotlight);
+    say(`Here's where I'd start for ${inSentence(track.label)} roles:`, track.spotlight);
     refreshChips();
+    focusChat();
   }
 
   function trackChips(): Chip[] {
@@ -400,10 +348,18 @@ const aiOn = Boolean(TA_ENDPOINT);
       ...Object.keys(config.tracks).map((key, i) => ({ label: config.tracks[key].label, primary: i === 0, run: () => pickTrack(key) })),
       { label: 'Just browsing', run: () => {
         heard('Just browsing');
-        say('Welcome! The highlights are just below. Ask me anything along the way.');
+        say('Welcome! The work is on the home page. Ask me anything along the way.');
         refreshChips();
+        focusChat();
       } },
     ];
+  }
+
+  function askForTrack() {
+    heard('Help me pick a case study');
+    say("Happy to. What are you hiring for? I'll start you with the right case study.");
+    renderChips(trackChips());
+    focusChat();
   }
 
   function spotlightChips(): Chip[] {
@@ -416,6 +372,7 @@ const aiOn = Boolean(TA_ENDPOINT);
       state.spotlight = null;
       say('No problem. What are you hiring for?');
       renderChips(trackChips());
+      focusChat();
     } });
     return chips;
   }
@@ -423,6 +380,7 @@ const aiOn = Boolean(TA_ENDPOINT);
   function jumpTo(index: number) {
     const heading = sections[index];
     if (!heading) return;
+    close();
     heading.setAttribute('tabindex', '-1');
     heading.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
     heading.focus({ preventScroll: true });
@@ -437,41 +395,56 @@ const aiOn = Boolean(TA_ENDPOINT);
     const here = Math.max(currentSection, -1);
     const chips: Chip[] = [];
 
-    if (role >= 0 && here < role) chips.push({ label: "What was Taylor's role?", run: () => jumpTo(role) });
-    if (results >= 0 && here < results) chips.push({ label: 'Skip to results', primary: true, run: () => jumpTo(results) });
+    if (role >= 0 && here < role) chips.push({ label: "What was Taylor's role?", jump: true, run: () => jumpTo(role) });
+    if (results >= 0 && here < results) chips.push({ label: 'Skip to results', primary: true, jump: true, run: () => jumpTo(results) });
     const next = here + 1;
     if (next < sections.length && next !== role && next !== results && next !== learned) {
-      chips.push({ label: `Next: ${sections[next].textContent?.trim()}`, run: () => jumpTo(next) });
+      chips.push({ label: `Next: ${sections[next].textContent?.trim()}`, jump: true, run: () => jumpTo(next) });
     }
-    if (results >= 0 && here >= results && learned > here) chips.push({ label: 'What did Taylor learn?', run: () => jumpTo(learned) });
+    if (results >= 0 && here >= results && learned > here) chips.push({ label: 'What did Taylor learn?', jump: true, run: () => jumpTo(learned) });
     if (results < 0 || here >= results) {
       const track = page.caseTrack ?? state.track;
-      chips.push({ label: 'More work like this', primary: chips.length === 0, href: track ? `${config.base}for/${track}/` : `${config.base}#featured-projects` });
+      chips.push({ label: 'More work like this', primary: chips.length === 0, href: track ? `${config.base}for/${track}/` : `${config.base}#work` });
       chips.push({ label: 'Email Taylor about this', href: emailHref(`About your case study: ${page.caseTitle ?? ''}`, '') });
     }
     return chips;
   }
 
-  function refreshChips() {
-    if (page.kind === 'case') return renderChips(sectionChips());
+  function pageChips(): Chip[] {
+    if (page.kind === 'case') return sectionChips();
     if (page.kind === 'track' && page.trackKey) {
       const spot = config.tracks[page.trackKey]?.spotlight;
       const item = spot ? bySlug.get(spot) : null;
-      return renderChips([
+      return [
         ...(item ? [{ label: `My top pick: ${item.title}`, primary: true, href: item.url }] : []),
-        { label: 'All work', href: `${config.base}#featured-projects` },
-      ]);
+        { label: 'All work', href: `${config.base}#work` },
+      ];
     }
     if (page.kind === 'resume') {
       const spot = state.spotlight ? bySlug.get(state.spotlight) : null;
-      return renderChips([
+      return [
         ...(spot ? [{ label: `My top pick: ${spot.title}`, primary: true, href: spot.url }] : []),
-        { label: 'See the case studies', primary: !spot, href: `${config.base}#featured-projects` },
+        { label: 'See the case studies', primary: !spot, href: `${config.base}#work` },
         { label: 'Email Taylor', href: emailHref('From your resume', '') },
-      ]);
+      ];
     }
-    if (state.spotlight || state.messages.some((m) => m.from === 'you')) return renderChips(spotlightChips());
-    return renderChips(trackChips());
+    if (state.spotlight || state.messages.some((m) => m.from === 'you')) return spotlightChips();
+    return trackChips();
+  }
+
+  function refreshChips() {
+    renderChips(pageChips());
+    renderStarters();
+  }
+
+  function starterChips(): Chip[] {
+    if (page.kind === 'case') return sectionChips();
+    const chips: Chip[] = [{ label: 'Help me pick a case study', run: askForTrack }];
+    if (aiOn) chips.push({ label: 'What does Taylor build?', run: () => { void ask('What does Taylor build?'); } });
+    const spotKey = page.kind === 'track' && page.trackKey ? config.tracks[page.trackKey]?.spotlight : state.spotlight;
+    const spot = spotKey ? bySlug.get(spotKey) : null;
+    if (spot && spot.slug !== page.caseSlug) chips.push({ label: `My top pick: ${spot.title}`, href: spot.url });
+    return chips;
   }
 
   function emailHref(subject: string, body: string) {
@@ -535,7 +508,7 @@ const aiOn = Boolean(TA_ENDPOINT);
         state.spotlight = bySlug.has(preset.featured[0]) ? preset.featured[0] : config.tracks[preset.track].spotlight;
         state.messages = [];
         state.lastPath = location.pathname;
-        say(typeof preset.greeting === 'string' && preset.greeting ? preset.greeting : "Hi! I'm TA, Taylor's teaching assistant. Here's where I'd start:", state.spotlight ?? undefined);
+        say(typeof preset.greeting === 'string' && preset.greeting ? preset.greeting : "Hi! Here's where I'd start:", state.spotlight ?? undefined);
         return;
       }
       state.preset = null;
@@ -548,16 +521,16 @@ const aiOn = Boolean(TA_ENDPOINT);
 
     if (state.messages.length === 0) {
       state.pageStart = 0;
-      if (page.kind === 'case') say(`Hi! I'm TA, Taylor's teaching assistant. You're reading “${page.caseTitle}.” Ask me anything about it, or I can jump you to a section.`);
-      else if (page.kind === 'resume') say("Hi! I'm TA, Taylor's teaching assistant. You're on Taylor's resume. Want the story behind a result? The case studies have the details.");
-      else if (page.kind === 'home') say("Hi! I'm TA, Taylor's teaching assistant. What are you hiring for? I'll start you with the right case study.");
-      else say("Hi! I'm TA, Taylor's teaching assistant. Ask me about Taylor's work anytime.");
+      if (page.kind === 'case') say(`Hi! You're reading “${page.caseTitle}.” Ask me anything about it, or I can jump you to a section.`);
+      else if (page.kind === 'resume') say("Hi! You're on Taylor's resume. Want the story behind a result? The case studies have the details.");
+      else if (page.kind === 'home') say("Hi! Ask me anything about Taylor's work, or tell me what you're hiring for and I'll pick a case study.");
+      else say("Hi! Ask me about Taylor's work anytime.");
       return;
     }
 
-    // A new page mid-conversation: say where they are, so TA's last line
-    // always matches the buttons below it. Older "where you are" lines go,
-    // so they don't pile up as the visitor moves around.
+    // A new page mid-conversation: say where they are, so the last line
+    // always matches the chips below it. Older "where you are" lines go, so
+    // they don't pile up as the visitor moves around.
     state.messages = state.messages.filter((m) => !m.bridge);
     state.pageStart = state.messages.length;
     const [text, card] = bridgeLine();
@@ -570,12 +543,12 @@ const aiOn = Boolean(TA_ENDPOINT);
     if (page.kind === 'case') return [`You're reading “${page.caseTitle}.” I'll follow along. Ask me anything about it.`];
     if (page.kind === 'track' && page.trackKey) {
       const label = trackLabel(page.trackKey);
-      return [label ? `Here's Taylor's ${label.toLowerCase()} work. My top pick is first.` : "Here's more of Taylor's work."];
+      return [label ? `Here's Taylor's ${inSentence(label)} work. My top pick is first.` : "Here's more of Taylor's work."];
     }
     if (page.kind === 'resume') return ["You're on Taylor's resume. Want the story behind a result? The case studies have the details."];
     if (page.kind === 'home') {
       const label = trackLabel(state.track);
-      if (label && state.spotlight) return [`Welcome back. For ${label.toLowerCase()} roles, I'd still start here:`, state.spotlight];
+      if (label && state.spotlight) return [`Welcome back. For ${inSentence(label)} roles, I'd still start here:`, state.spotlight];
       return ["Welcome back. Ask me anything, or tell me what you're hiring for."];
     }
     return ["Ask me anything about Taylor's work while you're here."];
@@ -583,9 +556,9 @@ const aiOn = Boolean(TA_ENDPOINT);
 
   // ---- Questions -----------------------------------------------------------
   // With no Worker address, a typed question goes to Taylor by email. With
-  // one, TA asks the Worker and streams the answer. Every way that can fail
-  // (Worker down, AI switched off, daily limit, too many questions, no
-  // connection) ends at the same email fallback, and never at an error.
+  // one, the guide asks the Worker and streams the answer. Every way that
+  // can fail (Worker down, AI switched off, daily limit, too many questions,
+  // no connection) ends at the same email fallback, and never at an error.
 
   function fallbackChips(question: string): Chip[] {
     const subject = page.caseTitle ? `Question about ${page.caseTitle}` : 'Question from your portfolio';
@@ -599,17 +572,16 @@ const aiOn = Boolean(TA_ENDPOINT);
     renderChips(fallbackChips(question));
   }
 
-  // Why the Worker said no, in TA's voice. Each still offers the email button.
+  // Why the Worker said no, in the guide's voice. Each offers the email button.
   const FALLBACK_LINES: Record<string, string> = {
     slow_down: "I'm answering a lot of questions right now. Give me a minute and ask again, or send this one to Taylor.",
     message_too_long: "That one's too long for me. Try a shorter question, or send the full version to Taylor.",
     daily_cap: "I've answered all the questions I can for today. Taylor can take this one by email.",
     llm_off: "I'm away from my desk right now, so Taylor is taking questions by email.",
   };
-  const DEFAULT_FALLBACK = "I couldn't reach my lesson plans just now. Taylor can answer this one by email.";
+  const DEFAULT_FALLBACK = "I couldn't reach my notes just now. Taylor can answer this one by email.";
 
   // --- Bot check and session. One invisible check, then a short-lived pass.
-  const SESSION_KEY = 'ta-session';
   let turnstileLoading: Promise<void> | null = null;
   function loadTurnstile() {
     turnstileLoading ??= new Promise<void>((resolve, reject) => {
@@ -627,13 +599,13 @@ const aiOn = Boolean(TA_ENDPOINT);
     if (!config.turnstileKey) return null; // local testing: the Worker decides
     await loadTurnstile();
     const turnstile = (window as any).turnstile;
-    const holder = root.querySelector<HTMLElement>('.ta-botcheck')!;
+    const holder = $<HTMLElement>('.pill-botcheck');
     holder.hidden = false;
     let widget: string | undefined;
     return new Promise<string>((resolve, reject) => {
       const timer = window.setTimeout(() => reject(new Error('bot check timed out')), 15000);
       // Invisible for almost everyone. If Cloudflare needs a click, the
-      // checkbox appears under the question box.
+      // checkbox appears at the bottom of the chat.
       widget = turnstile.render(holder, {
         sitekey: config.turnstileKey,
         appearance: 'interaction-only',
@@ -695,20 +667,20 @@ const aiOn = Boolean(TA_ENDPOINT);
   let asking = false;
   function setAsking(on: boolean) {
     asking = on;
-    form.querySelector('button')!.toggleAttribute('disabled', on);
+    sendButton.toggleAttribute('disabled', on);
     root.toggleAttribute('data-thinking', on);
   }
 
   async function askWorker(question: string, history: { role: string; content: string }[]) {
     // The thinking line and the streaming text sit outside the screen
     // reader's live updates. The finished answer is announced once.
-    const bubble = el('div', 'ta-msg ta-msg--ta ta-msg--live');
-    bubble.setAttribute('aria-hidden', 'true');
-    const line = el('p', 'ta-thinking', 'Checking my lesson plans');
+    const { row, bubble } = replyRow('pill-msg--live');
+    row.setAttribute('aria-hidden', 'true');
+    const line = el('p', 'pill-thinking', 'Checking my notes');
     bubble.append(line);
-    log.append(bubble);
-    log.scrollTop = log.scrollHeight;
-    const status = el('p', 'sr-only', 'TA is checking the lesson plans.');
+    log.append(row);
+    thread.scrollTop = thread.scrollHeight;
+    const status = el('p', 'sr-only', 'Checking the notes on Taylor\'s work.');
     status.setAttribute('role', 'status');
     root.append(status);
 
@@ -743,28 +715,25 @@ const aiOn = Boolean(TA_ENDPOINT);
         if (shown) {
           line.className = '';
           line.textContent = shown;
-          log.scrollTop = log.scrollHeight;
+          thread.scrollTop = thread.scrollHeight;
         }
       }
       const { text, sources } = splitSources(raw);
       // No SOURCES line means the answer was cut off before the Worker
-      // finished checking it, so don't show it as TA's answer.
+      // finished checking it, so don't show it as an answer.
       if (!text || sources === null) return { ok: false as const, reason: null };
       return { ok: true as const, text, sources };
     } catch {
       return { ok: false as const, reason: null };
     } finally {
-      bubble.remove();
+      row.remove();
       status.remove();
     }
   }
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  async function ask(question: string) {
     if (asking) return;
-    const question = input.value.trim();
-    if (!question) return input.focus();
-    input.value = '';
+    showView('chat');
     // Counts that a question was asked, never what it said.
     countEvent('ta-question', 'TA: question asked');
     const history = chatHistory();
@@ -791,34 +760,49 @@ const aiOn = Boolean(TA_ENDPOINT);
       { label: 'Ask Taylor directly', href: emailHref(page.caseTitle ? `Question about ${page.caseTitle}` : 'Question from your portfolio', question) },
       ...(page.kind === 'case' ? sectionChips() : spotlightChips()).slice(0, 1),
     ]);
-    input.focus({ preventScroll: true });
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question || asking) return input.focus();
+    input.value = '';
+    void ask(question).then(() => {
+      if (isOpen()) input.focus({ preventScroll: true });
+    });
   });
 
-  launcher.addEventListener('click', () => {
-    countEvent('ta-open', 'TA: opened from the Ask TA button');
-    state.collapsed = false;
-    save();
-    setMode(wide.matches ? 'dock' : 'sheet').then(() => input.focus({ preventScroll: true }));
+  toggle.addEventListener('click', open);
+  closeButton.addEventListener('click', () => close({ returnFocus: true }));
+  backButton.addEventListener('click', () => {
+    showView('menu');
+    menuView.querySelector<HTMLElement>('a, button')?.focus();
   });
 
-  minimize.addEventListener('click', () => {
-    state.collapsed = true;
-    save();
-    setMode('collapsed').then(() => launcher.focus());
+  // Menu links and chip links leave the panel behind them.
+  panel.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a[href]')) close();
   });
 
-  // "Skip to TA" at the top of every page: keyboard and screen reader users
-  // reach TA without tabbing through the whole page first.
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      event.preventDefault();
+      close({ returnFocus: true });
+    }
+  });
+
+  // A click anywhere else closes the panel. Focus stays where they clicked.
+  document.addEventListener('pointerdown', (event) => {
+    if (isOpen() && !root.contains(event.target as Node)) close();
+  });
+
+  // "Skip to the site guide" at the top of every page.
   document.addEventListener('click', (event) => {
     const skip = (event.target as HTMLElement).closest?.('[data-ta-skip]');
     if (!skip) return;
     event.preventDefault();
-    if (root.dataset.mode === 'collapsed') return launcher.focus();
-    (chipsBox.querySelector<HTMLElement>('.ta-chip') ?? input).focus();
-  });
-
-  root.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && (root.dataset.mode === 'sheet' || root.dataset.mode === 'dock')) minimize.click();
+    if (isOpen()) input.focus();
+    else toggle.focus();
   });
 
   // ---- Page lifecycle (works with page transitions) -----------------------
@@ -826,30 +810,20 @@ const aiOn = Boolean(TA_ENDPOINT);
     page = readPage();
     root.dataset.page = page.kind;
     showEarlier = false;
+    setLabel();
     contextLine.hidden = page.kind !== 'resume';
     if (page.kind === 'resume') contextLine.textContent = 'Reading: Resume';
-    setMode(wantedMode(), { animate: false });
     watchSections();
     renderLog();
     await greet();
     refreshChips();
   }
 
-  // Before the new page is drawn, so TA's move animates with the transition.
-  document.addEventListener('astro:after-swap', () => {
-    page = readPage();
-    expectScrollTo(destinationY());
-    applyMode(wantedMode());
-  });
+  // The panel doesn't follow the visitor to the next page; the conversation does.
+  document.addEventListener('astro:after-swap', () => close());
   document.addEventListener('astro:page-load', onPage);
+  menuView.hidden = state.view !== 'menu';
+  chatView.hidden = state.view !== 'chat';
+  root.dataset.view = state.view;
   root.dataset.ready = '';
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => {
-    if (root.dataset.mode === 'hero') placeHero();
-    onScroll();
-  });
-  // The headline's height changes once the web font arrives.
-  document.fonts?.ready.then(() => { if (root.dataset.mode === 'hero') placeHero(); });
-  wide.addEventListener('change', () => setMode(wantedMode(), { animate: false }));
-  tall.addEventListener('change', () => setMode(wantedMode(), { animate: false }));
-</script>
+}
