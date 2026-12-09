@@ -5,8 +5,8 @@
 
 .ta {
   --ta-paper: var(--surface);
-  --ta-line: #d9d5c9;
-  --ta-muted: #4a5d61;
+  --ta-line: var(--line);
+  --ta-muted: var(--text-secondary);
   color: var(--ink);
 }
 
@@ -22,8 +22,9 @@
   flex-direction: column;
   gap: 0.85rem;
   background: var(--ta-paper);
-  border: 3px solid var(--ink);
-  box-shadow: 0 0 0 3px var(--ta-paper), 0 24px 60px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-hover);
   padding: 1.1rem;
   overflow: hidden;
 }
@@ -162,7 +163,7 @@
   cursor: pointer;
 }
 
-.ta-minimize:hover { background: #ebe7dc; }
+.ta-minimize:hover { background: var(--surface-neutral); }
 
 .ta-log {
   display: flex;
@@ -202,7 +203,7 @@
   align-items: center;
   gap: 0.6rem;
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -248,26 +249,26 @@
   flex-direction: column;
   gap: 0.3rem;
   background: #fff;
-  border: 1px solid #e4e0d5;
-  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card-sm);
   padding: 1rem 1.1rem;
   color: var(--ink);
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(15, 42, 46, 0.08);
+  box-shadow: var(--shadow-rest);
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .ta-card:hover {
   color: var(--ink);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(15, 42, 46, 0.14);
+  box-shadow: var(--shadow-hover);
 }
 
 .ta-card-tag {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -337,9 +338,9 @@
   transition: background var(--transition-fast);
 }
 
-.ta-chip:hover { background: #fbefc6; color: var(--ink); }
+.ta-chip:hover { background: var(--surface-neutral); color: var(--ink); }
 .ta-chip--primary { background: var(--highlighter); }
-.ta-chip--primary:hover { background: #e8bb33; }
+.ta-chip--primary:hover { background: #FFD9AE; }
 
 .ta-ask-label {
   position: absolute;
@@ -364,7 +365,7 @@
   min-height: 44px;
 }
 
-.ta-ask input::placeholder { color: #6b7c80; }
+.ta-ask input::placeholder { color: var(--text-secondary); }
 
 .ta-ask button {
   font: inherit;
@@ -387,7 +388,7 @@
 }
 
 .ta :focus-visible {
-  outline: 3px solid var(--highlighter);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -395,12 +396,8 @@
 /* A short pinned pause: TA docks a few scrolls in, then the work comes up. */
 .ta-stage {
   height: 115svh;
-  background-color: var(--ink);
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 16px 16px;
-  color: #fff;
+  background: var(--surface);
+  color: var(--text-primary);
 }
 
 /* Pins just below the header and fills the rest of the screen, so
@@ -416,12 +413,12 @@
 }
 
 .ta-stage-brand {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--highlighter);
+  color: var(--text-proof);
   text-align: center;
 }
 
@@ -429,24 +426,19 @@
   text-align: center;
   font-size: clamp(2rem, 4.2vw, 3.2rem);
   line-height: 1.08;
-  letter-spacing: -0.035em;
-  color: #fff;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
   margin: 0 auto;
   max-width: 820px;
   text-wrap: balance;
 }
 
-.ta-stage-headline .hl {
-  background: var(--highlighter);
-  color: var(--ink);
-  padding: 0 0.15em;
-}
 
 .ta-stage-more {
   margin-top: auto;
   align-self: center;
   font-weight: 700;
-  color: #fff;
+  color: var(--link);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -454,7 +446,7 @@
   padding: 0 1rem;
 }
 
-.ta-stage-more:hover { color: var(--highlighter); }
+.ta-stage-more:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
 
 /* While docked, keep every page clear of TA: content centers in the space
    to the left of the panel, and shrinks when that space is narrower.
@@ -546,7 +538,7 @@
 }
 .ta-msg--ta p.ta-sources { font-weight: 400; }
 .ta-sources-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -558,7 +550,7 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.ta-source:hover { text-decoration-thickness: 2px; background: #fbefc6; }
+.ta-source:hover { text-decoration-thickness: 2px; background: var(--tangerine-light); }
 .ta-ask button[disabled] { opacity: 0.55; cursor: progress; }
 .ta-botcheck { margin-top: -0.25rem; }
 .ta-botcheck[hidden] { display: none; }
