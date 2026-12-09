@@ -5,14 +5,24 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-// Remove HTML, comments and figure markup so TA reads plain prose.
+// Remove HTML, MDX imports and components, comments and figure markup so TA
+// reads plain prose.
 function toPlainText(markdown: string): string {
   return markdown
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/^import .*$/gm, '')
     .replace(/<figure[\s\S]*?<\/figure>/g, '')
     .replace(/<[^>]+>/g, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+}
+
+// A results chart (<ResultBars>) lives in frontmatter, so TA gets its bars,
+// caption and caveat as sentences.
+function chartText(chart?: { bars: { label: string; value: number; display?: string }[]; caption?: string; note?: string }): string {
+  if (!chart) return '';
+  const bars = chart.bars.map((b) => `${b.label}: ${b.display ?? `${b.value}%`}.`).join(' ');
+  return [bars, chart.caption, chart.note].filter(Boolean).join(' ');
 }
 
 export const GET: APIRoute = async () => {
@@ -30,7 +40,7 @@ export const GET: APIRoute = async () => {
       tracks: entry.data.tracks,
       skills: entry.data.skills,
       results: entry.data.results ?? [],
-      body: toPlainText(entry.body ?? ''),
+      body: [toPlainText(entry.body ?? ''), chartText(entry.data.chart)].filter(Boolean).join('\n\n'),
     }));
 
   return new Response(

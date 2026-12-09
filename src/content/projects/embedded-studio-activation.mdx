@@ -41,16 +41,31 @@ links:
   - label: "Install an embedded donation form"
     url: "https://prosupport.gofundme.com/hc/en-us/articles/37288721349659-Install-an-embedded-donation-form"
     source: "Help Center"
+chart:
+  bars:
+    - label: "Used at least one guide"
+      value: 49
+      display: "~49%"
+    - label: "Didn't use a guide"
+      value: 22
+      display: "~22%"
+  caption: "The comparison is on first donations, not clicks, so it shows whether the guidance did its job."
+  note: "This compares organizations that chose to use guides with those that didn't, so motivated organizations may be overrepresented. It's a strong association, not proof of cause."
 ---
 
-<figure class="case-figure">
-  <img src="/images/embedded-studio-activation/embedded-activation.svg" alt="Bar chart: about 49% of orgs that used a guide started taking donations, versus about 22% of orgs that did not">
-  <figcaption>The comparison is on first donations, not clicks, so it shows whether the guidance did its job.</figcaption>
-</figure>
+import Story from '../../components/Story.astro';
+import ResultBars from '../../components/ResultBars.astro';
 
 ## My role
 
 I led the education program: finding where organizations stalled, designing and producing the guidance across video, Academy, in-app, and live webinars, and analyzing the results.
+
+<Story
+  side="left"
+  image="/images/embedded-studio-activation/install-page-before.webp"
+  alt="Before: the Install page showed a block of JavaScript for a modal embed and asked admins to paste a CSS selector where it said SELECTOR GOES HERE. Callouts read: What's a modal? Code can be intimidating. Editing it is even scarier."
+  caption="The old Install page led with raw code and asked admins to edit it before pasting."
+>
 
 ## The problem
 
@@ -58,10 +73,14 @@ Embedded Studio lets nonprofits place a donation form on their own website. Inte
 
 The drop-off came after publishing. To install the form, admins had to edit code on their own website — something many had never done.
 
-<figure class="case-figure">
-  <img src="/images/embedded-studio-activation/install-page-before.webp" alt="Before: the Install page showed a block of JavaScript for a modal embed and asked admins to paste a CSS selector where it said SELECTOR GOES HERE. Callouts read: What's a modal? Code can be intimidating. Editing it is even scarier.">
-  <figcaption>The old Install page led with raw code and asked admins to edit it before pasting.</figcaption>
-</figure>
+</Story>
+
+<Story
+  side="right"
+  image="/images/embedded-studio-activation/install-page-after.webp"
+  alt="After: the Install page split into a one-time Install snippet step and an Embed step with Donate button and Inline donation form options, each with a copy button and a help link. Callouts read: Removed code and added copy buttons. Launches in-app education with options for your specific web builder. Separated one-time install and embed steps with headings. Used simple language familiar to our users for their options."
+  caption="The new Install page swaps raw code for copy buttons, and each step links to help for the admin's website builder."
+>
 
 ## What I did
 
@@ -72,20 +91,19 @@ The drop-off came after publishing. To install the form, admins had to edit code
 - **Put help at the moment of need.** The in-app guides appeared right after publishing, when installation was the admin's next task. A launcher on the Install page let admins pick their website builder and start the matching walkthrough at any time.
 - **Measured activation, not clicks.** I compared organizations that used a guide with those that didn't, on the outcome that mattered: their first donation.
 
+</Story>
+
 <figure class="case-figure">
-  <img src="/images/embedded-studio-activation/embedded-flow.svg" alt="Flow from create to publish to install to first donation, with install guidance appearing at the install step">
+  <img src="/images/embedded-studio-activation/embedded-flow.svg" alt="Flow from create to publish to install to first donation, with install guidance appearing at the install step" />
   <figcaption>Guidance appears right after publishing, the step where admins were stalling.</figcaption>
 </figure>
 
 <figure class="case-figure">
-  <img src="/images/embedded-studio-activation/install-page-after.webp" alt="After: the Install page split into a one-time Install snippet step and an Embed step with Donate button and Inline donation form options, each with a copy button and a help link. Callouts read: Removed code and added copy buttons. Launches in-app education with options for your specific web builder. Separated one-time install and embed steps with headings. Used simple language familiar to our users for their options.">
-  <figcaption>The new Install page swaps raw code for copy buttons, and each step links to help for the admin's website builder.</figcaption>
-</figure>
-
-<figure class="case-figure">
-  <img class="figure-natural" src="/images/embedded-studio-activation/install-launcher.webp" alt="Install page launcher asking which website builder the admin uses, with WordPress, Squarespace, and Wix options">
+  <img class="figure-natural" src="/images/embedded-studio-activation/install-launcher.webp" alt="Install page launcher asking which website builder the admin uses, with WordPress, Squarespace, and Wix options" />
   <figcaption>Admins pick their builder and get the matching walkthrough, cut from the same footage as the videos and Academy lesson.</figcaption>
 </figure>
+
+<ResultBars chart={frontmatter.chart}>
 
 ## Results
 
@@ -96,7 +114,7 @@ Over a 90-day window:
 - **About 3 in 4** organizations that published used at least one guide.
 - Short, single-task guides performed best. The Wix guide reached few organizations with no clear benefit — a reminder to keep checking reach after launch.
 
-This compares organizations that chose to use guides with those that didn't, so motivated organizations may be overrepresented. It's a strong association, not proof of cause.
+</ResultBars>
 
 ## What's next
 

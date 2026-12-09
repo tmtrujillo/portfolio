@@ -67,6 +67,15 @@ const projects = defineCollection({
     context: z.string().optional(),
     // One plain sentence for the Outcome row.
     outcome: z.string().optional(),
+    // Bars for the results panel (<ResultBars chart={frontmatter.chart}> in
+    // MDX). value: 0 to 100; display: what the bar says, e.g. "~49%".
+    chart: z
+      .object({
+        bars: z.array(z.object({ label: z.string(), value: z.number().min(0).max(100), display: z.string().optional() })).min(1),
+        caption: z.string().optional(),
+        note: z.string().optional(),
+      })
+      .optional(),
     // The case study to link at the end. Defaults to the next one by `order`.
     next: reference('projects').optional(),
   }),

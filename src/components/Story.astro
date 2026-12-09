@@ -1,0 +1,37 @@
+---
+// A story section in a case study (MDX): text on one side, a visual on the
+// other in a pale tile-colored panel. On wide screens the visual sticks below
+// the pill while the text scrolls, and stops at the end of its section. On
+// phones the visual sits above its text.
+//
+//   <Story image="/images/x/y.webp" alt="…" caption="…" side="left">
+//   ## Heading
+//   Text…
+//   </Story>
+//
+// For a visual that isn't one image, leave out `image` and pass
+// <div slot="visual">…</div> instead.
+interface Props {
+  image?: string;
+  alt?: string;
+  caption?: string;
+  /** Which side the visual sits on, on wide screens. */
+  side?: 'left' | 'right';
+}
+
+const { image, alt = '', caption, side = 'left' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const src = image?.startsWith('/') ? `${base}${image.slice(1)}` : image;
+const isDiagram = src?.endsWith('.svg');
+---
+<section class="story" data-side={side}>
+  <figure class="story-visual">
+    {src
+      ? <img class:list={[{ 'is-diagram': isDiagram }]} src={src} alt={alt} loading="lazy" decoding="async" />
+      : <slot name="visual" />}
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+  <div class="story-text">
+    <slot />
+  </div>
+</section>
