@@ -15,7 +15,6 @@ cardTitle: "Online courses people finish"
 thumb: /images/academy-redesign/academy-home.webp
 teaser: Short courses finish ~2x as often; task videos hold viewers for half or more of their runtime.
 tracks:
-  - enablement
   - content
 skills:
   - curriculum

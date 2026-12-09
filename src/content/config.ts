@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 
 // Hiring tracks: the home page filters, the /for/ pages and TA all use these.
 // Order here is the order of the filter pills.
-export const TRACKS = ['build', 'content', 'enablement', 'ai'] as const;
+export const TRACKS = ['build', 'content', 'ai'] as const;
 
 // Case study tile colors (see tokens.css for the values).
 export const TILE_COLORS = ['mint', 'lavender', 'peach', 'sky', 'butter', 'rose'] as const;

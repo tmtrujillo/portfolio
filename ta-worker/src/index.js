@@ -13,7 +13,7 @@ import SYSTEM_PROMPT from './system-prompt.txt';
 import SCRIPTED from './scripted.json';
 import { createSession, createSourcesFilter, validateChatRequest, verifySession } from './guard.js';
 import { loadKnowledge, resolveReadingContext } from './knowledge.js';
-import { isValidPresetKey, resolvePreset } from './presets.js';
+import { TRACKS, isValidPresetKey, resolvePreset } from './presets.js';
 import { waitForFirstText } from './stream.js';
 import { streamAnswer } from './providers.js';
 
@@ -140,9 +140,9 @@ async function handleChat(request, env, ctx, origin, ip) {
   const presetKey = isValidPresetKey(body.preset) ? body.preset : null;
   const [stored, knowledge] = await Promise.all([getStoredPreset(env, presetKey), loadKnowledge(env.SITE_URL)]);
   const archived = stored?.status === 'archived';
-  const track = ['enablement', 'content', 'ai'].includes(stored?.track)
+  const track = TRACKS.includes(stored?.track)
     ? stored.track
-    : ['enablement', 'content', 'ai'].includes(body.track)
+    : TRACKS.includes(body.track)
       ? body.track
       : null;
   const company = stored && !archived ? stored.company : null;

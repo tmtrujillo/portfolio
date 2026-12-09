@@ -30,15 +30,8 @@ export const TRACK_INFO: Record<Track, TrackInfo> = {
     label: 'Content',
     long: 'Content strategy',
     heading: 'Content systems people can find and use',
-    intro: 'Help centers, in-app resources, documentation and product copy, built to cut support and speed people up.',
+    intro: 'Help centers, courses, onboarding, documentation and product copy, built to cut support and speed people up.',
     spotlight: 'editorial-standards',
-  },
-  enablement: {
-    label: 'Enablement',
-    long: 'Learning & enablement',
-    heading: 'Education that changes what people do',
-    intro: 'Academy courses, onboarding programs, video and in-app guidance, measured by activation and adoption.',
-    spotlight: 'academy-redesign',
   },
   ai: {
     label: 'AI',

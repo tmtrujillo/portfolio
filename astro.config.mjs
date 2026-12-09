@@ -9,9 +9,11 @@ export default defineConfig({
   integrations: [mdx()],
   // Code samples in case studies: a theme whose colors pass WCAG AA.
   markdown: { shikiConfig: { theme: 'github-light-high-contrast' } },
-  // Old page, replaced by the generated /for/ pages. Kept so links already
-  // sent in applications still land somewhere useful.
+  // Old pages: the first was replaced by the generated /for/ pages, and the
+  // Enablement track folded into Content. Kept so links already sent in
+  // applications still land somewhere useful.
   redirects: {
-    '/for/technical-enablement': '/for/enablement/',
+    '/for/technical-enablement': '/for/content/',
+    '/for/enablement': '/for/content/',
   },
 });

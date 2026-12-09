@@ -14,13 +14,13 @@ test('skills pull matching work to the top', () => {
 });
 
 test('pins come first, unknown pins are ignored', () => {
-  const featured = pickFeatured(studies, { track: 'enablement', emphasize: ['api'], pin: ['nope', 'microcopy'] });
+  const featured = pickFeatured(studies, { track: 'content', emphasize: ['api'], pin: ['nope', 'microcopy'] });
   assert.equal(featured[0], 'microcopy');
   assert.equal(featured.length, 3);
 });
 
 test('stripe-style preset leads with developer docs then AI', () => {
-  const r = resolvePreset({ company: 'Stripe', track: 'enablement', emphasize: ['api', 'curriculum', 'ai'], pin: ['developer-docs'] }, studies, greetings);
+  const r = resolvePreset({ company: 'Stripe', track: 'content', emphasize: ['api', 'curriculum', 'ai'], pin: ['developer-docs'] }, studies, greetings);
   assert.deepEqual(r.featured.slice(0, 2), ['developer-docs', 'ai-content-pipelines']);
   assert.match(r.greeting, /Stripe team/);
 });

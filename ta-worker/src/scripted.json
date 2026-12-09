@@ -124,7 +124,7 @@
     }
   },
   "trackGreetings": {
-    "enablement": "Hi, {company} team! Taylor asked me to share this one with you.",
+    "build": "Hi, {company} team! Taylor asked me to share this one with you.",
     "content": "Hi, {company} team! Taylor asked me to share this one with you.",
     "ai": "Hi, {company} team! Taylor asked me to share this one with you.",
     "default": "Hi! I'm TA, Taylor's teaching assistant. Here's where I'd start:"

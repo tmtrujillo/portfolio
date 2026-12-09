@@ -9,7 +9,7 @@ order: 10
 featured: false
 cardTitle: "Docs for developers"
 teaser: "Webhooks guide, API docs, and payments docs for GoFundMe Pay, which runs on Stripe."
-tracks: ["enablement", "content"]
+tracks: ["content"]
 skills: ["api", "documentation"]
 links:
   - label: "Using webhooks"
