@@ -1,22 +1,51 @@
 ---
-// The site's mascot: a 1950s cartoon tangerine. It's the pill's icon and the
-// avatar beside the guide's replies. Taylor may redraw it, so it lives only
-// here. Colors come from tokens.css, with the same values as fallbacks.
+// The site's mascot: a 1950s cartoon tangerine, traced from Taylor's drawings
+// (shapes in src/lib/tangerine-art.ts). It's the pill's icon, the avatar beside
+// the guide's replies, and the 404 page. The leaf sits on the left and the face
+// turns right, toward whatever is beside it; `flip` mirrors it for the other side.
+import { BODY, DIMPLE, FACES, LEAF, STEM, VEIN, type Mood } from '../lib/tangerine-art';
+
 interface Props {
   /** Width and height in px. */
   size?: number;
+  /** Which face. See MOODS in tangerine-art.ts. */
+  mood?: Mood;
+  /** Mirror it, for when it sits to the right of what it's looking at. */
+  flip?: boolean;
   /** Give a label only where the mascot means something on its own. */
   label?: string;
   class?: string;
 }
 
-const { size = 36, label, class: className } = Astro.props;
+const { size = 36, mood = 'neutral', flip = false, label, class: className } = Astro.props;
 const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
+// Small sizes get a heavier outline so the edge doesn't wash out, and skip the
+// leaf vein and stem dimple, which turn to smudges below 48px.
+const small = size < 48;
+const stroke = small ? 4.2 : 3.4;
+// Presenting leans toward what it's pointing at.
+const tilt = mood === 'presenting' ? 8 : 0;
+const mirror = flip ? 'translate(100 0) scale(-1 1)' : '';
 ---
-<svg class:list={['tangerine', className]} width={size} height={size} viewBox="0 0 100 100" focusable="false" {...a11y}>
-  <path d="M52 20 C62 6 82 4 92 10 C80 12 70 18 60 26 Z" style="fill: var(--leaf, #5E9E3A); stroke: var(--outline, #4A2A12)" stroke-width="4" stroke-linejoin="round" />
-  <circle cx="50" cy="58" r="34" style="fill: var(--tangerine, #F28C28); stroke: var(--outline, #4A2A12)" stroke-width="4.5" />
-  <ellipse cx="40" cy="55" rx="5" ry="6.5" style="fill: var(--text-primary, #2A1A0C)" />
-  <ellipse cx="60" cy="55" rx="5" ry="6.5" style="fill: var(--text-primary, #2A1A0C)" />
-  <path d="M36 67 Q50 82 64 67 Z" style="fill: var(--outline, #4A2A12)" />
+<svg class:list={['tangerine', className]} width={size} height={size} viewBox="0 0 100 100" focusable="false" data-mood={mood} {...a11y}>
+  <g transform={`${mirror} rotate(${tilt} 51 96)`.trim()}>
+    <circle class="t-body" cx={BODY.cx} cy={BODY.cy} r={BODY.r} stroke-width={stroke} />
+    <path class="t-leaf" d={LEAF} stroke-width={stroke * 0.75} />
+    <path class="t-leaf" d={STEM} stroke-width={stroke * 0.65} />
+    {!small && <path class="t-detail" d={VEIN} />}
+    {!small && <path class="t-detail" d={DIMPLE} transform="translate(48.5 24) scale(0.75) translate(-48.5 -24)" />}
+    <g class="t-face" set:html={FACES[mood]} />
+  </g>
+  {mood === 'confused' && !small && <text class="t-mark" x={flip ? 14 : 86} y="27" text-anchor="middle">?</text>}
 </svg>
+
+<style is:global>
+  /* Colors from tokens.css, with the same values as fallbacks. */
+  .tangerine .t-body { fill: var(--tangerine, #F28C28); stroke: var(--outline, #4A2A12); }
+  .tangerine .t-leaf { fill: var(--leaf, #5E9E3A); stroke: var(--outline, #4A2A12); stroke-linejoin: round; }
+  .tangerine .t-detail { fill: var(--outline, #4A2A12); }
+  .tangerine .t-eye { fill: var(--text-primary, #2A1A0C); stroke: var(--text-primary, #2A1A0C); stroke-linejoin: round; }
+  .tangerine .t-mouth { fill: var(--outline, #4A2A12); stroke: var(--outline, #4A2A12); stroke-linejoin: round; }
+  .tangerine .t-line { fill: none; stroke: var(--outline, #4A2A12); stroke-width: 3.4; stroke-linecap: round; }
+  .tangerine .t-mark { fill: var(--outline, #4A2A12); font: 800 22px/1 var(--font-sans, system-ui), sans-serif; }
+</style>
