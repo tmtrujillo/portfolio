@@ -80,17 +80,22 @@ const pills = [
     const known = wanted && nav.querySelector(`[data-track="${CSS.escape(wanted)}"]`);
     select(known ? wanted! : 'all', { updateUrl: false });
 
-    // A tailored link (?for=…) from the guide: its case studies go first and
-    // its track is preselected. The guide fires this once the Worker answers.
+    // A tailored link (?for=…) from the guide: its case studies go first, and
+    // its track is preselected when every one of them is in that track, so the
+    // filter never hides a case study the guide recommends. The guide fires
+    // this once the Worker answers.
     document.addEventListener('ta:preset', ((event: CustomEvent<Preset>) => {
       if (!grid!.isConnected) return;
       const featured = event.detail.featured ?? [];
+      const items: HTMLElement[] = [];
       for (const slug of [...featured].reverse()) {
         const item = grid!.querySelector<HTMLElement>(`[data-slug="${CSS.escape(slug)}"]`);
-        if (item) grid!.prepend(item);
+        if (item) { grid!.prepend(item); items.push(item); }
       }
       const track = event.detail.track;
-      if (track && nav!.querySelector(`[data-track="${CSS.escape(track)}"]`)) select(track);
+      const allInTrack = items.every((item) => item.dataset.tracks!.split(' ').includes(track!));
+      if (track && allInTrack && nav!.querySelector(`[data-track="${CSS.escape(track)}"]`)) select(track);
+      else select('all');
     }) as EventListener, { once: true });
   }
 
