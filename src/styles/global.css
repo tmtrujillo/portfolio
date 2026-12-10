@@ -43,6 +43,10 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+/* Except while focus is in the pill. The pill is pinned inside that top
+   strip, so the browser would keep scrolling the page up to "reveal" the
+   question box with every keystroke, and never get there. */
+html:has(#pill :focus) { scroll-padding-top: 0; }
 
 body {
   font-family: var(--font-sans);
