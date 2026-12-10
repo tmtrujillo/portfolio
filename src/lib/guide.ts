@@ -10,6 +10,7 @@
 // "TA" stays in code identifiers, storage keys, analytics names and the
 // Worker. The visible UI uses no name until Taylor picks one.
 import { countEvent } from './analytics';
+import { setMood, type Mood } from './tangerine-mood';
 
 type CatalogItem = {
   slug: string; url: string; title: string; tag: string; track: string;
@@ -25,7 +26,8 @@ export type GuideConfig = {
 };
 // bridge: the "you're on page X" line. Only the latest one is kept.
 // asked: a typed question. sources: an AI answer and the files it drew on.
-type Message = { from: 'ta' | 'you'; text: string; card?: string; bridge?: boolean; asked?: boolean; sources?: string[] };
+// mood: the tangerine's face for this reply, when it isn't the usual one.
+type Message = { from: 'ta' | 'you'; text: string; card?: string; bridge?: boolean; asked?: boolean; sources?: string[]; mood?: Mood };
 type View = 'menu' | 'chat';
 type State = {
   messages: Message[];
@@ -72,6 +74,9 @@ export function initGuide(root: HTMLElement) {
   const chipsBox = $<HTMLElement>('.pill-chips');
   const avatar = root.querySelector<HTMLTemplateElement>('template.pill-avatar');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // The tangerine beside the question box. It reacts to what the guide is
+  // doing; the one on the closed pill always stays neutral.
+  const face = form.querySelector<SVGSVGElement>('svg.tangerine');
 
   // ---- State -------------------------------------------------------------
   function load(): State {
@@ -135,6 +140,7 @@ export function initGuide(root: HTMLElement) {
     root.dataset.state = 'open';
     toggle.setAttribute('aria-expanded', 'true');
     panel.hidden = false;
+    setMood(face, 'attentive');
     showView(state.view);
     input.focus({ preventScroll: true });
   }
@@ -190,9 +196,12 @@ export function initGuide(root: HTMLElement) {
   }
 
   // A reply: the tangerine avatar beside a light tangerine bubble.
-  function replyRow(className = '') {
+  function replyRow(className = '', mood: Mood = 'neutral') {
     const row = el('div', `pill-msg pill-msg--ta ${className}`.trim());
-    if (avatar) row.append(avatar.content.cloneNode(true));
+    if (avatar) {
+      row.append(avatar.content.cloneNode(true));
+      setMood(row.querySelector<SVGSVGElement>('svg.tangerine'), mood);
+    }
     const bubble = el('div', 'pill-bubble');
     row.append(bubble);
     return { row, bubble };
@@ -220,12 +229,14 @@ export function initGuide(root: HTMLElement) {
     // A card shows in full only while it's the guide's latest message and
     // isn't the page on screen. Older ones shrink to a link.
     const newest = state.messages.length - 1;
+    const newestReply = state.messages.findLastIndex((m) => m.from === 'ta');
     state.messages.forEach((m, i) => {
       if (i < earlier && !showEarlier) return;
       if (i === earlier && earlier > 0 && showEarlier) log.append(el('p', 'pill-divider', 'On this page'));
       let bubble: HTMLElement;
       if (m.from === 'ta') {
-        const reply = replyRow();
+        // Only the newest reply shows a reaction. Older ones settle back.
+        const reply = replyRow('', i === newestReply ? replyMood(m) : 'neutral');
         log.append(reply.row);
         bubble = reply.bubble;
       } else {
@@ -266,10 +277,24 @@ export function initGuide(root: HTMLElement) {
     return box;
   }
 
+  // A card means "here's one to look at"; a fallback says how it went.
+  function replyMood(m: Message): Mood {
+    return m.mood ?? (m.card ? 'presenting' : 'neutral');
+  }
+
+  // The question box's tangerine follows the newest reply, and goes back to
+  // listening when that reply needs no reaction.
+  function settleFace() {
+    const last = state.messages.findLast((m) => m.from === 'ta');
+    const mood = last ? replyMood(last) : 'neutral';
+    setMood(face, mood === 'neutral' ? 'attentive' : mood);
+  }
+
   function say(text: string, card?: string) {
     state.messages.push({ from: 'ta', text, card });
     save();
     renderLog();
+    settleFace();
   }
 
   function heard(text: string) {
@@ -567,10 +592,12 @@ export function initGuide(root: HTMLElement) {
     return [{ label: 'Email it to Taylor', primary: true, href: emailHref(subject, question) }, ...(page.kind === 'case' ? sectionChips() : spotlightChips()).slice(0, 2)];
   }
 
-  function emailFallback(question: string, line = "I'll pass this to Taylor. Tap the button to send it from your email.") {
-    state.messages.push({ from: 'ta', text: line });
+  // Sleepy when the AI is off or done for the day; sheepish when it slipped.
+  function emailFallback(question: string, line = "I'll pass this to Taylor. Tap the button to send it from your email.", mood: Mood = 'sleepy') {
+    state.messages.push({ from: 'ta', text: line, mood });
     save();
     renderLog();
+    settleFace();
     renderChips(fallbackChips(question));
   }
 
@@ -582,6 +609,7 @@ export function initGuide(root: HTMLElement) {
     llm_off: "I'm away from my desk right now, so Taylor is taking questions by email.",
   };
   const DEFAULT_FALLBACK = "I couldn't reach my notes just now. Taylor can answer this one by email.";
+  const SLEEPY_REASONS = new Set(['llm_off', 'daily_cap']);
 
   // --- Bot check and session. One invisible check, then a short-lived pass.
   let turnstileLoading: Promise<void> | null = null;
@@ -676,7 +704,9 @@ export function initGuide(root: HTMLElement) {
   async function askWorker(question: string, history: { role: string; content: string }[]) {
     // The thinking line and the streaming text sit outside the screen
     // reader's live updates. The finished answer is announced once.
-    const { row, bubble } = replyRow('pill-msg--live');
+    const { row, bubble } = replyRow('pill-msg--live', 'thinking');
+    const liveFace = row.querySelector<SVGSVGElement>('svg.tangerine');
+    setMood(face, 'thinking');
     row.setAttribute('aria-hidden', 'true');
     const line = el('p', 'pill-thinking', 'Checking my notes');
     bubble.append(line);
@@ -715,6 +745,8 @@ export function initGuide(root: HTMLElement) {
         raw += value;
         const shown = splitSources(raw).text;
         if (shown) {
+          setMood(liveFace, 'talking');
+          setMood(face, 'talking');
           line.className = '';
           line.textContent = shown;
           thread.scrollTop = thread.scrollHeight;
@@ -751,11 +783,13 @@ export function initGuide(root: HTMLElement) {
     setAsking(false);
     if (!answer.ok) {
       countEvent('ta-fallback', `TA: fell back to email (${answer.reason ?? 'unreachable'})`);
-      return emailFallback(question, (answer.reason && FALLBACK_LINES[answer.reason]) || DEFAULT_FALLBACK);
+      const mood = answer.reason && SLEEPY_REASONS.has(answer.reason) ? 'sleepy' : 'sheepish';
+      return emailFallback(question, (answer.reason && FALLBACK_LINES[answer.reason]) || DEFAULT_FALLBACK, mood);
     }
     state.messages.push({ from: 'ta', text: answer.text, sources: answer.sources });
     save();
     renderLog();
+    settleFace();
     const first = answer.sources.map((slug) => bySlug.get(slug)).find((item) => item && item.slug !== page.caseSlug);
     renderChips([
       ...(first ? [{ label: `Open: ${first.title}`, primary: true, href: first.url }] : []),
