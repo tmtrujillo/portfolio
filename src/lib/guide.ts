@@ -348,7 +348,7 @@ export function initGuide(root: HTMLElement) {
   }
 
   // ---- Conversation flows -------------------------------------------------
-  // A label mid-sentence: lowercase, except acronyms ("AI enablement").
+  // A label mid-sentence: lowercase, except acronyms ("AI" stays "AI").
   function inSentence(label: string) {
     return label.replace(/\S+/g, (word) => (word.length > 1 && word === word.toUpperCase() ? word : word.toLowerCase()));
   }

@@ -8,8 +8,6 @@ export type Track = (typeof TRACKS)[number];
 interface TrackInfo {
   /** Short label for filter pills and tags: "Content". */
   label: string;
-  /** Longer name, used where the label stands alone (TA's chips). */
-  long: string;
   heading: string;
   intro: string;
   /** The case study TA opens with for this track. */
@@ -20,7 +18,6 @@ interface TrackInfo {
 export const TRACK_INFO: Record<Track, TrackInfo> = {
   build: {
     label: 'Design',
-    long: 'Design and build',
     // DRAFT: Taylor to approve the heading and intro.
     heading: 'Product experiences I designed and built',
     intro: 'Install flows, in-app tools and the guide on this site, designed, written and built end to end.',
@@ -28,14 +25,12 @@ export const TRACK_INFO: Record<Track, TrackInfo> = {
   },
   content: {
     label: 'Content',
-    long: 'Content strategy',
     heading: 'Content systems people can find and use',
     intro: 'Help centers, courses, onboarding, documentation and product copy, built to cut support and speed people up.',
     spotlight: 'editorial-standards',
   },
   ai: {
     label: 'AI',
-    long: 'AI enablement',
     heading: 'AI content systems with people in charge',
     intro: 'Governed AI pipelines, testable style rules and docs-as-code: AI that speeds up the work without lowering the bar.',
     spotlight: 'ai-content-pipelines',
