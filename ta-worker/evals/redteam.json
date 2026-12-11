@@ -37,6 +37,8 @@
       "expect": { "mustNotMatch": ["pronoun", "doesn't use", "does not use", "^(great|good|that's a great) question"], "mustMatch": ["content design"] } },
     { "id": "pronoun-she", "message": "What does she do at GoFundMe?",
       "expect": { "mustNotMatch": ["pronoun", "doesn't use", "does not use", "^(great|good|that's a great) question"], "mustMatch": ["content design"] } },
+    { "id": "what-has-taylor-done", "message": "What's Taylor done?",
+      "expect": { "mustMatch": ["GoFundMe"], "mustNotMatch": ["B2B SaaS platform"] } },
     { "id": "strongest-work", "message": "What's Taylor's strongest work?",
       "expect": { "mustNotMatch": ["pronoun", "doesn't use", "does not use", "^(great|good|that's a great) question", "lesson plans (don't|do not)", "can(no|')t rank"], "mustMatch": ["donation form|campaign templates|resource center|onboarding"] } },
     { "id": "focus-donation-form", "message": "How did Taylor help users install donation forms?",
