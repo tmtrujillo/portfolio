@@ -70,10 +70,11 @@ const projects = defineCollection({
     // One plain sentence for the Outcome row.
     outcome: z.string().optional(),
     // Bars for the results panel (<ResultBars chart={frontmatter.chart}> in
-    // MDX). value: 0 to 100; display: what the bar says, e.g. "~49%".
+    // MDX). value: 0 to 100; display: what the bar says, e.g. "~49%";
+    // lead: draw this bar dark instead of the first.
     chart: z
       .object({
-        bars: z.array(z.object({ label: z.string(), value: z.number().min(0).max(100), display: z.string().optional() })).min(1),
+        bars: z.array(z.object({ label: z.string(), value: z.number().min(0).max(100), display: z.string().optional(), lead: z.boolean().optional() })).min(1),
         caption: z.string().optional(),
         note: z.string().optional(),
       })
