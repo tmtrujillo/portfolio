@@ -10,7 +10,9 @@
 //   </Story>
 //
 // For a visual that isn't one image, leave out `image` and pass
-// <div slot="visual">…</div> instead.
+// <div slot="visual">…</div> instead. Add `cutout` for an image with a
+// transparent background (design/case-images/cutout.py makes them): it sits
+// straight on the panel, with no white card behind it.
 import { imageSize } from '../lib/image-size';
 
 interface Props {
@@ -19,9 +21,11 @@ interface Props {
   caption?: string;
   /** Which side the visual sits on, on wide screens. */
   side?: 'left' | 'right';
+  /** The image has a transparent background: no card behind it. */
+  cutout?: boolean;
 }
 
-const { image, alt = '', caption, side = 'left' } = Astro.props;
+const { image, alt = '', caption, side = 'left', cutout = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const src = image?.startsWith('/') ? `${base}${image.slice(1)}` : image;
 const isDiagram = src?.endsWith('.svg');
@@ -31,7 +35,7 @@ const size = imageSize(image);
 <section class="story" data-side={side}>
   <figure class="story-visual">
     {src
-      ? <img class:list={[{ 'is-diagram': isDiagram }]} src={src} alt={alt} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
+      ? <img class:list={[{ 'is-diagram': isDiagram, 'is-cutout': cutout }]} src={src} alt={alt} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
       : <slot name="visual" />}
     {caption && <figcaption>{caption}</figcaption>}
   </figure>
