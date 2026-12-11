@@ -1,6 +1,6 @@
 ---
 title: "Helping users go live without editing code"
-summary: "Users built a donation form, then stalled at a page of raw code. I redesigned that page and added in-app help. Those who tried the help were about twice as likely to start taking donations."
+summary: "Users could build a donation form, but many stalled when the product asked them to edit raw code. I redesigned that page and added in-app help, and users who tried the help were about twice as likely to start taking donations."
 tags: ["Information Architecture", "UX Writing", "In-App Guidance", "Appcues"]
 role: "Content Designer; designed the Install page and built the in-app guidance"
 platform: "Appcues, Skilljar, Wistia"
@@ -9,17 +9,18 @@ order: 1
 featured: true
 cardTitle: "Donation form setup"
 thumb: /images/embedded-studio-activation/install-after.webp
-cardBlurb: "The product asked users to edit code before they could take donations. I redesigned the Install page and built help into the flow where the product couldn't go yet."
-eyebrow: "Embeddable form · Product activation"
+cardBlurb: "The product asked users to edit code before they could take donations, so I redesigned the Install page and built help into the flow where the product couldn't go yet."
+eyebrow: "Product activation"
 context: |
-  Users of our B2B fundraising platform could build a donation form and embed it on their own website. Only about a third of those who built one went on to collect a donation with it.
+  Users of our B2B fundraising platform could build a donation form and embed it on their own website, but we found that only about a third of those who built one actually collected a donation with it.
 
-  I owned the fix from finding the problem to measuring the result. I redesigned the Install page, built the in-app guidance in Appcues, and analyzed the results.
+  I owned the work from diagnosis to measurement, which meant redesigning the Install page, building the in-app guidance in Appcues, and analyzing the results.
 outcome: "About twice as many users started taking donations"
 tile:
   color: lavender
   device: browser
   image: /images/embedded-studio-activation/install-after.webp
+  hero: /images/embedded-studio-activation/install-after-wide.webp
   stat: "~2x more users taking donations"
 teaser: "~2x more users started taking donations after the Install page redesign and in-app guidance."
 tracks: ["build"]
@@ -30,7 +31,7 @@ results:
   - value: "4 days"
     label: "faster to first donation (12 → 8, median)"
   - value: "3 in 4"
-    label: "publishing users used the guidance"
+    label: "publishing users tried the guidance"
 links:
   - label: "Embedded form course"
     url: "https://proacademy.gofundme.com/embed-a-donation-form"
@@ -50,7 +51,7 @@ chart:
       value: 22
       display: "~22%"
   caption: "The comparison is on first donations, so it shows whether the work did its job."
-  note: "Users chose whether to use the guidance, so motivated ones may be overrepresented. I read it as a strong association rather than proof of cause."
+  note: "Users chose whether to use the guidance, so motivated ones may be overrepresented, which is why I read this as a strong association rather than proof of cause."
 ---
 
 import Story from '../../components/Story.astro';
@@ -61,13 +62,13 @@ import Flow from '../../components/Flow.astro';
   side="left"
   cutout
   image="/images/embedded-studio-activation/install-before.webp"
-  alt="Before: the Install page showed a block of JavaScript for a modal embed and asked admins to paste a CSS selector where it said SELECTOR GOES HERE. Callouts read: What's a modal? Code can be intimidating. Editing it is even scarier."
+  alt="Before: the Install page's Modal embed section led with a block of JavaScript, then asked admins to copy a CSS selector from their site and paste it into the code where it said SELECTOR GOES HERE."
   caption="The old Install page led with raw code and asked admins to edit it before pasting."
 >
 
 ## Where admins stalled
 
-Usage data showed where they stopped. Users published their form, then never installed it. The Install page led with a block of JavaScript and asked admins to edit it before pasting it into their site. Many had never edited code.
+Usage data showed that users were publishing their form but never installing it. The Install page led with a block of JavaScript and asked admins to edit it before pasting it into their site, even though many of them had never edited code.
 
 </Story>
 
@@ -75,7 +76,7 @@ Usage data showed where they stopped. Users published their form, then never ins
   side="right"
   cutout
   image="/images/embedded-studio-activation/install-after.webp"
-  alt="After: the Install page split into a one-time Install snippet step and an Embed step with Donate button and Inline donation form options, each with a copy button and a help link. Callouts read: Removed code and added copy buttons. Launches in-app education with options for your specific web builder. Separated one-time install and embed steps with headings. Used simple language familiar to our users for their options."
+  alt="After: the Install page in two steps. Install snippet has a Copy snippet button and a help link. Embed offers a Donate button or an Inline donation form, each with a copy button and a help link."
   caption="The redesigned Install page: two clear steps, copy buttons in place of raw code, and help for the admin's own website builder."
 >
 
@@ -83,28 +84,28 @@ Usage data showed where they stopped. Users published their form, then never ins
 
 ### Untangled the page
 
-The old page mixed three jobs: a one-time install, placing a form, and customizing it. I pulled customization out of setup. Then I split setup into two steps with their own headings. **Install** is the snippet an admin adds to their site once. **Embed** is where they choose a donate button or an inline form.
+The old page mixed three jobs: a one-time install, placing a form, and customizing it. I pulled customization out of setup and split what was left into two steps, each with its own heading. **Install** is the snippet an admin adds to their site once, and **Embed** is where they choose a donate button or an inline form.
 
 ### Took the code out of the admin's hands
 
-Each step now has a copy button, so admins paste code without reading or editing it. I rewrote the options in the plain language our users already used for their websites.
+Each step now has a copy button, so admins can paste code without reading or editing it. I also rewrote the options in the plain language our users already used for their websites.
 
 ### Pushed for more, then closed the gap
 
-I also pushed for more ways to customize the form inside the product. Time and budget cut that work. So I designed and built the next-best thing: guidance inside the flow itself.
+I also pushed for more ways to customize the form inside the product, but time and budget cut that work. So I designed and built the next-best thing instead: guidance inside the flow itself.
 
 </Story>
 
 ## Help where the product couldn't go yet
 
-I built an in-app launcher on the Install page. Admins pick their website builder (WordPress, Squarespace, or Wix) and get a walkthrough for that builder. The guidance also appears right after publishing, when installing is the admin's next task.
+I built an in-app launcher on the Install page where admins pick their website builder (WordPress, Squarespace, or Wix) and get a walkthrough made for it. The same guidance also appears right after publishing, since installing is the admin's next task at that point.
 
 <figure class="case-figure is-panel">
   <img class="figure-natural" src="/images/embedded-studio-activation/install-launcher.webp" width="758" height="291" alt="Install page launcher asking which website builder the admin uses, with WordPress, Squarespace, and Wix options" />
   <figcaption>Admins pick their builder and get the matching walkthrough.</figcaption>
 </figure>
 
-Behind the launcher sat one production effort that fed three channels. Each builder got a video, an Academy walkthrough, and in-app steps cut from the same footage. For the most technical step, I also hosted live webinars.
+Behind the launcher sat one production effort that fed three channels: each builder got a video, an Academy walkthrough, and in-app steps cut from the same footage. For the most technical step, I also hosted live webinars.
 
 <Flow
   steps={[
@@ -122,16 +123,16 @@ Behind the launcher sat one production effort that fed three channels. Each buil
 
 ## Results
 
-I measured the outcome that mattered: a user's first donation. Over a 90-day window, users who tried the guidance were about twice as likely to start taking donations. Roughly half did, compared with about a fifth of those who didn't. Their median time to first donation dropped by about 4 days, from 12 to 8. About 3 in 4 publishing users tried at least one guide.
+I measured the outcome that mattered most, which was a user's first donation. Over a 90-day window, users who tried the guidance were about twice as likely to start taking donations: roughly half did, compared with about a fifth of those who didn't. Their median time to first donation also dropped by about 4 days, from 12 to 8, and about 3 in 4 publishing users tried at least one guide.
 
-Short, single-task guides performed best. The Wix guide reached few users, a reminder to keep checking reach after launch.
+Short, single-task guides performed best. The Wix guide reached few users, though, which is a reminder to keep checking reach after launch.
 
 </ResultBars>
 
 ## What I'd build next
 
-The guidance proved that builder-specific help works. The next step is to build it into the product, with instructions tailored to each website builder. I'd also move the one-time install into account setup, when technical help is more likely to be on hand.
+The guidance proved that builder-specific help works, so the next step is to build it into the product, with instructions tailored to each website builder. I'd also move the one-time install into account setup, when technical help is more likely to be on hand.
 
 ## What I learned
 
-Timing beat volume. Help that arrived right after publishing did more than any broad announcement could. And when scope runs out, the design work doesn't have to stop. It can move into the layer you control.
+Timing beat volume: help that arrived right after publishing did more than any broad announcement could. I also learned that when scope runs out, the design work doesn't have to stop, because it can move into the layer you control.

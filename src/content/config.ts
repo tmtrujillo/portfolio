@@ -54,6 +54,8 @@ const projects = defineCollection({
         device: z.enum(['browser', 'phone']).default('browser'),
         // A product screenshot under public/. Falls back to `thumb`.
         image: z.string().optional(),
+        // A wider version for the case study's hero, when `image` is tall.
+        hero: z.string().optional(),
         // Badge text. Falls back to the first result.
         stat: z.string().optional(),
       })

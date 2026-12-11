@@ -10,6 +10,7 @@
 import BaseLayout from './BaseLayout.astro';
 import { homeTiles, nextProject, type Project } from '../lib/projects';
 import { renderContext } from '../lib/markdown';
+import { imageSize } from '../lib/image-size';
 import '../styles/case.css';
 
 interface Props {
@@ -35,6 +36,12 @@ const facts = [
   ...(data.outcome ? [{ label: 'Outcome', value: data.outcome }] : []),
 ];
 const isDiagram = tile.image?.endsWith('.svg');
+// The hero can use a wider version of the tile's image (tile.hero).
+const heroPath = data.tile?.hero;
+const heroSize = heroPath ? imageSize(heroPath) : undefined;
+const hero = heroPath
+  ? { src: `${base}${heroPath.slice(1)}`, width: heroSize?.width, height: heroSize?.height }
+  : { src: tile.image, width: tile.width, height: tile.height };
 // Skip the hero card when the body opens with the same image: the body's
 // figure already shows it, with alt text and a caption.
 const heroSource = data.tile?.image ?? data.thumb;
@@ -57,7 +64,7 @@ const showHero = Boolean(tile.image) && leadImage !== heroSource;
       <div class="case-hero" data-device={tile.device}>
         <div class="case-hero-frame">
           {tile.device !== 'phone' && <span class="case-hero-bar" aria-hidden="true"><span></span><span></span><span></span></span>}
-          <img class:list={[{ 'is-diagram': isDiagram }]} src={tile.image} alt="" width={tile.width} height={tile.height} decoding="async" />
+          <img class:list={[{ 'is-diagram': isDiagram }]} src={hero.src} alt="" width={hero.width} height={hero.height} decoding="async" />
         </div>
         {tile.stat && <p class="case-hero-badge">{tile.stat}</p>}
       </div>
