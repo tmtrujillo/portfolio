@@ -1,6 +1,6 @@
 ---
 // The home page layout, shared with the /for/<track>/ pages: intro, the case
-// study grid under "Things I've built", and "Before tech". A track page shows
+// study grid under "Things I've built", and "About me". A track page shows
 // only that track's case studies and says so in one line under the intro.
 //
 // The filter pills (FilterPills.astro) are off for now, while the site shows
@@ -61,11 +61,12 @@ const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', imp
   <section id="about" class:list={['home-about', { 'home-about--photo': hasPhoto }]} aria-labelledby="about-title">
     {hasPhoto && <img class="home-about-photo" src={`${base}images/about/taylor.webp`} alt="Taylor Trujillo" width="180" height="180" loading="lazy" decoding="async" />}
     <div>
-      <p class="home-about-label">Before tech</p>
-      <h2 id="about-title">I taught first</h2>
-      <p>I started out teaching history in Brooklyn and writing lesson plans for other teachers. I moved into software because I wanted to be closer to technology and keep learning. I still teach myself something new for almost every project.</p>
-      <p>Teaching still shapes how I work. I start from what someone needs to do, keep the lesson as small as the task, and check whether they could do it afterward.</p>
-      <p>I'm still a history person, too. Most of my free time goes to reading, watching and listening to things from the past.</p>
+      <p class="home-about-label">About me</p>
+      <h2 id="about-title">Helping people get unstuck</h2>
+      <p>I started out teaching history in Brooklyn and writing lesson plans for other teachers, where the job was to notice where a student got stuck and find a way to get them moving again.</p>
+      <p>I moved into software to be closer to technology, and that thread came with me. As a technical writer, then on our Academy, and now in the product itself, I find where users get stuck and help them reach their goals, whether that takes clearer words, a better flow, or a tool I build myself.</p>
+      <p>Teaching still shapes how I work, so I start from what someone needs to do, keep the help as small as the task, and check whether they could do it afterward.</p>
+      <p>Outside work I'm still a history person, and most of my free time goes to reading, watching, and listening to things from the past.</p>
       <p class="home-about-links"><a href={`${base}resume/`}>Read my resume</a> <a href="mailto:hello@taylortrujillo.me">Email me</a></p>
     </div>
   </section>
