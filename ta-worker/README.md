@@ -5,7 +5,7 @@ The small server between TA (Taylor's teaching assistant) and the AI model. It k
 ## How a question flows
 
 1. The site loads. If the URL has `?for=<key>`, it calls `GET /preset` for the tailored greeting and featured case studies.
-2. Common questions are answered from `src/scripted.json`: instant, free, no AI.
+2. Common questions are answered by TA's built-in suggestions in the browser: instant, free, no AI. (`src/scripted.json` holds the preset greetings; its longer scripted answers aren't wired to the site yet.)
 3. For a typed question, the site gets a session from `POST /session` (one invisible bot check), then calls `POST /chat`.
 4. The Worker checks origin → session → per-visitor rate limit → kill switch → daily cap → message length.
 5. The model answers only from TA's "lesson plans": the site's case studies and resume, read from `ta-knowledge.json` and `/resume/`.
@@ -44,6 +44,31 @@ The small server between TA (Taylor's teaching assistant) and the AI model. It k
 6. `npx wrangler deploy`
 7. Make sure the site is deployed with `ta-knowledge.json` (it's built automatically by `src/pages/ta-knowledge.json.ts`).
 8. Run the checks: `TA_URL=https://ta-worker.<your-subdomain>.workers.dev EVAL_KEY=… npm run eval`
+
+## Test on your computer, with no account
+
+This runs the whole path (session, streaming answer, sources, limits, presets) against canned answers. It proves the wiring works. It says nothing about how well a real model answers; that's what `npm run eval` against the deployed Worker is for.
+
+1. In the site folder: `PUBLIC_TA_ENDPOINT=http://localhost:8787 npx astro dev`
+2. In `ta-worker/`: `npx wrangler d1 execute ta-log --local --config wrangler.local.toml --file=schema.sql` (once)
+3. In `ta-worker/`: `npm run dev:local`
+4. Open http://localhost:4321 and ask TA something. Words that get a canned answer: onboarding, AI, teach. Type "fail" to see the fallback.
+
+`wrangler.local.toml` uses a stand-in model (`PROVIDER = "stub"`) and skips the bot check for `http://localhost` only. None of it is deployed.
+
+## Test on your computer, with the real model
+
+The same setup with Workers AI, the model the live Worker uses, instead of the canned answers. TA reads the case studies from the site on your computer, so you can check how it answers about a draft before it's merged. It needs a Cloudflare login, and each question uses a little of the account's Workers AI allowance. Nothing is deployed, and the live Worker isn't touched.
+
+1. In `ta-worker/`: `npx wrangler login` (once)
+2. In the site folder: `PUBLIC_TA_ENDPOINT=http://localhost:8787 npx astro dev`
+3. In `ta-worker/`: the D1 step above, if you haven't run it (`wrangler.ai-local.toml` shares that local log)
+4. In `ta-worker/`: `npm run dev:ai` (stop `dev:local` first: both use port 8787)
+5. Open http://localhost:4321 and ask TA anything. To run the checks against it: `TA_URL=http://localhost:8787 ORIGIN=http://localhost:4321 EVAL_KEY=local-eval npm run eval` (add `-- --show` to read every answer)
+
+`wrangler.ai-local.toml` keeps everything else local: presets, the log, the rate limit, and the bot check skipped for `http://localhost` only.
+
+To connect the live site: put the Worker's address and the Turnstile site key in `src/lib/ta-config.ts`, rebuild, and push.
 
 ## Everyday tasks
 

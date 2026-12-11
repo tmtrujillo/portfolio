@@ -1,30 +1,19 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import { getProjects, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+  const projects = await getProjects();
   return projects.map((entry) => ({
     params: { slug: entry.id },
-    props: { entry },
+    props: { entry, projects },
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, projects } = Astro.props as { entry: Project; projects: Project[] };
 const { Content } = await render(entry);
 ---
-<CaseStudyLayout
-  slug={entry.id}
-  cardTitle={entry.data.cardTitle ?? entry.data.title}
-  primaryTrack={entry.data.tracks[0]}
-  title={entry.data.title}
-  summary={entry.data.summary}
-  tags={entry.data.tags}
-  role={entry.data.role}
-  platform={entry.data.platform}
-  timeline={entry.data.timeline}
-  results={entry.data.results}
-  links={entry.data.links}
->
+<CaseStudyLayout entry={entry} projects={projects}>
   <Content />
 </CaseStudyLayout>

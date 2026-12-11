@@ -1,60 +1,120 @@
 ---
+// A case study page. Everything comes from the case study file:
+//   top     "← All work" (the pill sits in the center, from BaseLayout)
+//   title   eyebrow, title, summary
+//   hero    the tile color with the lead screenshot and the stat badge
+//   context My role, Timeline and Outcome beside the `context` paragraphs
+//   body    the file's text; MDX files can use <Story> and <ResultBars>
+//   end     "See it live" links, then a link to the next case study
+// The article keeps data-case-* so the guide follows along by section.
 import BaseLayout from './BaseLayout.astro';
-import CaseMeta from '../components/CaseMeta.astro';
+import { homeTiles, nextProject, type Project } from '../lib/projects';
+import { renderContext } from '../lib/markdown';
+import { imageSize } from '../lib/image-size';
+import '../styles/case.css';
 
 interface Props {
-  slug: string;
-  cardTitle: string;
-  primaryTrack: string;
-  title: string;
-  summary: string;
-  tags: string[];
-  role: string;
-  platform: string;
-  timeline: string;
-  results?: { value: string; label: string }[];
-  links?: { label: string; url: string; source: string }[];
+  entry: Project;
+  projects: Project[];
 }
 
-const { slug, cardTitle, primaryTrack, title, summary, tags, role, platform, timeline, results = [], links = [] } = Astro.props;
+const { entry, projects } = Astro.props;
+const data = entry.data;
+const base = import.meta.env.BASE_URL;
+
+// Same colors and badge as the case study's tile on the home page.
+const tiles = homeTiles(projects, base);
+const tile = tiles.find((t) => t.id === entry.id)!;
+const next = nextProject(projects, entry);
+const nextTile = next && tiles.find((t) => t.id === next.id);
+
+// The context is Markdown: paragraphs, lists and links.
+const contextHtml = data.context ? await renderContext(data.context) : '';
+const facts = [
+  { label: 'My role', value: data.role },
+  { label: 'Timeline', value: data.timeline },
+  ...(data.outcome ? [{ label: 'Outcome', value: data.outcome }] : []),
+];
+const isDiagram = tile.image?.endsWith('.svg');
+// The hero can use a wider version of the tile's image (tile.hero).
+const heroPath = data.tile?.hero;
+const heroSize = heroPath ? imageSize(heroPath) : undefined;
+const hero = heroPath
+  ? { src: `${base}${heroPath.slice(1)}`, width: heroSize?.width, height: heroSize?.height }
+  : { src: tile.image, width: tile.width, height: tile.height };
+// Skip the hero card when the body opens with the same image: the body's
+// figure already shows it, with alt text and a caption.
+const heroSource = data.tile?.image ?? data.thumb;
+const leadImage = (entry.body ?? '').split(/^## /m)[0].match(/<img[^>]*\ssrc="([^"]+)"/)?.[1];
+const showHero = Boolean(tile.image) && leadImage !== heroSource;
 ---
-<BaseLayout title={`${title} — Taylor Trujillo`} description={summary}>
-  <div class="case-hero">
-    <div class="container">
-      <div class="fade-in">
-        <h1>{title}</h1>
-        <p class="case-summary">{summary}</p>
-        {results.length > 0 && (
-          <dl class="results-strip">
-            {results.map((r) => (
-              <div class="result-stat">
-                <dt>{r.value}</dt>
-                <dd>{r.label}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <CaseMeta tags={tags} role={role} platform={platform} timeline={timeline} />
-        {links.length > 0 && (
-          <div class="see-live">
-            <span class="see-live-label" id="see-live-label">See it live</span>
-            <ul aria-labelledby="see-live-label">
-              {links.map((l) => (
-                <li>
-                  <a class="see-live-link" href={l.url} target="_blank" rel="noopener">
-                    <span class="see-live-source">{l.source}</span>
-                    <span class="see-live-title">{l.label}<span aria-hidden="true"> ↗</span></span>
-                    <span class="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+<BaseLayout title={`${data.title} · Taylor Trujillo`} description={data.summary}>
+  <div class="case" data-tile={tile.color}>
+    <header class="case-head">
+      <a class="case-back" href={`${base}#work`}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+        All work
+      </a>
+      {data.eyebrow && <p class="case-eyebrow">{data.eyebrow}</p>}
+      <h1>{data.title}</h1>
+      <p class="case-summary">{data.summary}</p>
+    </header>
+
+    {showHero && (
+      <div class="case-hero" data-device={tile.device}>
+        <div class="case-hero-frame">
+          {tile.device !== 'phone' && <span class="case-hero-bar" aria-hidden="true"><span></span><span></span><span></span></span>}
+          <img class:list={[{ 'is-diagram': isDiagram }]} src={hero.src} alt="" width={hero.width} height={hero.height} decoding="async" />
+        </div>
+        {tile.stat && <p class="case-hero-badge">{tile.stat}</p>}
+      </div>
+    )}
+
+    <article class="case-content" data-case-slug={entry.id} data-case-title={data.cardTitle ?? data.title} data-case-track={data.tracks[0]}>
+      <section class:list={['case-context', { 'case-context--facts-only': !contextHtml }]} aria-label={contextHtml ? undefined : 'About this project'} aria-labelledby={contextHtml ? 'case-context-title' : undefined}>
+        <dl class="case-facts">
+          {facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {contextHtml && (
+          <div class="case-context-text">
+            <h2 id="case-context-title">Context</h2>
+            <Fragment set:html={contextHtml} />
           </div>
         )}
+      </section>
+
+      <div class="case-body">
+        <slot />
       </div>
-    </div>
+
+      {data.links && data.links.length > 0 && (
+        <section class="case-live" aria-labelledby="case-live-title">
+          <h2 id="case-live-title">See it live</h2>
+          <ul>
+            {data.links.map((l) => (
+              <li>
+                <a href={l.url} target="_blank" rel="noopener">{l.label}<span class="sr-only"> (opens in a new tab)</span></a>
+                <span class="case-live-source"> · {l.source}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+
+    {next && nextTile && (
+      <nav class="case-next" aria-label="Next case study" data-tile={nextTile.color}>
+        <p class="case-next-label">Next case study</p>
+        <a class="case-next-link lift" href={nextTile.href}>
+          <span class="case-next-title">{nextTile.title}</span>
+          <span class="case-next-go" aria-hidden="true">Read it →</span>
+        </a>
+      </nav>
+    )}
   </div>
-  <article class="case-content" data-case-slug={slug} data-case-title={cardTitle} data-case-track={primaryTrack}>
-    <slot />
-  </article>
 </BaseLayout>

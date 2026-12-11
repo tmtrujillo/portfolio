@@ -1,8 +1,8 @@
 {
-  "_about": "Copy to presets.json (git-ignored), edit, then run `npm run presets:upload`. Fields: company, track (enablement | content | ai), emphasize (skills from src/content/config.ts), pin (optional case study slugs to force to the top), greeting (optional; {company} is filled in), status (optional: archived keeps old links working without the company name), note (private, never shown).",
+  "_about": "Copy to presets.json (git-ignored), edit, then run `npm run presets:upload`. Fields: company, track (build | content | ai), emphasize (skills from src/content/config.ts), pin (optional case study slugs to force to the top), greeting (optional; {company} is filled in), status (optional: archived keeps old links working without the company name), note (private, never shown).",
   "example-co-curriculum": {
     "company": "Example Co",
-    "track": "enablement",
+    "track": "content",
     "emphasize": ["api", "curriculum", "ai"],
     "pin": ["developer-docs"],
     "note": "Technical Curriculum Developer, applied Nov 2026"

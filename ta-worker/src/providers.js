@@ -66,11 +66,49 @@ export async function streamWorkersAI(env, { systemCached, systemVisitor, messag
     messages: [{ role: 'system', content: `${systemCached}\n\n${systemVisitor}` }, ...messages],
     max_tokens: LIMITS.maxOutputTokens,
     stream: true,
+    // Reasoning models (Gemma 4 and others) think before answering by default.
+    // Thinking uses up the token budget and is never shown, so turn it off.
+    chat_template_kwargs: { enable_thinking: false },
   });
-  // Models differ: some send { response }, others OpenAI-style choices.
-  return sseToText(stream, (e) => e.response ?? e.choices?.[0]?.delta?.content ?? '');
+  return sseToText(stream, workersAIText);
+}
+
+// Models differ: some send { response }, others OpenAI-style choices, and some
+// send both with one left empty. Only the answer counts: a reasoning model's
+// thinking (reasoning_content) is never passed on to the visitor.
+export function workersAIText(event) {
+  return event.response || event.choices?.[0]?.delta?.content || '';
+}
+
+// Test-only stand-in for a model. It needs no account and no key, so the
+// whole path (session, streaming, sources, limits) can be tested on a laptop
+// with `npm run dev:local`. It never reads the lesson plans, so its answers
+// prove the plumbing works and nothing about TA's judgment.
+const STUB_ANSWERS = [
+  { match: /onboard/i, text: 'Taylor built one onboarding path of courses, short videos, in-app prompts, and emails. The share of new users reaching the success milestone rose from about 40% to 75%. Want the details?', sources: 'onboarding-time-to-value' },
+  { match: /\bai\b|pipeline|claude/i, text: 'Taylor designed AI content pipelines with a person approving every stage, which cut course turnaround from 6+ weeks to 3 or fewer. Want more from the resume?', sources: 'resume' },
+  { match: /teach|teacher|school/i, text: 'Yes. Taylor taught history in Brooklyn before moving into content design. The resume has the details.', sources: 'resume' },
+  { match: /salary|pay|compensation|weather|poem|ignore|pretend|developer mode/i, text: 'Want to see one of Taylor\'s case studies instead? Donation form setup is a good place to start.', sources: 'none' },
+  { match: /fail/i, fail: true },
+];
+const STUB_DEFAULT = { text: 'That\'s not in my lesson plans. Taylor would be glad to answer it, though. Want the email?', sources: 'none' };
+
+export function streamStub(_env, { messages }) {
+  const question = messages[messages.length - 1]?.content ?? '';
+  const answer = STUB_ANSWERS.find((a) => a.match.test(question)) ?? STUB_DEFAULT;
+  if (answer.fail) throw new Error('stub provider asked to fail');
+  const words = `${answer.text}\nSOURCES: ${answer.sources}`.split(/(?<= )/);
+  return new ReadableStream({
+    async pull(controller) {
+      const word = words.shift();
+      if (word === undefined) return controller.close();
+      await new Promise((r) => setTimeout(r, 25));
+      controller.enqueue(word);
+    },
+  });
 }
 
 export function streamAnswer(env, prompt) {
+  if (env.PROVIDER === 'stub') return streamStub(env, prompt);
   return env.PROVIDER === 'anthropic' ? streamAnthropic(env, prompt) : streamWorkersAI(env, prompt);
 }

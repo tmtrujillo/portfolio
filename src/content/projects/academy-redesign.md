@@ -6,15 +6,16 @@ tags:
   - Information Architecture
   - Video Production
   - Learning Measurement
-role: Senior Content Designer — Academy editor, publisher, and video producer
+role: Senior Content Designer; Academy editor, publisher, and video producer
 platform: Skilljar, Wistia, Figma
 timeline: "2026"
-order: 5
-featured: true
-cardTitle: An Academy people finish
+order: 8
+featured: false
+hidden: true
+cardTitle: "Online courses people finish"
+thumb: /images/academy-redesign/academy-home.webp
 teaser: Short courses finish ~2x as often; task videos hold viewers for half or more of their runtime.
 tracks:
-  - enablement
   - content
 skills:
   - curriculum
@@ -42,30 +43,32 @@ links:
   - label: Saved templates video
     url: https://classy.wistia.com/s/s0y74y53iuc6mck
     source: Wistia
+eyebrow: "Learning platform · Nonprofit admins"
+context: |
+  The Academy was organized by internal product area, so nonprofits had to know which product to look under before they could find help. Courses sometimes ran long, and success was measured by enrollments and completion rather than product success.
+
+  I run the Academy's front end, and I edited and published every course released in 2026, including those drafted by our broader team. I was involved in scripting, filming, and editing every product video except for our live trainings.
+outcome: "Academy sessions rose about a third in 2026"
+tile:
+  color: rose
+  device: browser
+  stat: "~33% more Academy sessions"
 ---
 
 <figure class="case-figure">
-  <img src="/images/academy-redesign/academy-home.webp" alt="Academy home page showing courses grouped by customer task: giving season, get started, donation forms, marketing, integrations, peer-to-peer, and events">
+  <img src="/images/academy-redesign/academy-home.webp" width="1905" height="990" alt="Academy home page showing courses grouped by customer task: giving season, get started, donation forms, marketing, integrations, peer-to-peer, and events">
   <figcaption>Admins start from the job they need to do, not the product they'd have to know to look under.</figcaption>
 </figure>
-
-## My role
-
-I run the Academy's front end, and I edited and published every course released in 2026, including those drafted by our broader team. I was involved in scripting, filming, and editing every product video except for our live trainings.
-
-## The problem
-
-The Academy was organized by internal product area, so nonprofits had to know which product to look under before they could find help. Courses sometimes ran long, and success was measured by enrollments and completion rather than product success.
 
 ## What I did
 
 - **Reorganized the Academy around customer tasks:** a use-case-first home page, a filterable library, and reusable components I built myself.
 - **Kept learning short and task-sized.** In the first half of 2026, we shipped 25 self-paced courses, plus a campaign URL builder with print-ready QR codes that became the Academy's third most-visited page in 2026.
-- **Made video a system, not a solo act:** short how-tos, recording guidelines so the Care team can contribute footage, and the library mapped to the SEO team's target keywords for a YouTube launch.
+- **Made video a system, not a solo act:** short how-tos, recording guidelines so the support team can contribute footage, and the library mapped to the SEO team's target keywords for a YouTube launch.
 - **Audited the data and changed how we read it.** Open-access courses don't create enrollments, so I combined LMS data with page views to see real use and compared these metrics to available product data.
 
 <figure class="case-figure">
-  <img src="/images/academy-redesign/qr-code-course.webp" alt="Academy lesson titled Turn your campaign URL into a QR code, with an On this page outline (Overview, Why use a QR code, Create your QR code, Place it on your mailer, Put it into practice), three numbered steps, a video for copying the campaign URL, and a coach's tip about building a separate QR code for each version of a mailer.">
+  <img src="/images/academy-redesign/qr-code-course.webp" width="1876" height="1726" alt="Academy lesson titled Turn your campaign URL into a QR code, with an On this page outline (Overview, Why use a QR code, Create your QR code, Place it on your mailer, Put it into practice), three numbered steps, a video for copying the campaign URL, and a coach's tip about building a separate QR code for each version of a mailer.">
   <figcaption>A course for direct mailers: one task per step, with a coach's tip for tracking each version of an appeal.</figcaption>
 </figure>
 
@@ -95,7 +98,7 @@ The Academy was organized by internal product area, so nonprofits had to know wh
 Since launch, we've seen the course and URL builder visited by ~4,000 users and have seen more than 2,000 nonprofit organizations adopt tracking parameters on their links.
 
 <figure class="case-figure">
-  <img class="figure-natural" src="/images/academy-redesign/url-builder.webp" alt="Campaign URL builder titled Build a tracked link and QR code, with fields for the campaign link and source codes, expandable sections for pass-through and UTM parameters, a Create link button, a Copy link button, and a space where the QR code appears.">
+  <img class="figure-natural" src="/images/academy-redesign/url-builder.webp" width="1400" height="1513" alt="Campaign URL builder titled Build a tracked link and QR code, with fields for the campaign link and source codes, expandable sections for pass-through and UTM parameters, a Create link button, a Copy link button, and a space where the QR code appears.">
   <figcaption>The URL builder the course teaches: add tracking, then copy the link or download a QR code for print.</figcaption>
 </figure>
 
@@ -104,12 +107,12 @@ Since launch, we've seen the course and URL builder visited by ~4,000 users and 
 My newest how-to, on saved templates and linked campaigns, shows the process. The presenter's script ran about seven minutes. Instead of asking her to re-record, I built a paper edit from lines she had already recorded, planned 29 screen shots across three sessions, and cut it to 3:40.
 
 <figure class="case-figure">
-  <img src="/images/academy-redesign/video-process.svg" alt="Process strip: a 7-minute script, proposed trims, a paper edit with no re-record, a 29-shot list, and a 3:40 final cut">
+  <img src="/images/academy-redesign/video-process.svg" width="1200" height="400" alt="Process strip: a 7-minute script, proposed trims, a paper edit with no re-record, a 29-shot list, and a 3:40 final cut">
   <figcaption>A paper edit built from lines already recorded avoided a re-shoot and cut the runtime about in half.</figcaption>
 </figure>
 
 <figure class="case-figure">
-  <video src="/videos/academy-redesign/saved-templates-hook.mp4" poster="/videos/academy-redesign/poster-hook.webp" autoplay muted loop playsinline aria-label="Opening of the saved templates video: the presenter introduces saved templates, a change is made to the template, and it syncs to every linked campaign"></video>
+  <video src="/videos/academy-redesign/saved-templates-hook.mp4" width="1280" height="720" poster="/videos/academy-redesign/poster-hook.webp" autoplay muted loop playsinline aria-label="Opening of the saved templates video: the presenter introduces saved templates, a change is made to the template, and it syncs to every linked campaign"></video>
   <figcaption>The first 15 seconds of the finished 3:40 how-to. <a href="https://classy.wistia.com/s/s0y74y53iuc6mck" target="_blank" rel="noopener">Watch the full video</a>.</figcaption>
 </figure>
 
@@ -126,14 +129,13 @@ My newest how-to, on saved templates and linked campaigns, shows the process. Th
 | Quick how-to videos are watched about 50–80% through on average; our newest videos match instructional-video benchmarks (about 74%) | Task-first video holds attention          |
 | How-tos made since spring trend higher than earlier ones                                                                            | The craft improved over the year          |
 
-
 <figure class="case-figure">
-  <img src="/images/academy-redesign/academy-completion-by-length.svg" alt="Bar chart: completion by course length, highest for 2 to 3 lesson courses at about 56%">
+  <img src="/images/academy-redesign/academy-completion-by-length.svg" width="1200" height="516" alt="Bar chart: completion by course length, highest for 2 to 3 lesson courses at about 56%">
   <figcaption>Completion drops as courses get longer, which is why new courses are cut to the size of the task.</figcaption>
 </figure>
 
 <figure class="case-figure">
-  <img src="/images/academy-redesign/academy-video-watch.svg" alt="Typical share watched by video type: task how-tos 50 to 80%, feature announcements 25 to 35%, webinar recordings 10 to 15%">
+  <img src="/images/academy-redesign/academy-video-watch.svg" width="1200" height="474" alt="Typical share watched by video type: task how-tos 50 to 80%, feature announcements 25 to 35%, webinar recordings 10 to 15%">
   <figcaption>Task how-tos hold viewers best; feature announcements have the most room to grow.</figcaption>
 </figure>
 

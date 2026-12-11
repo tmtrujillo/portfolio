@@ -1,0 +1,73 @@
+---
+// One case study on the home grid: a colored tile with the title in a white
+// pill, the product on a tilted device, and a stat badge that opens on hover
+// or keyboard focus to show one or two short highlights. Everything it shows comes
+// from the case study file (see homeTiles in src/lib/projects.ts).
+import type { HomeTile } from '../lib/projects';
+
+interface Props {
+  tile: HomeTile;
+  /** Position in the grid; tiles alternate their tilt. */
+  index: number;
+}
+
+const { tile, index } = Astro.props;
+const titleId = `tile-${tile.id}-title`;
+const statId = `tile-${tile.id}-stat`;
+const tilt = index % 2 === 0 ? -1 : 1;
+// Diagrams (SVG) show whole; screenshots fill the frame from the top.
+const isDiagram = tile.image?.endsWith('.svg');
+// Wider than the browser screen (16:10): show all of it instead of cropping
+// its sides.
+const isWide = tile.device === 'browser' && !!tile.width && !!tile.height && tile.width / tile.height > 1.6;
+// The badge opens to the highlights on hover. On touch screens there's no
+// hover, so the first one shows under the tile instead. Skip any that repeats
+// the badge: same text, or the same leading number
+// ("45% fewer…" on the badge and "−45% reporting-related…" in the results).
+const leadNumber = (text: string) => text.match(/\d[\d.,]*/)?.[0];
+const repeatsBadge = (h: string) => h === tile.stat || (!!leadNumber(h) && !!tile.stat?.includes(leadNumber(h)!));
+const highlights = tile.highlights.filter((h) => !repeatsBadge(h));
+const touchLine = highlights[0];
+---
+<li class="case-tile-item" data-tracks={tile.tracks.map((t) => t.id).join(' ')} data-slug={tile.id}>
+  <a
+    href={tile.href}
+    class="case-tile lift"
+    data-tile={tile.color}
+    data-device={tile.device}
+    style={`--tilt: ${tilt}`}
+    aria-labelledby={tile.stat ? `${titleId} ${statId}` : titleId}
+  >
+    <h2 id={titleId} class="case-tile-title">{tile.title}</h2>
+
+    <div class="case-tile-device" aria-hidden="true">
+      {tile.device === 'browser' && (
+        <span class="case-tile-bar"><span></span><span></span><span></span></span>
+      )}
+      <span class="case-tile-screen">
+        {tile.image
+          ? <img class:list={[{ 'is-diagram': isDiagram, 'is-wide': isWide }]} src={tile.image} alt="" width={tile.width} height={tile.height} loading="lazy" decoding="async" />
+          : <span class="case-tile-empty"><span></span><span></span><span></span></span>}
+      </span>
+    </div>
+
+    {tile.stat && (
+      <div class="case-tile-badge">
+        <span id={statId} class="case-tile-stat">{tile.stat}</span>
+        {highlights.length > 0 && (
+          <div class="case-tile-more">
+            <ul>
+              {highlights.map((h) => (
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    )}
+  </a>
+  {touchLine && <p class="case-tile-touch">{touchLine}</p>}
+</li>

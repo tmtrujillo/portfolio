@@ -1,0 +1,124 @@
+---
+title: "Helping users go live without editing code"
+summary: "Users could build a donation form, but many stalled when the product asked them to edit raw code. I redesigned that page and added in-app help, which together cut the median time to a first donation from 24 days to 8."
+tags: ["Information Architecture", "UX Writing", "In-App Guidance", "Appcues"]
+role: "Content Designer; designed the Install page and built the in-app guidance"
+platform: "Appcues, Skilljar, Wistia"
+timeline: "First half of 2025"
+order: 1
+featured: true
+cardTitle: "Donation form setup"
+thumb: /images/embedded-studio-activation/donation-form-on-site.webp
+cardBlurb: "The product asked users to edit code before they could take donations, so I redesigned the Install page and built help into the flow where the product couldn't go yet."
+eyebrow: "Product activation"
+context: |
+  Users could build a donation form and embed it on their own website, but we found that only about a third of those who built one ever collected a donation with it, and the ones that did took a median of 24 days to get there.
+
+  I owned the work from diagnosis to measurement, which meant redesigning the Install page, building the in-app guidance in Appcues, and analyzing the results.
+outcome: "Median time to first donation cut from 24 days to 8"
+tile:
+  color: lavender
+  device: browser
+  image: /images/embedded-studio-activation/donation-form-on-site.webp
+  stat: "3x faster to first donation"
+  highlights:
+    - "24 → 12 days from the redesign"
+    - "12 → 8 days with in-app help"
+teaser: "Median time to first donation fell from 24 days to 8 after the Install page redesign and in-app guidance."
+tracks: ["build"]
+skills: ["information-architecture", "ux-writing", "in-app", "adoption", "measurement"]
+results:
+  - value: "3x"
+    label: "faster to first donation (24 → 8 days, median)"
+  - value: "50%"
+    label: "less time to first donation from the redesign (24 → 12 days)"
+  - value: "4 days"
+    label: "faster again with in-app guidance (12 → 8)"
+links:
+  - label: "Embedded form course"
+    url: "https://proacademy.gofundme.com/embed-a-donation-form"
+    source: "Academy"
+  - label: "Choosing a donation page or embedded form"
+    url: "https://proacademy.gofundme.com/donation-page-or-embedded-form/2503753"
+    source: "Academy"
+  - label: "Install an embedded donation form"
+    url: "https://prosupport.gofundme.com/hc/en-us/articles/37288721349659-Install-an-embedded-donation-form"
+    source: "Help Center"
+chart:
+  bars:
+    - label: "Before the redesign"
+      value: 100
+      display: "24 days"
+    - label: "After the redesign"
+      value: 50
+      display: "12 days"
+    - label: "With in-app guidance"
+      value: 33
+      display: "8 days"
+      lead: true
+  caption: "Median days to a form's first donation."
+---
+
+import Story from '../../components/Story.astro';
+import ResultBars from '../../components/ResultBars.astro';
+
+<Story
+  side="left"
+  cutout
+  image="/images/embedded-studio-activation/install-before.webp"
+  alt="Before: the Install page's Modal embed section led with a block of JavaScript, then asked users to copy a CSS selector from their site and paste it into the code where it said SELECTOR GOES HERE."
+  caption="The old Install page led with raw code and asked users to edit it before pasting."
+>
+
+## Where users stalled
+
+Usage data showed that users were publishing their form but never installing it. The Install page led with a block of JavaScript and asked users to edit it before pasting it into their site, even though many of them had never edited code.
+
+</Story>
+
+<Story
+  side="right"
+  cutout
+  image="/images/embedded-studio-activation/install-after.webp"
+  alt="After: the Install page in two steps. Install snippet has a Copy snippet button and a help link. Embed offers a Donate button or an Inline donation form, each with a copy button and a help link."
+  caption="The redesigned Install page: two clear steps, copy buttons in place of raw code, and help for the user's own website builder."
+>
+
+## What I changed in the product
+
+### Untangled the page
+
+The old page mixed three jobs: a one-time install, placing a form, and customizing it. I pulled customization out of setup and split what was left into two steps, each with its own heading. **Install** is the snippet a user adds to their site once, and **Embed** is where they choose a donate button or an inline form.
+
+### Took the code out of users' hands
+
+Each step now has a copy button, so users can paste code without reading or editing it. I also rewrote the options in the plain language our users already used for their websites.
+
+### Pushed for more, then closed the gap
+
+I also pushed for more ways to customize the form inside the product, but time and budget cut that work. So I designed and built the next-best thing instead: guidance inside the flow itself.
+
+</Story>
+
+## Help where the product couldn't go yet
+
+The redesign helped, but some users still stalled at this last step. Our hypothesis was that they needed more help to finish it, and that help specific to their website builder would get them there. So I built an in-app launcher on the Install page where users pick their builder (WordPress, Squarespace, or Wix) and get a guide made for it. The same guidance also appears right after publishing, since installing is the user's next task at that point.
+
+<figure class="case-figure is-panel">
+  <img class="figure-natural" src="/images/embedded-studio-activation/install-launcher.webp" width="758" height="291" alt="Install page launcher asking which website builder the user uses, with WordPress, Squarespace, and Wix options" />
+  <figcaption>Users pick their builder and get the matching walkthrough.</figcaption>
+</figure>
+
+Each guide walks users through the install step by step, using clips from the install videos I also made for each builder.
+
+<ResultBars chart={frontmatter.chart}>
+
+## Results
+
+We measured success by the median time to a form's first donation, since a first donation told us the form was installed and the user had started fundraising. Before the redesign, that took 24 days. The redesign cut it in half, to 12 days, and the in-app guidance brought it down to 8 for users who tried it. Those users were also about twice as likely to get a first donation within 90 days.
+
+</ResultBars>
+
+## What I'd build next
+
+The guidance showed that builder-specific help works, so I made the case to my team for building it into the product, with instructions tailored to each website builder, which could bring the time to a first donation down even further. The team is evaluating that proposal now. I'd also move the one-time install into account setup, when technical help is more likely to be on hand.

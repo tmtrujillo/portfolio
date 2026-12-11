@@ -1,0 +1,92 @@
+---
+// The home page layout, shared with the /for/<track>/ pages: intro, the case
+// study grid under "Things I've built", and "About me". A track page shows
+// only that track's case studies and says so in one line under the intro.
+//
+// The filter pills (FilterPills.astro) are off for now, while the site shows
+// only four case studies. To bring them back, render
+//   <FilterPills current={track ?? 'all'} mode={track ? 'links' : 'filter'} tracks={tracks.map((t) => t.key)} />
+// above the grid, and drop the ta:preset script below (FilterPills has its own).
+import { existsSync } from 'node:fs';
+import CaseTile from './CaseTile.astro';
+import { TRACK_INFO, homeTiles, liveTracks, type Project, type Track } from '../lib/projects';
+import '../styles/home.css';
+
+interface Props {
+  projects: Project[];
+  /** Set on /for/ pages. */
+  track?: Track;
+}
+
+const { projects, track } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+// On a track page, its spotlight goes first, then case studies led by that
+// track, then the rest that include it. Only that track's tiles are on the
+// page.
+const tracks = liveTracks(projects);
+let tiles = homeTiles(projects, base);
+if (track) {
+  const spotlight = tracks.find((t) => t.key === track)?.spotlight;
+  const rank = (t: (typeof tiles)[number]) =>
+    t.id === spotlight ? 0 : t.tracks[0]?.id === track ? 1 : 2;
+  tiles = [...tiles].sort((a, b) => rank(a) - rank(b));
+}
+if (track) tiles = tiles.filter((t) => t.tracks.some((x) => x.id === track));
+
+// Taylor's photo is optional. Drop it at public/images/about/taylor.webp and
+// it appears; until then the section is text only.
+const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', import.meta.url));
+---
+<div class="home">
+  <header class="home-intro">
+    <h1>Taylor Trujillo</h1>
+    <p class="home-bio">I'm a content designer who finds where users get stuck, then designs and builds what gets them unstuck.</p>
+    <p class="home-proof"><span>Now at GoFundMe</span> · <span>Former teacher</span> · <span>Living in Seattle</span></p>
+    {track && (
+      <p class="home-viewing" data-track-page={track}>
+        Viewing as: <strong>{TRACK_INFO[track].label}</strong> · <a href={base}>See all work</a>
+        <br />{TRACK_INFO[track].intro}
+      </p>
+    )}
+  </header>
+
+  <section id="work" class="work" aria-labelledby="work-title">
+    <h2 id="work-title" class="work-title">Things I've built</h2>
+    <ul class="case-grid" data-case-grid>
+      {tiles.map((tile, i) => <CaseTile tile={tile} index={i} />)}
+    </ul>
+  </section>
+
+  <section id="about" class:list={['home-about', { 'home-about--photo': hasPhoto }]} aria-labelledby="about-title">
+    {hasPhoto && <img class="home-about-photo" src={`${base}images/about/taylor.webp`} alt="Taylor Trujillo" width="180" height="180" loading="lazy" decoding="async" />}
+    <div>
+      <p class="home-about-label">About me</p>
+      <h2 id="about-title">Working backward from the goal</h2>
+      <p>I started out teaching history in Brooklyn, where I learned to start with the goal and work backward to the building blocks students need to reach it, then guide them through each one.</p>
+      <p>I moved into software because I wanted to keep learning, and because the same approach could reach a much wider audience. Now, instead of a classroom, I work backward from what users are trying to do, measure each step to find where they get stuck, and design what gets them through it.</p>
+      <p>Outside work I'm still a history person, so most of my free time goes to reading old books, watching old movies, and listening to old music.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  // A tailored link (?for=…) from the guide puts its case studies first. The
+  // guide fires this once the Worker answers.
+  type Preset = { featured?: string[] };
+
+  function setup() {
+    const grid = document.querySelector<HTMLElement>('[data-case-grid]');
+    if (!grid || grid.dataset.ready !== undefined) return;
+    grid.dataset.ready = '';
+    document.addEventListener('ta:preset', ((event: CustomEvent<Preset>) => {
+      if (!grid.isConnected) return;
+      for (const slug of [...(event.detail.featured ?? [])].reverse()) {
+        const item = grid.querySelector<HTMLElement>(`[data-slug="${CSS.escape(slug)}"]`);
+        if (item) grid.prepend(item);
+      }
+    }) as EventListener, { once: true });
+  }
+
+  document.addEventListener('astro:page-load', setup);
+</script>

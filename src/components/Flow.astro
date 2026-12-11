@@ -1,0 +1,39 @@
+---
+// A step-by-step flow in a case study (MDX), drawn in the site's own type and
+// the case study's tile colors, in the same pale panel as the Story visuals.
+// Steps run across on wide screens and down on phones. One step can be the
+// key step: dark, with an optional note chip.
+//
+//   <Flow
+//     steps={[{ title: 'Create' }, { title: 'Install', detail: 'edit site code' }]}
+//     highlight={1}
+//     note="Video · Academy · in-app GIFs"
+//     caption="…"
+//   />
+interface Step {
+  title: string;
+  detail?: string;
+}
+interface Props {
+  steps: Step[];
+  /** Index of the key step. */
+  highlight?: number;
+  /** A chip on the key step. */
+  note?: string;
+  caption?: string;
+}
+
+const { steps, highlight, note, caption } = Astro.props;
+---
+<figure class="case-figure is-panel flow-figure">
+  <ol class="flow" style={`--steps: ${steps.length}`}>
+    {steps.map((step, i) => (
+      <li class:list={['flow-step', { 'is-key': i === highlight }]}>
+        <strong>{step.title}</strong>
+        {step.detail && <span>{step.detail}</span>}
+        {i === highlight && note && <span class="flow-note">{note}</span>}
+      </li>
+    ))}
+  </ol>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

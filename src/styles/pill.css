@@ -1,0 +1,392 @@
+/* ==========================================================================
+   The pill: menu and site guide in one control (Pill.astro, src/lib/guide.ts).
+   Collapsed it's a round button. Open, it becomes the question box with a
+   panel below it that holds the menu view or the chat view.
+   ========================================================================== */
+
+.pill-guide {
+  position: sticky;
+  top: var(--pill-top);
+  z-index: 300;
+  width: min(560px, calc(100% - 2 * var(--gutter)));
+  height: var(--pill-h);
+  margin: var(--pill-top) auto 0;
+  display: flex;
+  justify-content: center;
+  /* The bar spans the column, but only the pill itself takes clicks, so the
+     page beside a collapsed pill stays clickable. */
+  pointer-events: none;
+}
+.pill-guide > * { pointer-events: auto; }
+
+/* --- Collapsed ---------------------------------------------------------- */
+.pill-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--pill-h);
+  padding: 0 18px 0 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pill-chevron { color: var(--outline); flex-shrink: 0; }
+.pill-toggle .tangerine { flex-shrink: 0; }
+
+/* --- Without JavaScript: a plain row of links ---------------------------- */
+.pill-links {
+  display: none; /* BaseLayout's <noscript> style turns this on */
+  align-items: center;
+  gap: 2px;
+  height: var(--pill-h);
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+.pill-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.pill-links a:hover { background: var(--surface-neutral); }
+
+/* --- Open: the question box --------------------------------------------- */
+.pill-ask {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: var(--pill-h);
+  padding: 0 4px 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+.pill-guide[data-state='open'] .pill-toggle { display: none; }
+.pill-guide[data-state='open'] .pill-ask {
+  display: flex;
+  animation: pill-grow 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pill-ask .tangerine { flex-shrink: 0; }
+
+/* The ring goes on the whole pill, not the bare input inside it. */
+.pill-ask:focus-within:has(.pill-input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.pill-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem; /* 16px keeps iOS from zooming in */
+  color: var(--text-primary);
+}
+.pill-input::placeholder { color: var(--text-secondary); opacity: 1; }
+
+.pill-icon-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background var(--ease);
+}
+/* Dark arrow on tangerine: white would fail contrast (2.45:1). */
+.pill-send { background: var(--tangerine); color: var(--text-primary); }
+.pill-send:hover { background: #E07B17; }
+.pill-send[disabled] { opacity: 0.55; cursor: progress; }
+.pill-close { background: var(--hairline); color: var(--outline); }
+.pill-close:hover { background: var(--line); }
+
+/* --- The panel ---------------------------------------------------------- */
+.pill-panel {
+  position: absolute;
+  top: calc(var(--pill-h) + 10px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  /* Grows with its content to about 60% of the screen, then scrolls inside. */
+  max-height: min(60svh, 560px);
+  padding: 18px;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+  border: 1px solid var(--hairline);
+  color: var(--text-body);
+  text-align: left;
+  animation: pill-drop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: top center;
+}
+.pill-panel[hidden],
+.pill-menu[hidden],
+.pill-chat[hidden],
+.pill-context[hidden],
+.pill-botcheck[hidden] { display: none; }
+
+@keyframes pill-grow {
+  from { transform: scaleX(0.7); opacity: 0; }
+}
+@keyframes pill-drop {
+  from { transform: translateY(-8px) scale(0.97); opacity: 0; }
+}
+
+/* --- Menu view ---------------------------------------------------------- */
+.pill-menu { overflow-y: auto; min-height: 0; }
+
+.pill-menu-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pill-menu-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surface-neutral);
+  font-size: 1rem;
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background var(--ease);
+}
+.pill-menu-link svg { color: var(--tangerine); }
+.pill-menu-link:hover { background: var(--hairline); color: var(--text-primary); }
+
+/* --- Chips -------------------------------------------------------------- */
+.pill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill-chips:empty { display: none; }
+
+.pill-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 8px 14px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease);
+}
+/* Under replies: outlined, the first choice in tangerine. */
+.pill-chips { padding-left: 36px; }
+.pill-chips .pill-chip { background: var(--surface); border-color: var(--line); color: var(--outline); }
+.pill-chips .pill-chip--primary { border-color: var(--tangerine); color: var(--tangerine-ink); }
+.pill-chips .pill-chip:hover { background: var(--tangerine-light); color: var(--tangerine-ink); }
+
+/* --- Chat view ---------------------------------------------------------- */
+.pill-chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.pill-chat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -10px 0 6px;
+}
+.pill-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--touch);
+  padding: 0 8px 0 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.pill-back:hover { color: var(--text-primary); }
+.pill-context {
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pill-thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Room for focus rings on the chips at the edges. */
+  padding: 3px;
+  margin: -3px;
+}
+.pill-log { display: flex; flex-direction: column; gap: 12px; }
+
+.pill-msg { display: flex; gap: 8px; align-items: flex-end; }
+.pill-msg > * { flex-shrink: 0; }
+.pill-bubble {
+  min-width: 0;
+  padding: 10px 14px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.pill-bubble > * + * { margin-top: 10px; }
+.pill-msg--you { justify-content: flex-end; }
+.pill-msg--you .pill-bubble {
+  max-width: 78%;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--surface-neutral);
+  color: var(--text-primary);
+}
+.pill-msg--ta .pill-bubble {
+  flex-shrink: 1;
+  max-width: 86%;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--tangerine-light);
+  color: var(--tangerine-ink);
+}
+
+.pill-earlier {
+  align-self: center;
+  min-height: var(--touch);
+  padding: 0 12px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.pill-earlier:hover { color: var(--text-primary); }
+.pill-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+}
+.pill-divider::after { content: ''; flex: 1; height: 1px; background: var(--hairline); }
+
+/* A case study card inside a reply. */
+.pill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--radius-card-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(74, 42, 18, 0.06);
+  transition: box-shadow var(--ease), transform var(--ease);
+}
+.pill-card:hover { color: var(--text-primary); box-shadow: var(--shadow-rest); transform: translateY(-1px); }
+.pill-card-tag { font-size: 0.75rem; font-weight: var(--weight-semibold); color: var(--text-proof); }
+.pill-card-title { font-weight: var(--weight-semibold); font-size: 1rem; line-height: 1.3; }
+.pill-card-metric { margin-top: 4px; font-weight: var(--weight-bold); font-size: 1.25rem; letter-spacing: var(--tracking-tight); }
+.pill-card-label { font-size: 0.875rem; color: var(--text-secondary); }
+.pill-card-open { margin-top: 6px; font-size: 0.875rem; font-weight: var(--weight-semibold); color: var(--link); }
+.pill-card:hover .pill-card-open { text-decoration: underline; text-underline-offset: 3px; }
+
+.pill-card-mini {
+  display: inline-block;
+  font-weight: var(--weight-semibold);
+  color: var(--tangerine-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pill-card-mini[aria-current] { text-decoration: none; pointer-events: none; opacity: 0.8; }
+
+.pill-sources { font-size: 0.8125rem; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.pill-sources-label { color: var(--tangerine-ink); font-weight: var(--weight-semibold); }
+.pill-source { color: var(--tangerine-ink); text-decoration: underline; text-underline-offset: 2px; }
+.pill-source:hover { text-decoration-thickness: 2px; }
+
+.pill-thinking { font-weight: var(--weight-semibold); }
+.pill-thinking::after {
+  content: '';
+  display: inline-block;
+  width: 1.2em;
+  text-align: left;
+  animation: pill-dots 1.2s steps(4, end) infinite;
+}
+@keyframes pill-dots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+}
+
+.pill-foot {
+  margin-top: 12px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.pill-botcheck { margin-top: 8px; }
+
+/* --- Focus -------------------------------------------------------------- */
+.pill-guide :focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.pill-input:focus-visible { outline: none; }
+
+/* --- Phones ------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .pill-panel { padding: 14px; }
+  .pill-chips { padding-left: 0; }
+  .pill-msg--ta .pill-bubble { max-width: calc(100% - 36px); }
+}
+
+/* --- Motion and print --------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .pill-guide[data-state='open'] .pill-ask,
+  .pill-panel,
+  .pill-thinking::after { animation: none; }
+  .pill-card,
+  .pill-card:hover { transition: none; transform: none; }
+}
+
+@media print {
+  .pill-guide { display: none; }
+}

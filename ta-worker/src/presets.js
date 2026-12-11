@@ -3,7 +3,8 @@
 // matching case studies are picked automatically. Presets live in a private KV
 // store, never in the public repo, because they reveal where Taylor applied.
 
-export const TRACKS = ['enablement', 'content', 'ai'];
+// The site's filters (src/content/config.ts TRACKS).
+export const TRACKS = ['build', 'content', 'ai'];
 const FEATURED_COUNT = 3;
 
 // Score how well a case study fits a preset. Skill matches count most, then

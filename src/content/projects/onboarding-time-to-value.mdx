@@ -1,0 +1,112 @@
+---
+title: "Helping new users start fundraising in their first 90 days"
+summary: "New users had to set up payments and launch a campaign before they could raise anything, and many stalled along the way. I built one onboarding path of courses, short videos, in-app prompts, and emails, and the share of new users reaching our success milestone rose from about 40% to 75%."
+tags: ["Onboarding", "Curriculum Design", "Video", "Time to Value"]
+role: "Content Designer, onboarding program lead"
+platform: "Skilljar, Wistia, Appcues"
+timeline: "2024"
+order: 5
+featured: false
+cardTitle: "Onboarding new users"
+thumb: /images/onboarding-time-to-value/new-admin-home.webp
+cardBlurb: "New users were stalling before their first donation, so I built one guided path that tied courses, short videos, in-app prompts, and emails to a single milestone."
+teaser: "The share of new users reaching our success milestone rose from about 40% to 75%."
+tracks: ["content"]
+skills: ["onboarding", "curriculum", "video", "lms", "in-app", "measurement"]
+results:
+  - value: "40% → 75%"
+    label: "of new users reached the success milestone (50 transactions in 90 days)"
+  - value: "55–60%"
+    label: "of each core setup video watched, on average"
+links:
+  - label: "Getting started path"
+    url: "https://proacademy.gofundme.com/page/getting-started-on-classy"
+    source: "Academy"
+  - label: "Get started course"
+    url: "https://proacademy.gofundme.com/get-started-with-classy-training"
+    source: "Academy"
+  - label: "Set up a payment processor"
+    url: "https://prosupport.gofundme.com/hc/en-us/articles/37288736669083-Set-up-a-payment-processor"
+    source: "Help Center"
+eyebrow: "Onboarding"
+context: |
+  New users had to set up payments, build a first campaign, and share it before they could raise anything. One-to-one onboarding didn't scale and self-serve help was scattered, so many users stalled before their first donations.
+
+  I led the onboarding program, which meant designing the learning path on our Academy, producing the video lessons, and connecting the in-app prompts and emails that lead users to it.
+outcome: "The share of new users reaching the success milestone rose from about 40% to 75%"
+tile:
+  color: lavender
+  device: browser
+  stat: "40% → 75% reached the success milestone"
+  highlights:
+    - "55–60% of each setup video watched"
+chart:
+  bars:
+    - label: "Before the program"
+      value: 40
+      display: "~40%"
+    - label: "After the program"
+      value: 75
+      display: "75%"
+      lead: true
+  caption: "Share of new users reaching 50 transactions in their first 90 days."
+---
+
+import Story from '../../components/Story.astro';
+import Flow from '../../components/Flow.astro';
+import ResultBars from '../../components/ResultBars.astro';
+
+## One path to the first donations
+
+I built a Getting Started path on the Academy with two routes, one for users setting up a new account and one for users joining a teammate's account. Each step maps to a milestone the business already tracked, so we could see where users stalled and what to build first. The learning platform had no single sign-on and couldn't read product data, so I built self-serve checklists instead of automated progress tracking.
+
+<Flow
+  steps={[
+    { title: 'Sign up', detail: 'new account or joining a team' },
+    { title: 'Payments active' },
+    { title: 'First campaign live' },
+    { title: 'First donations', detail: '50 transactions in 90 days' },
+  ]}
+  highlight={3}
+  caption="Both routes meet at payments, and every step after that is a milestone the business tracks."
+/>
+
+<Story
+  side="left"
+  cutout
+  image="/images/onboarding-time-to-value/email-card.webp"
+  alt="Onboarding email headed It's time to create your first campaign, with an estimated time of 20 minutes and an Add billing method button."
+  caption="A milestone email leads with one task and how long it takes."
+>
+
+## Help that arrives with the next task
+
+A live training for new users, in-app prompts, and milestone emails at days 7, 14, and 30 all point to the same path. Each touchpoint is timed to the next setup task, so users hear about a step when they're ready for it instead of all at once.
+
+</Story>
+
+<Story
+  side="right"
+  cutout
+  image="/images/onboarding-time-to-value/payment-video-card.webp"
+  alt="A slide from the payment setup video listing what you'll need to set up payments: organization details, representative information, and bank account details."
+  caption="The payment setup video opens with what to gather first."
+>
+
+## Short videos, one task each
+
+I produced the core video lessons: an account tour, payment setup, campaign creation, the donate button, sharing, and reporting. Each one covers a single task, and the payment setup video opens with what users need to gather, so they don't stall partway through.
+
+</Story>
+
+<ResultBars chart={frontmatter.chart}>
+
+## Results
+
+We measured success by the share of new users who reached 50 transactions in their first 90 days, since that showed they had set up payments, launched, and started raising. That share rose from about 40% to 75% as part of a wider push on onboarding, and the core setup videos are among the Academy's most watched, with users watching 55–60% of each one on average.
+
+</ResultBars>
+
+## What I learned
+
+Onboarding content works best when every piece is tied to a milestone the business already tracks, because that makes it clear what to build first and whether it worked.

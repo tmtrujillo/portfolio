@@ -13,7 +13,8 @@ import SYSTEM_PROMPT from './system-prompt.txt';
 import SCRIPTED from './scripted.json';
 import { createSession, createSourcesFilter, validateChatRequest, verifySession } from './guard.js';
 import { loadKnowledge, resolveReadingContext } from './knowledge.js';
-import { isValidPresetKey, resolvePreset } from './presets.js';
+import { TRACKS, isValidPresetKey, resolvePreset } from './presets.js';
+import { waitForFirstText } from './stream.js';
 import { streamAnswer } from './providers.js';
 
 const SESSION_TTL_SECONDS = 30 * 60;
@@ -112,7 +113,11 @@ async function handleSession(request, env, origin, ip) {
   const body = await request.json().catch(() => ({}));
   // Automated evals can skip the bot check with a separate secret key.
   const isEval = env.EVAL_KEY && body.evalKey === env.EVAL_KEY;
-  if (!isEval && !(await verifyTurnstile(env, body.turnstileToken, ip))) {
+  // Local testing only (wrangler.local.toml): no bot check for a site running
+  // on this computer. Both conditions must hold, so setting the flag by
+  // mistake on the deployed Worker changes nothing for real visitors.
+  const isLocalDev = env.DEV_SKIP_BOT_CHECK === 'true' && /^http:\/\/localhost(:\d+)?$/.test(origin ?? '');
+  if (!isEval && !isLocalDev && !(await verifyTurnstile(env, body.turnstileToken, ip))) {
     return fail('bot_check_failed', 403, origin);
   }
   return json({ session: await createSession(env.SESSION_SECRET, SESSION_TTL_SECONDS) }, 200, origin);
@@ -135,9 +140,9 @@ async function handleChat(request, env, ctx, origin, ip) {
   const presetKey = isValidPresetKey(body.preset) ? body.preset : null;
   const [stored, knowledge] = await Promise.all([getStoredPreset(env, presetKey), loadKnowledge(env.SITE_URL)]);
   const archived = stored?.status === 'archived';
-  const track = ['enablement', 'content', 'ai'].includes(stored?.track)
+  const track = TRACKS.includes(stored?.track)
     ? stored.track
-    : ['enablement', 'content', 'ai'].includes(body.track)
+    : TRACKS.includes(body.track)
       ? body.track
       : null;
   const company = stored && !archived ? stored.company : null;
@@ -154,6 +159,20 @@ async function handleChat(request, env, ctx, origin, ip) {
     textStream = await streamAnswer(env, { systemCached, systemVisitor, messages });
   } catch (err) {
     ctx.waitUntil(logQuestion(env, { ...logBase, outcome: 'error', answer: String(err) }));
+    return fail('llm_error', 502, origin);
+  }
+
+  // Wait for the first words before answering. A model that sends nothing
+  // (for example, one that spent its whole budget thinking) gets the same
+  // email fallback as an error, instead of an empty reply.
+  try {
+    textStream = await waitForFirstText(textStream);
+  } catch (err) {
+    ctx.waitUntil(logQuestion(env, { ...logBase, outcome: 'error', answer: String(err) }));
+    return fail('llm_error', 502, origin);
+  }
+  if (!textStream) {
+    ctx.waitUntil(logQuestion(env, { ...logBase, outcome: 'empty', answer: '' }));
     return fail('llm_error', 502, origin);
   }
 

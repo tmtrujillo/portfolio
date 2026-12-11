@@ -1,0 +1,488 @@
+/* ==========================================================================
+   Case study pages (CaseStudyLayout.astro, Story.astro, ResultBars.astro).
+   Colors come from the case study's tile: --tile-bg, --tile-dark and
+   --tile-panel, set by [data-tile] in tokens.css.
+   ========================================================================== */
+
+.case {
+  max-width: calc(var(--width-grid) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--space-5) var(--gutter) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+/* Links in case study text take the tile's dark color, always underlined. */
+.case-content a:not([class]) {
+  font-weight: var(--weight-semibold);
+  color: var(--tile-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.case-content a:not([class]):hover { text-decoration-thickness: 2px; color: var(--text-primary); }
+
+/* --- Top row and title ---------------------------------------------------- */
+.case-head {
+  max-width: var(--width-title);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+/* Phones: above the eyebrow, so it never collides with the pill. */
+.case-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  color: var(--outline);
+  text-decoration: none;
+}
+.case-back:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Wider: in the top row, level with the pill, at the column's left edge. */
+@media (min-width: 600px) {
+  .case-back {
+    position: absolute;
+    top: var(--pill-top);
+    left: max(var(--gutter), calc((100% - var(--width-grid)) / 2));
+    height: var(--pill-h);
+  }
+}
+
+.case-eyebrow {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--tile-bg);
+  color: var(--tile-dark);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+}
+.case-head h1 {
+  font-size: 2rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+.case-summary {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* --- Hero card ------------------------------------------------------------ */
+.case-hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 32px 0 72px;
+  border-radius: var(--radius-hero);
+  background: var(--tile-bg);
+  overflow: hidden;
+}
+.case-hero-frame {
+  width: 86%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 30px 60px rgba(42, 26, 12, 0.20), 0 8px 16px rgba(42, 26, 12, 0.10);
+}
+.case-hero-bar {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: var(--hairline);
+}
+.case-hero-bar span { width: 8px; height: 8px; border-radius: 50%; }
+.case-hero-bar span:nth-child(1) { background: #E2A07A; }
+.case-hero-bar span:nth-child(2) { background: #E9CB7E; }
+.case-hero-bar span:nth-child(3) { background: #9CC79A; }
+.case-hero-frame img { display: block; width: 100%; height: auto; }
+.case-hero-frame img.is-diagram { padding: 4%; }
+/* Phone: a dark bezel around a tall screenshot, centered. */
+.case-hero[data-device='phone'] .case-hero-frame {
+  width: min(260px, 62%);
+  padding: 8px;
+  border-radius: 34px;
+  background: var(--text-primary);
+}
+.case-hero[data-device='phone'] .case-hero-frame img { border-radius: 26px; }
+.case-hero-badge {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  max-width: calc(100% - 32px);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--tile-dark);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+}
+
+/* --- The article ---------------------------------------------------------- */
+.case-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+.case-content h2 {
+  margin-block: 0 var(--space-4);
+  font-size: 1.625rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+.case-content h3 { margin-block: var(--space-5) var(--space-3); font-size: 1.25rem; color: var(--text-primary); }
+.case-content p { margin-block: 0 18px; }
+.case-content strong { font-weight: var(--weight-semibold); color: var(--text-primary); }
+.case-content ul,
+.case-content ol { margin-block: 0 18px; padding-left: 1.25rem; }
+.case-content li { margin-bottom: 0.5rem; }
+.case-content li::marker { color: var(--text-secondary); }
+
+/* --- Context: the facts list beside the context paragraphs ---------------- */
+.case-context {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.case-facts { margin: 0; border-top: 1px solid var(--hairline); }
+.case-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.case-facts dt { font-size: 0.8125rem; font-weight: var(--weight-semibold); color: var(--text-secondary); }
+.case-facts dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--text-primary); }
+.case-context-text p:last-child { margin-bottom: 0; }
+/* Without context paragraphs, the facts sit across the reading column. */
+.case-context--facts-only { max-width: var(--width-text); width: 100%; margin: 0 auto; }
+
+/* --- Body: prose in a reading column, wider pieces break out --------------- */
+.case-body { display: flex; flex-direction: column; }
+.case-body > * {
+  width: 100%;
+  max-width: var(--width-text);
+  margin-left: auto;
+  margin-right: auto;
+}
+.case-body > h2:not(:first-child) { margin-top: var(--space-7); }
+.case-body > figure,
+.case-body > img,
+.case-body > video { max-width: 1000px; }
+.case-body > .story,
+.case-body > .result-bars { max-width: none; }
+.case-body > .story + *,
+.case-body > .result-bars + *,
+.case-body > * + .story,
+.case-body > * + .result-bars { margin-top: var(--space-8); }
+
+/* Figures in plain Markdown bodies. */
+.case-body figure { margin: var(--space-6) auto; }
+.case-body img,
+.case-body video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+.case-body img[src$='.webp'],
+.case-body img[src$='.png'],
+.case-body img[src$='.jpg'] {
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-rest);
+}
+/* Small screenshots at their natural size, centered. */
+.case-body img.figure-natural { width: auto; max-width: 100%; margin: 0 auto; }
+/* Tall screenshots like emails: narrow, so they don't run for screens. */
+.case-body img.figure-narrow { width: min(480px, 100%); }
+.case-body figcaption {
+  max-width: 600px;
+  margin: 12px auto 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* Panel figures match the Story visuals: the tile's pale panel, a white
+   card with a soft shadow, and the caption inside. Use them so every visual
+   in a case study looks like one set. */
+.case-body figure.is-panel {
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--tile-panel);
+}
+.case-body figure.is-panel img {
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 20px 40px rgba(42, 26, 12, 0.16);
+}
+.case-body figure.is-panel figcaption {
+  max-width: none;
+  margin: 14px 4px 0;
+  font-size: 0.875rem;
+}
+
+/* Flow (Flow.astro): steps down on phones, across on wider screens. */
+.flow {
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 18px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  text-align: center;
+}
+.flow-step strong { font-weight: var(--weight-bold); line-height: 1.25; color: var(--text-primary); }
+.flow-step span { font-size: 0.875rem; line-height: 1.4; color: var(--text-secondary); }
+.flow-step.is-key { background: var(--tile-dark); }
+.flow-step.is-key strong { color: #fff; }
+.flow-step.is-key span { color: rgba(255, 255, 255, 0.85); }
+.flow-step.is-key .flow-note {
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tile-panel);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--tile-dark);
+}
+/* The arrow between steps: a chevron, so screen readers have nothing to read. */
+.flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 9px);
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--text-secondary);
+  border-bottom: 2px solid var(--text-secondary);
+  transform: rotate(45deg);
+}
+@media (min-width: 600px) {
+  .flow { grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); gap: 24px; }
+  .flow-step:not(:last-child)::after { top: calc(50% - 5px); left: calc(100% + 6px); transform: rotate(-45deg); }
+}
+@media (min-width: 768px) {
+  .case-body figure.is-panel { padding: 32px; }
+}
+
+/* Tables: evidence, rules, before and after. */
+.case-body table {
+  margin: 1.25rem auto 1.75rem;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+.case-body th,
+.case-body td {
+  padding: 0.7rem 1rem 0.7rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--hairline);
+}
+.case-body th:last-child,
+.case-body td:last-child { padding-right: 0; }
+.case-body thead th { font-weight: var(--weight-semibold); color: var(--text-primary); border-bottom: 2px solid var(--line); }
+.case-body tbody tr:last-child td { border-bottom: 0; }
+
+/* Code samples: white ground so every syntax color passes contrast. */
+.case-body pre.astro-code {
+  margin-bottom: 18px;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card-sm);
+  background-color: var(--surface) !important;
+  font-size: 0.875rem;
+}
+
+/* --- Story sections ------------------------------------------------------- */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.story-visual {
+  margin: 0;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--tile-panel);
+}
+.story-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 20px 40px rgba(42, 26, 12, 0.16);
+}
+.story-visual img.is-diagram { padding: 4%; box-shadow: none; }
+.story-visual img.is-cutout { border-radius: 0; background: none; box-shadow: none; }
+.story-visual figcaption {
+  margin: 14px 4px 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.story-text > :last-child { margin-bottom: 0; }
+
+/* --- Results panel -------------------------------------------------------- */
+.result-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-hero);
+  background: var(--surface-results);
+}
+.result-bars-text { max-width: var(--width-text); }
+.result-bars-text > :last-child { margin-bottom: 0; }
+.result-bars-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.result-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; }
+.result-bar-label { flex: 0 0 200px; font-size: 0.9375rem; font-weight: var(--weight-semibold); color: var(--text-primary); }
+.result-bar-track {
+  flex: 1 1 300px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  overflow: hidden;
+}
+.result-bar-fill {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  max-width: 100%;
+  padding-right: 14px;
+  border-radius: var(--radius-pill);
+  /* A lighter tint of the tile's dark color, with dark text (5:1 or more). */
+  background: color-mix(in srgb, var(--tile-dark) 35%, #FFFFFF);
+  color: var(--tile-dark);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+}
+.result-bar--lead .result-bar-fill { background: var(--tile-dark); color: #FFFFFF; }
+.result-bars-caption,
+.result-bars-note { max-width: var(--width-text); margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
+.result-bars-caption + .result-bars-note { margin-top: calc(-1 * var(--space-3)); }
+
+/* --- See it live: a plain list -------------------------------------------- */
+.case-live { width: 100%; max-width: var(--width-text); margin: 0 auto; }
+.case-live ul { list-style: none; margin: 0; padding: 0; }
+.case-live li { margin-bottom: 8px; }
+.case-live-source { color: var(--text-secondary); }
+
+/* --- Next case study ------------------------------------------------------ */
+.case-next { display: flex; flex-direction: column; gap: var(--space-4); }
+.case-next-label { font-size: 0.875rem; font-weight: var(--weight-semibold); color: var(--text-secondary); }
+.case-next-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-5);
+  padding: 24px;
+  border-radius: 28px;
+  background: var(--tile-bg);
+  text-decoration: none;
+}
+.case-next-title {
+  font-size: 1.375rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--tile-dark);
+}
+.case-next-go {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--tile-dark);
+  color: #FFFFFF;
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+/* --- Wider screens -------------------------------------------------------- */
+@media (min-width: 768px) {
+  .case { padding: var(--space-6) 32px var(--space-9); gap: var(--space-8); }
+  .case-head h1 { font-size: 3rem; }
+  .case-summary { font-size: 1.1875rem; }
+  .case-hero { padding: 56px 0 80px; }
+  .case-hero-frame { width: 58%; }
+  .case-hero[data-device='phone'] .case-hero-frame { width: 300px; }
+  .case-hero-bar { height: 28px; padding: 0 14px; }
+  .case-hero-bar span { width: 9px; height: 9px; }
+  .case-hero-badge { left: 24px; bottom: 24px; font-size: 0.9375rem; }
+  .case-content { font-size: 1.125rem; }
+  .case-content h2 { font-size: 1.875rem; margin-block-end: 20px; }
+  .result-bars { padding: var(--space-7); }
+  .case-next-link { padding: 32px 36px; }
+  .case-next-title { font-size: 1.75rem; }
+}
+
+@media (min-width: 900px) {
+  .case-context:not(.case-context--facts-only) {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 56px;
+  }
+  .story {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+  .story[data-side='right'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .story[data-side='right'] .story-visual { grid-column: 2; grid-row: 1; }
+  .story[data-side='right'] .story-text { grid-column: 1; grid-row: 1; }
+  /* The visual stays in view below the pill while the text scrolls, and
+     stops at the end of its own section. */
+  .story-visual {
+    position: sticky;
+    top: var(--sticky-offset);
+    padding: 32px;
+  }
+  /* Tall images shrink to fit the screen, so their bottom is never hidden. */
+  .story-visual img {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100svh - var(--sticky-offset) - 140px);
+    margin: 0 auto;
+  }
+}

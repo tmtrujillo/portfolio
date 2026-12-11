@@ -21,7 +21,7 @@ export function countPage() {
   firstPage = false;
 }
 
-/** An event, e.g. countEvent('ta-track-ai', 'TA: picked AI enablement'). Never send visitor text. */
+/** An event, e.g. countEvent('ta-track-ai', 'TA: picked AI'). Never send visitor text. */
 export function countEvent(name: string, title: string) {
   send({ path: name, title, event: true });
 }

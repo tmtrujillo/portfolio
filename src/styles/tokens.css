@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Design tokens: the one place colors, type, radii, shadows and spacing live.
+   Values come from REDESIGN-BUILD-PLAN.md ("The design in one page").
+   Import this before any other stylesheet.
+   ========================================================================== */
+
+:root {
+  /* --- Text --- */
+  --text-primary: #2A1A0C;   /* headings, strong text */
+  --text-body: #3D2A1C;      /* paragraphs */
+  --text-secondary: #6B5848; /* labels, captions, placeholders */
+  --text-proof: #8A6A52;     /* the proof line; 4.92:1 on white, so white grounds only */
+
+  /* --- Brand --- */
+  --tangerine: #F28C28;      /* fills and icons only; never under white text (2.45:1) */
+  --tangerine-light: #FFE7CC;
+  --tangerine-ink: #5A2E0A;  /* text on --tangerine-light */
+  --leaf: #5E9E3A;
+  --outline: #4A2A12;        /* the mascot's outline; also links */
+
+  /* --- Surfaces and lines --- */
+  --surface: #FFFFFF;
+  --surface-neutral: #F6F3EE; /* filter track, visitor chat bubbles, inline code */
+  --surface-results: #FAF8F5; /* results panel on case studies */
+  --hairline: #F1ECE4;        /* dividers on white */
+  --line: #E6DED2;            /* borders that must show: inputs, table rules */
+
+  /* --- Links and focus --- */
+  --link: var(--outline);
+  --link-hover: var(--text-primary);
+  --focus-ring: var(--text-primary);
+
+  /* --- Type --- */
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Roboto Mono', 'Courier New', monospace; /* code samples only */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-tight: -0.02em;
+
+  /* --- Corners --- */
+  --radius-tile: 30px;   /* case tiles: 28 to 32px */
+  --radius-hero: 32px;   /* case study hero card */
+  --radius-panel: 26px;  /* the pill's panel */
+  --radius-card: 20px;   /* inner cards: 16 to 22px */
+  --radius-card-sm: 16px;
+  --radius-pill: 999px;
+
+  /* --- Shadows and motion --- */
+  --shadow-rest: 0 10px 30px rgba(74, 42, 18, 0.10);
+  --shadow-hover: 0 18px 44px rgba(74, 42, 18, 0.16);
+  --shadow-device: 0 30px 50px rgba(42, 26, 12, 0.22), 0 8px 14px rgba(42, 26, 12, 0.10);
+  --lift: -3px;
+  --ease: 0.2s ease;
+
+  /* --- Spacing (4px base) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* --- Layout --- */
+  --width-intro: 660px;   /* home intro */
+  --width-text: 720px;    /* case study reading column */
+  --width-title: 760px;   /* case study title block */
+  --width-grid: 1120px;   /* tile grid */
+  --gutter: 20px;         /* page side padding on phones */
+  --touch: 44px;          /* smallest tap target */
+
+  /* The pill sits sticky at the top of every page. Anything else that sticks
+     (story images) or scrolls to an anchor clears it by this much. */
+  --pill-h: 52px;
+  --pill-top: 12px;
+  --sticky-offset: calc(var(--pill-top) + var(--pill-h) + 24px);
+
+  /* --- Tile palette ---
+     bg: the tile; dark: badges and links on that tile's pages; panel: story
+     image panels on case study pages (a paler bg). */
+  --mint-bg: #DDEFE6;     --mint-dark: #1F4A36;     --mint-panel: #EAF5EF;
+  --lavender-bg: #E6E3F8; --lavender-dark: #3A3278; --lavender-panel: #EEEAF9;
+  --peach-bg: #FCE3D2;    --peach-dark: #7A3410;    --peach-panel: #FDEDE2;
+  --sky-bg: #DCEBF7;      --sky-dark: #17436B;      --sky-panel: #E9F2FA;
+  --butter-bg: #F6E7B8;   --butter-dark: #5C4307;   --butter-panel: #F9F0D4;
+  --rose-bg: #F8DCE4;     --rose-dark: #6E2140;     --rose-panel: #FBE9EE;
+}
+
+/* Set data-tile on a tile, or on a case study's article, and everything inside
+   picks up --tile-bg, --tile-dark and --tile-panel. */
+[data-tile='mint']     { --tile-bg: var(--mint-bg);     --tile-dark: var(--mint-dark);     --tile-panel: var(--mint-panel); }
+[data-tile='lavender'] { --tile-bg: var(--lavender-bg); --tile-dark: var(--lavender-dark); --tile-panel: var(--lavender-panel); }
+[data-tile='peach']    { --tile-bg: var(--peach-bg);    --tile-dark: var(--peach-dark);    --tile-panel: var(--peach-panel); }
+[data-tile='sky']      { --tile-bg: var(--sky-bg);      --tile-dark: var(--sky-dark);      --tile-panel: var(--sky-panel); }
+[data-tile='butter']   { --tile-bg: var(--butter-bg);   --tile-dark: var(--butter-dark);   --tile-panel: var(--butter-panel); }
+[data-tile='rose']     { --tile-bg: var(--rose-bg);     --tile-dark: var(--rose-dark);     --tile-panel: var(--rose-panel); }

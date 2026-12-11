@@ -1,0 +1,111 @@
+---
+title: "Getting users to launch faster with campaign templates"
+summary: "New users often stalled on a blank campaign builder, so I designed campaign templates and tested them by hand with about 200 users. The pilot convinced Product to build templates and a guided flow, which got campaigns to their first donations twice as fast."
+tags: ["Content Design", "Product Discovery", "Pilot Design", "Time to Value"]
+role: "Content Designer; designed the templates, the pilot, and the publish checklist"
+platform: "Campaign Studio, Appcues, Postman"
+timeline: "2025"
+order: 2
+featured: true
+cardTitle: "Campaign templates"
+thumb: /images/campaign-templates-pilot/template-picker.webp
+cardBlurb: "Campaigns sat unpublished because a blank builder was intimidating, so I designed templates, proved them by hand with about 200 users, and designed the checklist that shipped in the product."
+eyebrow: "Product discovery"
+context: |
+  The campaign builder's flexibility is one of its strengths, but for new users it was also a blank page with too many choices. Many created a campaign and then sat on it for days before publishing, which meant their donations started late.
+
+  Templates could help, but they didn't exist in the product yet, and the team needed evidence before building them. I designed the templates, the pilot that tested them, and the publish checklist that shipped in the product, and I presented the results to Product and Technology.
+outcome: "Product built templates, and campaigns reached first donations twice as fast"
+tile:
+  color: butter
+  device: browser
+  image: /images/campaign-templates-pilot/template-picker.webp
+  stat: "2x faster to first donations"
+  highlights:
+    - "50%+ faster to an active campaign"
+    - "~5x faster publishing"
+teaser: "A hand-run pilot with about 200 users got templates built into the product, and campaigns made with them reached first donations twice as fast."
+tracks: ["build"]
+skills: ["pilots", "adoption", "onboarding", "cross-functional", "measurement", "ux-writing"]
+results:
+  - value: "2x"
+    label: "faster to first meaningful donations with the guided flow (17 → 8 days)"
+  - value: "50%+"
+    label: "faster to an active campaign in the hand-run pilot"
+  - value: "~5x"
+    label: "faster publishing with the guided flow"
+links:
+  - label: "Using Studio templates"
+    url: "https://prosupport.gofundme.com/hc/en-us/articles/49436489436571-Using-Studio-templates"
+    source: "Help Center"
+  - label: "Giving season campaign ideas"
+    url: "https://proacademy.gofundme.com/campaign-ideas"
+    source: "Academy"
+chart:
+  bars:
+    - label: "Without the guided flow"
+      value: 100
+      display: "17 days"
+    - label: "With the guided flow"
+      value: 47
+      display: "8 days"
+      lead: true
+  caption: "Days to a campaign's first meaningful donations."
+---
+
+import Story from '../../components/Story.astro';
+import ResultBars from '../../components/ResultBars.astro';
+
+<Story
+  side="left"
+  cutout
+  image="/images/campaign-templates-pilot/request-button.webp"
+  alt="The Campaigns page, with a Get a prebuilt campaign template button next to the page title."
+  caption="The way in: a button on the Campaigns page that opened the template request form."
+>
+
+## What I designed
+
+### Templates built around a fundraising need
+
+Each template answered a need users already had: general giving, monthly giving, emergency relief, in honor or memory, GivingTuesday, and year-end. I designed the layout, messaging, and settings for each one based on what we knew worked, so users started from a page that was nearly ready instead of an empty builder.
+
+### A way in, right where campaigns start
+
+I designed an in-app path into the pilot: a button on the Campaigns page and an in-app guide led eligible users to a request page.
+
+</Story>
+
+## How I tested it
+
+I ran the pilot by hand so it wouldn't cost any engineering time. When a user requested a template, my team added it to their account in batches with a Postman runner. I measured success by time to an active campaign, since that was the outcome Product cared about, rather than by the number of requests.
+
+About 200 users joined over three months, and their campaigns became active more than 50% faster, in under a week. That was enough for Product and Technology to prioritize building templates and a guided creation flow into the campaign builder.
+
+<Story
+  side="right"
+  cutout
+  image="/images/campaign-templates-pilot/publish-checklist.webp"
+  alt="The publish step of the guided flow: a checklist confirming the page is optimized for mobile, has personalized ask amounts, a custom thank-you page, and branded email receipts, beside a preview of a GivingTuesday donation page."
+  caption="The publish checklist I designed for the guided flow, beside a live preview of the page."
+>
+
+## What shipped
+
+Templates moved into the campaign builder, with a picker organized by fundraising need.
+
+The guided flow ends at a publish step, and I designed its checklist, which confirms the page works on mobile and has personalized ask amounts, a custom thank-you page, and branded receipts. A live preview sits beside it, so users can see exactly what donors will see before they publish.
+
+</Story>
+
+<ResultBars chart={frontmatter.chart}>
+
+## Results
+
+Once the guided flow shipped, campaigns created with it reached their first meaningful donations in about 8 days, compared with 17 for campaigns built without it. They also published about 5x faster.
+
+</ResultBars>
+
+## What I learned
+
+A small manual pilot is the cheapest way to earn a product investment. Doing it by hand first proved both demand and value, and it meant the content was designed and tested before the product existed to hold it.
