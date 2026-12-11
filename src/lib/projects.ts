@@ -37,8 +37,23 @@ export const TRACK_INFO: Record<Track, TrackInfo> = {
   },
 };
 
+// Every case study on the site, by `order`. Hidden ones are left out here, so
+// no page, tile, link or guide answer reaches them.
 export async function getProjects(): Promise<Project[]> {
-  return (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return (await getCollection('projects', (p) => !p.data.hidden)).sort((a, b) => a.data.order - b.data.order);
+}
+
+// The tracks that have at least one case study on the site, in filter order,
+// each with its spotlight. When a track's spotlight is hidden, its first case
+// study by `order` stands in.
+export function liveTracks(projects: Project[]) {
+  return (Object.keys(TRACK_INFO) as Track[]).flatMap((key) => {
+    const inTrack = projects.filter((p) => p.data.tracks.includes(key));
+    if (inTrack.length === 0) return [];
+    const info = TRACK_INFO[key];
+    const spotlight = inTrack.some((p) => p.id === info.spotlight) ? info.spotlight : inTrack[0].id;
+    return [{ key, ...info, spotlight }];
+  });
 }
 
 // Result labels can end in a footnote marker (*). Cards and tiles drop it.

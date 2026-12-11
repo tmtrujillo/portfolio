@@ -30,6 +30,9 @@ const projects = defineCollection({
     timeline: z.string(),
     order: z.number(),
     featured: z.boolean(),
+    // Off the site for now: no page, tile, filter or guide mention. The file
+    // stays, so setting this back to false (or deleting it) restores it.
+    hidden: z.boolean().optional(),
     // Short name and one-line teaser for cards (home page, /for/ pages, TA).
     cardTitle: z.string().optional(),
     // Card thumbnail: a path under public/, e.g. /images/<slug>/<file>.webp.

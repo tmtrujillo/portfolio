@@ -3,7 +3,7 @@
 // what visitors can read. The Worker fetches this file and puts it in TA's
 // "lesson plans". Everything here is already public on the site.
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { getProjects } from '../lib/projects';
 
 // Remove HTML, MDX imports and components, comments and figure markup so TA
 // reads plain prose.
@@ -26,9 +26,9 @@ function chartText(chart?: { bars: { label: string; value: number; display?: str
 }
 
 export const GET: APIRoute = async () => {
-  const projects = await getCollection('projects');
+  // Hidden case studies stay out, so TA never cites or links to them.
+  const projects = await getProjects();
   const caseStudies = projects
-    .sort((a, b) => a.data.order - b.data.order)
     .map((entry) => ({
       slug: entry.id,
       url: `projects/${entry.id}/`,

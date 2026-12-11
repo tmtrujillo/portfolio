@@ -1,6 +1,6 @@
 ---
-// Track filters above the case study grid: All, Design, Content,
-// Enablement, AI, in a rounded track.
+// Track filters above the case study grid: All, then each track that has
+// case studies on the site (Design, Content, AI), in a rounded track.
 //
 //   no JavaScript  each pill is a link: /for/<track>/, and All goes to /
 //   filter mode    (home) the script turns the links into toggle buttons that
@@ -12,13 +12,15 @@ import { TRACK_INFO, type Track } from '../lib/projects';
 interface Props {
   current: Track | 'all';
   mode?: 'filter' | 'links';
+  /** The tracks with case studies on the site (see liveTracks). */
+  tracks: Track[];
 }
 
-const { current, mode = 'filter' } = Astro.props;
+const { current, mode = 'filter', tracks } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const pills = [
   { id: 'all', label: 'All', href: base },
-  ...(Object.keys(TRACK_INFO) as Track[]).map((t) => ({ id: t, label: TRACK_INFO[t].label, href: `${base}for/${t}/` })),
+  ...tracks.map((t) => ({ id: t, label: TRACK_INFO[t].label, href: `${base}for/${t}/` })),
 ];
 ---
 <!-- A div with a role, not <nav>: with JavaScript on, the links become

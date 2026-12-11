@@ -5,10 +5,11 @@
 // track links land here without JavaScript.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeView from '../../components/HomeView.astro';
-import { TRACK_INFO, getProjects, type Track } from '../../lib/projects';
+import { TRACK_INFO, getProjects, liveTracks, type Track } from '../../lib/projects';
 
-export function getStaticPaths() {
-  return (Object.keys(TRACK_INFO) as Track[]).map((track) => ({ params: { track } }));
+// Only tracks with case studies on the site get a page.
+export async function getStaticPaths() {
+  return liveTracks(await getProjects()).map((t) => ({ params: { track: t.key } }));
 }
 
 const track = Astro.params.track as Track;

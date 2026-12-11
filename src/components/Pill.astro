@@ -8,17 +8,16 @@
 //              with the menu view (links + starter chips) or the chat view
 //   no JS      a plain row of links (shown by the <noscript> style in BaseLayout)
 import Tangerine from './Tangerine.astro';
-import { TRACK_INFO, getProjects, taCatalog } from '../lib/projects';
+import { getProjects, liveTracks, taCatalog } from '../lib/projects';
 import { TA_ENDPOINT, TURNSTILE_SITE_KEY } from '../lib/ta-config';
 import '../styles/pill.css';
 
 const base = import.meta.env.BASE_URL;
 const CONTACT_EMAIL = 'hello@taylortrujillo.me';
 
-const catalog = taCatalog(await getProjects(), base);
-const tracks = Object.fromEntries(
-  Object.entries(TRACK_INFO).map(([key, t]) => [key, { label: t.label, spotlight: t.spotlight }]),
-);
+const projects = await getProjects();
+const catalog = taCatalog(projects, base);
+const tracks = Object.fromEntries(liveTracks(projects).map((t) => [t.key, { label: t.label, spotlight: t.spotlight }]));
 const config = { base, email: CONTACT_EMAIL, endpoint: TA_ENDPOINT, turnstileKey: TURNSTILE_SITE_KEY, tracks, catalog };
 // Until the Worker is live, the question box is honest about what it does:
 // it hands the question to Taylor by email.

@@ -5,7 +5,7 @@
 import { existsSync } from 'node:fs';
 import CaseTile from './CaseTile.astro';
 import FilterPills from './FilterPills.astro';
-import { TRACK_INFO, homeTiles, type Project, type Track } from '../lib/projects';
+import { TRACK_INFO, homeTiles, liveTracks, type Project, type Track } from '../lib/projects';
 import '../styles/home.css';
 
 interface Props {
@@ -20,9 +20,10 @@ const base = import.meta.env.BASE_URL;
 // On a track page, its spotlight goes first, then case studies led by that
 // track, then the rest that include it. The pills there are links, so only
 // that track's tiles are on the page.
+const tracks = liveTracks(projects);
 let tiles = homeTiles(projects, base);
 if (track) {
-  const spotlight = TRACK_INFO[track].spotlight;
+  const spotlight = tracks.find((t) => t.key === track)?.spotlight;
   const rank = (t: (typeof tiles)[number]) =>
     t.id === spotlight ? 0 : t.tracks[0]?.id === track ? 1 : 2;
   tiles = [...tiles].sort((a, b) => rank(a) - rank(b));
@@ -47,7 +48,7 @@ const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', imp
   </header>
 
   <section id="work" class="work" aria-label="Case studies">
-    <FilterPills current={track ?? 'all'} mode={track ? 'links' : 'filter'} />
+    <FilterPills current={track ?? 'all'} mode={track ? 'links' : 'filter'} tracks={tracks.map((t) => t.key)} />
     <ul class="case-grid" data-case-grid>
       {tiles.map((tile, i) => <CaseTile tile={tile} index={i} />)}
     </ul>
