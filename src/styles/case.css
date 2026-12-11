@@ -228,6 +228,81 @@
   color: var(--text-secondary);
 }
 
+/* Panel figures match the Story visuals: the tile's pale panel, a white
+   card with a soft shadow, and the caption inside. Use them so every visual
+   in a case study looks like one set. */
+.case-body figure.is-panel {
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--tile-panel);
+}
+.case-body figure.is-panel img {
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 20px 40px rgba(42, 26, 12, 0.16);
+}
+.case-body figure.is-panel figcaption {
+  max-width: none;
+  margin: 14px 4px 0;
+  font-size: 0.875rem;
+}
+
+/* Flow (Flow.astro): steps down on phones, across on wider screens. */
+.flow {
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 18px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  text-align: center;
+}
+.flow-step strong { font-weight: var(--weight-bold); line-height: 1.25; color: var(--text-primary); }
+.flow-step span { font-size: 0.875rem; line-height: 1.4; color: var(--text-secondary); }
+.flow-step.is-key { background: var(--tile-dark); }
+.flow-step.is-key strong { color: #fff; }
+.flow-step.is-key span { color: rgba(255, 255, 255, 0.85); }
+.flow-step.is-key .flow-note {
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tile-panel);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--tile-dark);
+}
+/* The arrow between steps: a chevron, so screen readers have nothing to read. */
+.flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 9px);
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--text-secondary);
+  border-bottom: 2px solid var(--text-secondary);
+  transform: rotate(45deg);
+}
+@media (min-width: 600px) {
+  .flow { grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); gap: 24px; }
+  .flow-step:not(:last-child)::after { top: calc(50% - 5px); left: calc(100% + 6px); transform: rotate(-45deg); }
+}
+@media (min-width: 768px) {
+  .case-body figure.is-panel { padding: 32px; }
+}
+
 /* Tables: evidence, rules, before and after. */
 .case-body table {
   margin: 1.25rem auto 1.75rem;

@@ -1,6 +1,6 @@
 ---
-title: "Helping customers go live without editing code"
-summary: "Customers built a donation form, then stalled at a page of raw code. I redesigned that page and added in-app help. Customers who used the help were about twice as likely to start taking donations."
+title: "Helping users go live without editing code"
+summary: "Users built a donation form, then stalled at a page of raw code. I redesigned that page and added in-app help. Those who tried the help were about twice as likely to start taking donations."
 tags: ["Information Architecture", "UX Writing", "In-App Guidance", "Appcues"]
 role: "Content Designer; designed the Install page and built the in-app guidance"
 platform: "Appcues, Skilljar, Wistia"
@@ -9,19 +9,19 @@ order: 1
 featured: true
 cardTitle: "Donation form setup"
 thumb: /images/embedded-studio-activation/install-after.webp
-cardBlurb: "The product asked customers to edit code before they could take donations. I redesigned the Install page and built help into the flow where the product couldn't go yet."
-eyebrow: "Embeddable form · B2B SaaS activation"
+cardBlurb: "The product asked users to edit code before they could take donations. I redesigned the Install page and built help into the flow where the product couldn't go yet."
+eyebrow: "Embeddable form · Product activation"
 context: |
-  Customers of our B2B fundraising platform could build a donation form and embed it on their own website. Only about a third of those who built one went on to collect a donation with it.
+  Users of our B2B fundraising platform could build a donation form and embed it on their own website. Only about a third of those who built one went on to collect a donation with it.
 
   I owned the fix from finding the problem to measuring the result. I redesigned the Install page, built the in-app guidance in Appcues, and analyzed the results.
-outcome: "About twice as many customers started taking donations"
+outcome: "About twice as many users started taking donations"
 tile:
   color: lavender
   device: browser
   image: /images/embedded-studio-activation/install-after.webp
-  stat: "~2x more customers taking donations"
-teaser: "~2x more customers started taking donations after the Install page redesign and in-app guidance."
+  stat: "~2x more users taking donations"
+teaser: "~2x more users started taking donations after the Install page redesign and in-app guidance."
 tracks: ["build"]
 skills: ["information-architecture", "ux-writing", "in-app", "adoption", "measurement"]
 results:
@@ -30,7 +30,7 @@ results:
   - value: "4 days"
     label: "faster to first donation (12 → 8, median)"
   - value: "3 in 4"
-    label: "publishing customers used the guidance"
+    label: "publishing users used the guidance"
 links:
   - label: "Embedded form course"
     url: "https://proacademy.gofundme.com/embed-a-donation-form"
@@ -50,11 +50,12 @@ chart:
       value: 22
       display: "~22%"
   caption: "The comparison is on first donations, so it shows whether the work did its job."
-  note: "Customers chose whether to use the guidance, so motivated ones may be overrepresented. I read it as a strong association rather than proof of cause."
+  note: "Users chose whether to use the guidance, so motivated ones may be overrepresented. I read it as a strong association rather than proof of cause."
 ---
 
 import Story from '../../components/Story.astro';
 import ResultBars from '../../components/ResultBars.astro';
+import Flow from '../../components/Flow.astro';
 
 <Story
   side="left"
@@ -66,7 +67,7 @@ import ResultBars from '../../components/ResultBars.astro';
 
 ## Where admins stalled
 
-Usage data showed where they stopped. Customers published their form, then never installed it. The Install page led with a block of JavaScript and asked admins to edit it before pasting it into their site. Many had never edited code.
+Usage data showed where they stopped. Users published their form, then never installed it. The Install page led with a block of JavaScript and asked admins to edit it before pasting it into their site. Many had never edited code.
 
 </Story>
 
@@ -98,25 +99,32 @@ I also pushed for more ways to customize the form inside the product. Time and b
 
 I built an in-app launcher on the Install page. Admins pick their website builder (WordPress, Squarespace, or Wix) and get a walkthrough for that builder. The guidance also appears right after publishing, when installing is the admin's next task.
 
-<figure class="case-figure">
+<figure class="case-figure is-panel">
   <img class="figure-natural" src="/images/embedded-studio-activation/install-launcher.webp" width="758" height="291" alt="Install page launcher asking which website builder the admin uses, with WordPress, Squarespace, and Wix options" />
   <figcaption>Admins pick their builder and get the matching walkthrough.</figcaption>
 </figure>
 
 Behind the launcher sat one production effort that fed three channels. Each builder got a video, an Academy walkthrough, and in-app steps cut from the same footage. For the most technical step, I also hosted live webinars.
 
-<figure class="case-figure">
-  <img src="/images/embedded-studio-activation/embedded-flow.svg" width="1200" height="380" alt="Flow from create to publish to install to first donation, with install guidance appearing at the install step" />
-  <figcaption>Guidance appears right after publishing, the step where admins were stalling.</figcaption>
-</figure>
+<Flow
+  steps={[
+    { title: 'Create', detail: 'the embedded form' },
+    { title: 'Publish', detail: 'the form' },
+    { title: 'Install on their website', detail: 'edit site code' },
+    { title: 'First donation' },
+  ]}
+  highlight={2}
+  note="Video · Academy · in-app GIFs"
+  caption="Guidance appears right after publishing, the step where admins were stalling."
+/>
 
 <ResultBars chart={frontmatter.chart}>
 
 ## Results
 
-I measured the outcome that mattered: a customer's first donation. Over a 90-day window, customers who used the guidance were about twice as likely to start taking donations. Roughly half did, compared with about a fifth of those who didn't. Their median time to first donation dropped by about 4 days, from 12 to 8. About 3 in 4 publishing customers used at least one guide.
+I measured the outcome that mattered: a user's first donation. Over a 90-day window, users who tried the guidance were about twice as likely to start taking donations. Roughly half did, compared with about a fifth of those who didn't. Their median time to first donation dropped by about 4 days, from 12 to 8. About 3 in 4 publishing users tried at least one guide.
 
-Short, single-task guides performed best. The Wix guide reached few customers, a reminder to keep checking reach after launch.
+Short, single-task guides performed best. The Wix guide reached few users, a reminder to keep checking reach after launch.
 
 </ResultBars>
 
