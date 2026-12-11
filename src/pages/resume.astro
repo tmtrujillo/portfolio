@@ -1,4 +1,7 @@
 ---
+// The resume, written for content design and UX roles. The PDF is made from
+// resumes/Taylor_Trujillo_Resume_Content_Design.md (outside the site), so
+// change both together.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SkillPills from '../components/SkillPills.astro';
 ---
@@ -10,130 +13,116 @@ import SkillPills from '../components/SkillPills.astro';
         <a class="resume-download" href={`${import.meta.env.BASE_URL}Taylor_Trujillo_Resume.pdf`} download data-goat="resume-download">Download PDF<span class="sr-only"> of Taylor Trujillo's resume</span></a>
       </div>
 
+      <p class="resume-summary fade-in">Senior content designer with 5+ years designing product content for a B2B SaaS platform. I start where users get stuck, design the flows and words that move them forward, and build much of it myself, from in-app guidance to working prototypes. My work cut the median time to a first donation from 24 days to 8, and reporting-related support cases by 45%.</p>
+
       <h2 class="sr-only">Experience</h2>
       <div class="role-block fade-in">
-        <h3>Senior Content Designer, Product Education</h3>
+        <h3>Senior Content Designer</h3>
         <span class="role-company">GoFundMe Pro</span>
         <span class="role-dates">April 2021 – Present · Seattle, WA</span>
 
-        <h4>Curriculum development and instructional design</h4>
+        <h4>Product design and UX writing</h4>
         <ul>
-          <li>Design and produce Academy courses in Skilljar covering payment features, campaign tools, and platform migrations; shipped <strong>5 courses in a single quarter</strong> for giving season, each with defined learning objectives and completion tracking</li>
-          <li>Create product education video at scale across 21+ production areas including recurring payments, donation forms, live events, and reporting</li>
-          <li>Develop in-app learning experiences through Appcues, guiding users through multi-step technical workflows like embeddable form setup and campaign configuration</li>
-          <li>Host live webinars on technical setup, such as installing embedded donation forms on WordPress, Squarespace, and Wix sites</li>
-          <li>Managed the Academy's move off Articulate Rise to consolidate tools and cut costs</li>
+          <li>Redesigned the install flow for embeddable donation forms, replacing raw code with copy buttons and plain-language steps, then added in-app guidance for each website builder; the median time to a first donation fell from <strong>24 days to 8</strong></li>
+          <li>Designed campaign templates and tested them in a hand-run pilot with ~200 users, which cut time to an active campaign by <strong>50%+</strong> and led Product to build templates and a guided creation flow; campaigns made with the flow reached first donations <strong>2x</strong> as fast</li>
+          <li>Designed the publish checklist for that guided flow, which confirms a page is ready and shows a live preview before users publish</li>
+          <li>Revised the settings copy for a new campaign builder for clarity, accessibility, and style; of 100+ pieces of beta feedback, <strong>none</strong> concerned the settings copy</li>
+          <li>Grew adoption of a fundraising feature from <strong>~20% to 75%+</strong> of eligible campaigns, then used in-app behavior data to recommend Product make it the default</li>
         </ul>
 
-        <h4>Learning measurement and evaluation</h4>
+        <h4>Information architecture and in-app help</h4>
         <ul>
-          <li>Track course effectiveness through Skilljar enrollment, completion rates, and time-to-completion data, using learner progress to identify drop-off points and iterate on course structure</li>
-          <li>Raised the share of new organizations reaching our onboarding success milestone from <strong>~40% to 75%</strong> through a milestone-based Academy path, video lessons, and in-app and email touchpoints</li>
-          <li>Grew Intelligent Ask Amounts adoption from <strong>~20% to 75%+</strong> of eligible campaigns in one year through education, in-app nudges, and advocating for it as the default</li>
-          <li>Led in-app, video, and Academy install guidance for embedded donation forms; orgs that used it were <strong>~2x as likely</strong> to start taking donations</li>
-          <li>Ran a manual campaign templates pilot with ~200 orgs that cut time to an active campaign by <strong>50%+</strong> and led Product to build templates into the platform</li>
-          <li>Designed a cross-platform reporting framework unifying learning data from Skilljar, Wistia video engagement, and Appcues interaction metrics</li>
-          <li>Used Python to map support cases to content gaps, then filled them with tutorials, docs, and an in-app resource center; reporting-related support cases fell <strong>45%</strong> year over year</li>
+          <li>Mapped support cases to content gaps with Python, then designed an in-app resource center organized by task and built its guides in Appcues; with new tutorials and docs, reporting-related support cases fell <strong>45%</strong> year over year</li>
+          <li>Designed a milestone-based onboarding path with short videos and connected in-app and email touchpoints; new users reaching the success milestone rose from <strong>~40% to 75%</strong></li>
+          <li>Advised Product Design on information architecture and terminology, and reorganized the Academy around user tasks; sessions rose <strong>~33%</strong> in 2026 over the prior period</li>
         </ul>
 
-        <h4>Payments and developer documentation</h4>
+        <h4>Content standards and AI</h4>
         <ul>
-          <li>Write developer documentation for GoFundMe Pro, including the webhooks integration guide (setup, event types, testing, troubleshooting, and security), the Transactions and Supporters sections of the API docs, and payments docs for GoFundMe Pay, which runs on Stripe, working from SME interviews through review to publish</li>
-          <li>Taught customers to build transaction reports using payment processing data</li>
-          <li>Developed curriculum for recurring giving features, Giving Cart, and embedded donation forms, including teaching admins to install code on their own websites</li>
+          <li>Created and led the company's content guidelines for AI agents, and wrote the writing guide and message spines (approved terms and claims) for two major launches</li>
+          <li>Designed multi-stage AI content pipelines with a human approval gate at every stage, cutting course turnaround from <strong>6+ weeks to 3 or fewer</strong>; adapted them for other teams, and ~10 people across 3 teams now use them</li>
+          <li>Analyzed 9 revision reports for recurring defects and turned style rules into automated checks, so reviewers could focus on accuracy and voice</li>
         </ul>
 
-        <h4>Content systems and automation</h4>
+        <h4>Prototyping and technical writing</h4>
         <ul>
-          <li>Built governed AI content pipelines with human approval gates at each stage, cutting course turnaround from <strong>6+ weeks to 3 or fewer</strong> and supporting up to 4 concurrent contributors</li>
-          <li>Developed an Appcues guide drafting pipeline (117+ logged runs, 121 guide drafts) that pulls requests, drafts copy in brand voice, and generates Figma mockups</li>
-          <li>Synthesized 9 revision reports to identify recurring defects, then converted prose style rules into deterministic lint checks</li>
-          <li>Created a campaign URL builder with QR code generation using embedded JavaScript, print-size exports, and UTM attribution tracking</li>
+          <li>Build working prototypes and production front ends without engineering help, including a campaign URL builder that became the Academy's <strong>most-used resource</strong></li>
+          <li>Write developer docs, including the webhooks integration guide and payments docs for GoFundMe Pay, from engineer interviews through review to publish</li>
         </ul>
 
         <p class="role-progression">Progression: Technical Writer I → Technical Writer II → Senior Content Designer</p>
       </div>
 
       <div class="role-block fade-in">
-        <h3>Lead Lesson Plan Writer</h3>
+        <h3>Lead Lesson Plan Writer and History Teacher</h3>
         <span class="role-company">Uncommon Schools</span>
-        <span class="role-dates">May 2019 – April 2021 (alongside teaching) · New York, NY</span>
+        <span class="role-dates">March 2017 – April 2021 · Brooklyn and New York, NY</span>
 
         <ul>
-          <li>Architected a remote learning content system for 200+ lesson plans across 50 schools, reducing teacher preparation time by <strong>50%</strong> while maintaining quality standards</li>
-          <li>Developed modular instructional framework that decreased lesson creation from <strong>4 hours to 90 minutes</strong>, enabling rapid curriculum response to COVID-19</li>
-          <li>Applied pedagogical principles to create multi-modal content (text, video, interactive), improving learner engagement metrics by <strong>40%</strong></li>
+          <li>Built a remote learning content system for 200+ lesson plans across 50 schools, cutting teacher preparation time by <strong>50%</strong></li>
+          <li>Taught 90+ students daily and adjusted instruction from frequent assessments; <strong>85% proficiency</strong> on state assessments</li>
         </ul>
-
-        <h3 style="margin-top: 1.5rem;">Lead History Teacher</h3>
-        <span class="role-company">Ocean Hill Collegiate, Uncommon Schools</span>
-        <span class="role-dates">March 2017 – April 2021 · Brooklyn, NY</span>
-
-        <ul>
-          <li>Taught 90+ students daily, using frequent assessments as the primary measure of learning and adjusting instruction from the results; <strong>85% proficiency</strong> on state assessments</li>
-        </ul>
-      </div>
-
-      <div class="education-block fade-in">
-        <h3>Education</h3>
-        <p class="education-item"><strong>Master of Arts in Teaching</strong> · Relay Graduate School of Education, 2019</p>
-        <p class="education-item"><strong>Bachelor of Arts in English and Communications</strong> · Florida State University, 2014</p>
       </div>
 
       <div class="role-block fade-in">
         <h3>Skills</h3>
 
         <div class="skills-group">
-          <span class="skills-group-label">Instructional Design</span>
+          <span class="skills-group-label">Content design</span>
           <SkillPills skills={[
-            'Curriculum Development',
-            'Learning Objectives Design',
-            'Assessment Development',
-            'Learner Analytics',
-            'Course Authoring (Skilljar)',
-            'Multi-Modal Content'
+            'Content strategy',
+            'UX writing',
+            'Information architecture',
+            'Content standards and patterns',
+            'Voice and tone',
+            'Accessibility',
           ]} />
         </div>
 
         <div class="skills-group">
-          <span class="skills-group-label">Technical</span>
+          <span class="skills-group-label">UX and research</span>
           <SkillPills skills={[
-            'JavaScript',
-            'Python',
-            'HTML/CSS',
-            'Markdown',
-            'Git',
-            'API & Webhook Documentation',
-            'Payment Processing'
+            'User flows',
+            'Journey mapping',
+            'Prototyping',
+            'Pilot design',
+            'Support case analysis',
+            'Content audits',
+            'Activation and adoption metrics',
+          ]} />
+        </div>
+
+        <div class="skills-group">
+          <span class="skills-group-label">AI content systems</span>
+          <SkillPills skills={[
+            'Writing for AI agents',
+            'System instructions',
+            'Human-in-the-loop workflows',
+            'Automated quality checks',
           ]} />
         </div>
 
         <div class="skills-group">
           <span class="skills-group-label">Tools</span>
           <SkillPills skills={[
-            'Skilljar',
-            'Appcues',
             'Figma',
-            'Adobe Premiere Pro',
-            'Adobe Creative Cloud',
-            'Articulate Rise',
-            'Wistia',
-            'Looker',
+            'Appcues',
             'Pendo',
-            'Heap'
+            'Looker',
+            'Google Analytics',
+            'Python',
+            'HTML/CSS',
+            'JavaScript',
+            'Git',
+            'Claude',
           ]} />
         </div>
+      </div>
 
-        <div class="skills-group">
-          <span class="skills-group-label">Methodologies</span>
-          <SkillPills skills={[
-            'Backward Design',
-            'Agile',
-            'Data-Driven Iteration',
-            'User Journey Mapping',
-            'Learner-Centered Design'
-          ]} />
-        </div>
+      <div class="education-block fade-in">
+        <h3>Education</h3>
+        <p class="education-item"><strong>Master of Arts in Teaching</strong> · Relay Graduate School of Education, 2019</p>
+        <p class="education-item"><strong>Bachelor of Arts in English and Communications</strong> · Florida State University, 2014</p>
       </div>
     </div>
   </section>

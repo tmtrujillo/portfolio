@@ -186,6 +186,14 @@ main:focus { outline: none; }
 }
 .resume-download:hover { background: var(--outline); color: var(--surface); }
 
+/* The summary under the heading: a little larger than the bullets. */
+.resume-summary {
+  margin-bottom: var(--space-6);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
 .role-block,
 .education-block {
   padding: var(--space-6) 0;
