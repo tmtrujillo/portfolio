@@ -316,9 +316,6 @@
   color: var(--text-primary);
 }
 .home-about p { margin: 0 0 var(--space-4); }
-.home-about-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-weight: var(--weight-semibold); }
-.home-about-links a { display: inline-flex; align-items: center; min-height: var(--touch); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.home-about-links a:hover { text-decoration-thickness: 2px; }
 
 /* --- Wider screens -------------------------------------------------------- */
 @media (min-width: 768px) {
