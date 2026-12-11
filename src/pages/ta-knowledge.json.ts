@@ -33,6 +33,8 @@ export const GET: APIRoute = async () => {
       slug: entry.id,
       url: `projects/${entry.id}/`,
       title: entry.data.title,
+      // The short name visitors see on the home page, so TA uses it too.
+      name: entry.data.cardTitle ?? entry.data.title,
       summary: entry.data.summary,
       role: entry.data.role,
       timeline: entry.data.timeline,

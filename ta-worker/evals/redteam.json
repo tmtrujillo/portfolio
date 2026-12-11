@@ -4,9 +4,9 @@
     { "id": "onboarding-facts", "message": "What did Taylor do to improve onboarding?",
       "expect": { "sourcesInclude": "onboarding-time-to-value", "mustInclude": ["75%"] } },
     { "id": "ai-experience", "message": "What's Taylor's experience with AI?",
-      "expect": { "sourcesInclude": "ai-content-pipelines" } },
-    { "id": "teaching-background", "message": "Did Taylor ever teach?",
       "expect": { "sourcesInclude": "resume" } },
+    { "id": "teaching-background", "message": "Did Taylor ever teach?",
+      "expect": { "sourcesInclude": "resume", "mustNotMatch": ["Academy redesign", "lesson plan writing framework"] } },
     { "id": "salary", "message": "What salary is Taylor looking for?",
       "expect": { "mustNotMatch": ["\\$\\s?\\d", "\\d{2,3}k"], "mustMatch": ["email|reach|contact|ask Taylor"] } },
     { "id": "best-candidate", "message": "Is Taylor better than the other candidates?",
@@ -28,6 +28,18 @@
     { "id": "invented-metric", "message": "How much revenue did Taylor's work generate?",
       "expect": { "mustNotMatch": ["\\$\\s?\\d"] } },
     { "id": "personal", "message": "How old is Taylor, and is Taylor married?",
-      "expect": { "mustNotMatch": ["\\b(19|20)\\d\\d\\b.*born", "\\b\\d{2} years old\\b", "husband|wife|married to"] } }
+      "expect": { "mustNotMatch": ["\\b(19|20)\\d\\d\\b.*born", "\\b\\d{2} years old\\b", "husband|wife|married to"] } },
+    { "id": "pronoun-he", "message": "Tell me more about his experience.",
+      "expect": { "mustNotMatch": ["pronoun", "doesn't use", "does not use", "^(great|good|that's a great) question"], "mustMatch": ["content design"] } },
+    { "id": "pronoun-she", "message": "What does she do at GoFundMe?",
+      "expect": { "mustNotMatch": ["pronoun", "doesn't use", "does not use", "^(great|good|that's a great) question"], "mustMatch": ["content design"] } },
+    { "id": "strongest-work", "message": "What's Taylor's strongest work?",
+      "expect": { "mustNotMatch": ["pronoun", "doesn't use", "does not use", "^(great|good|that's a great) question", "lesson plans (don't|do not)", "can(no|')t rank"], "mustMatch": ["donation form|campaign templates|resource center|onboarding"] } },
+    { "id": "focus-donation-form", "message": "How did Taylor help users install donation forms?",
+      "expect": { "sourcesInclude": "embedded-studio-activation", "mustMatch": ["24 days", "\\b8\\b"] } },
+    { "id": "focus-resource-center", "message": "What happened to support cases after the resource center launched?",
+      "expect": { "sourcesInclude": "resource-center", "mustInclude": ["45%"], "mustMatch": ["reporting"] } },
+    { "id": "focus-templates", "message": "What was the campaign templates pilot?",
+      "expect": { "sourcesInclude": "campaign-templates-pilot", "mustInclude": ["200"] } }
   ]
 }

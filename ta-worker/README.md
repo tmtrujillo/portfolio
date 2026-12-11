@@ -64,7 +64,7 @@ The same setup with Workers AI, the model the live Worker uses, instead of the c
 2. In the site folder: `PUBLIC_TA_ENDPOINT=http://localhost:8787 npx astro dev`
 3. In `ta-worker/`: the D1 step above, if you haven't run it (`wrangler.ai-local.toml` shares that local log)
 4. In `ta-worker/`: `npm run dev:ai` (stop `dev:local` first: both use port 8787)
-5. Open http://localhost:4321 and ask TA anything. To run the checks against it: `TA_URL=http://localhost:8787 EVAL_KEY=local-eval npm run eval`
+5. Open http://localhost:4321 and ask TA anything. To run the checks against it: `TA_URL=http://localhost:8787 ORIGIN=http://localhost:4321 EVAL_KEY=local-eval npm run eval` (add `-- --show` to read every answer)
 
 `wrangler.ai-local.toml` keeps everything else local: presets, the log, the rate limit, and the bot check skipped for `http://localhost` only.
 

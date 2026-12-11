@@ -33,7 +33,7 @@ export function formatLessonPlans(caseStudies, resumeText) {
     .map((s) => {
       const results = s.results.map((r) => `- ${r.value}: ${r.label}`).join('\n');
       return [
-        `<case_study slug="${s.slug}" title="${escapeAttr(s.title)}">`,
+        `<case_study slug="${s.slug}" name="${escapeAttr(s.name ?? s.title)}" title="${escapeAttr(s.title)}">`,
         `Summary: ${s.summary}`,
         `Role: ${s.role}`,
         `Timeline: ${s.timeline}`,

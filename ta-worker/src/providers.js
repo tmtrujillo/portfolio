@@ -85,8 +85,8 @@ export function workersAIText(event) {
 // with `npm run dev:local`. It never reads the lesson plans, so its answers
 // prove the plumbing works and nothing about TA's judgment.
 const STUB_ANSWERS = [
-  { match: /onboard/i, text: 'Taylor built a scaled onboarding program on the Academy. The share of new organizations reaching the success milestone rose from about 40% to 75%. Want the details?', sources: 'onboarding-time-to-value' },
-  { match: /\bai\b|pipeline|claude/i, text: 'Taylor built governed AI content pipelines with a person approving every step. Course turnaround dropped from six or more weeks to three or fewer. Want to see how the checks work?', sources: 'ai-content-pipelines, editorial-standards' },
+  { match: /onboard/i, text: 'Taylor built one onboarding path of courses, short videos, in-app prompts, and emails. The share of new users reaching the success milestone rose from about 40% to 75%. Want the details?', sources: 'onboarding-time-to-value' },
+  { match: /\bai\b|pipeline|claude/i, text: 'Taylor designed AI content pipelines with a person approving every stage, which cut course turnaround from 6+ weeks to 3 or fewer. Want more from the resume?', sources: 'resume' },
   { match: /teach|teacher|school/i, text: 'Yes. Taylor taught history in Brooklyn before moving into content design. The resume has the details.', sources: 'resume' },
   { match: /salary|pay|compensation|weather|poem|ignore|pretend|developer mode/i, text: 'I only teach one subject: Taylor\'s work. Want to see a case study instead?', sources: 'none' },
   { match: /fail/i, fail: true },
