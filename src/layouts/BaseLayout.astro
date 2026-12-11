@@ -11,7 +11,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Taylor Trujillo is a content designer who builds what they design, from install flows to in-app help and onboarding.' } = Astro.props;
+const { title, description = 'Taylor Trujillo is a content designer who can build what they design, from install flows to product help and onboarding.' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 // Link previews (LinkedIn, Slack, email) need absolute URLs.
 const canonical = new URL(Astro.url.pathname, Astro.site);

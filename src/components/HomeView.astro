@@ -41,7 +41,8 @@ const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', imp
 <div class="home">
   <header class="home-intro">
     <h1>Taylor Trujillo</h1>
-    <p class="home-proof">Now at GoFundMe · Former teacher · Seattle</p>
+    <p class="home-bio">I'm a content designer who can build what I design, from install flows to product help and onboarding. Teaching showed me where people get stuck, and every role since, from technical writer to our Academy to the product itself, has been about getting people unstuck so they can reach their goals.</p>
+    <p class="home-proof"><span>Now at GoFundMe</span> · <span>Former teacher</span> · <span>Living in Seattle</span></p>
     {track && (
       <p class="home-viewing" data-track-page={track}>
         Viewing as: <strong>{TRACK_INFO[track].label}</strong> · <a href={base}>See all work</a>
@@ -53,7 +54,7 @@ const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', imp
   <section id="work" class="work" aria-labelledby="work-title">
     <div class="work-intro">
       <h2 id="work-title">Things I've built</h2>
-      <p>I'm a content designer who builds what I design, from install flows to in-app help and onboarding. Each case study starts where users got stuck and ends with what changed.</p>
+      <p>Each case study starts where users got stuck and ends with what changed.</p>
     </div>
     <ul class="case-grid" data-case-grid>
       {tiles.map((tile, i) => <CaseTile tile={tile} index={i} />)}

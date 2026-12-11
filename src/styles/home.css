@@ -26,6 +26,12 @@
   letter-spacing: var(--tracking-tight);
   color: var(--text-primary);
 }
+.home-proof span { white-space: nowrap; } /* items wrap whole, not mid-phrase */
+.home-bio {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
 .home-proof {
   margin-top: 4px;
   font-size: 0.875rem;
@@ -336,6 +342,7 @@
 @media (min-width: 768px) {
   .home { padding: 44px 32px var(--space-9); gap: 44px; }
   .home-intro h1 { font-size: 3.5rem; /* 56px */ }
+  .home-bio { font-size: 1.25rem; }
   .case-tile {
     aspect-ratio: 1 / 1;
     --device-top: 24%;
