@@ -79,7 +79,7 @@
       ]
     },
     "background": {
-      "say": "Before tech, Taylor taught history in Brooklyn and led lesson plan writing for Uncommon Schools: a remote learning system of 200+ lesson plans across 50 schools, and a modular framework that cut lesson creation from 4 hours to 90 minutes. That's where the teaching instincts come from. Mine too.",
+      "say": "Before tech, Taylor taught history in Brooklyn and led lesson plan writing for Uncommon Schools, building a remote learning system of 200+ lesson plans across 50 schools that cut teacher preparation time by 50%. That's where the teaching instincts come from. Mine too.",
       "sources": ["resume"],
       "chips": [
         { "label": "See the resume", "open": "resume" },
