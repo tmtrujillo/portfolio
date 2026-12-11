@@ -12,7 +12,7 @@ thumb: /images/embedded-studio-activation/install-after.webp
 cardBlurb: "The product asked users to edit code before they could take donations, so I redesigned the Install page and built help into the flow where the product couldn't go yet."
 eyebrow: "Product activation"
 context: |
-  Users of our B2B fundraising platform could build a donation form and embed it on their own website, but we found that only about a third of those who built one actually collected a donation with it.
+  Users could build a donation form and embed it on their own website, but we found that only about a third of those who built one actually collected a donation with it.
 
   I owned the work from diagnosis to measurement, which meant redesigning the Install page, building the in-app guidance in Appcues, and analyzing the results.
 outcome: "About twice as many users started taking donations"
@@ -56,7 +56,6 @@ chart:
 
 import Story from '../../components/Story.astro';
 import ResultBars from '../../components/ResultBars.astro';
-import Flow from '../../components/Flow.astro';
 
 <Story
   side="left"
@@ -105,19 +104,7 @@ I built an in-app launcher on the Install page where admins pick their website b
   <figcaption>Admins pick their builder and get the matching walkthrough.</figcaption>
 </figure>
 
-Behind the launcher sat one production effort that fed three channels: each builder got a video, an Academy walkthrough, and in-app steps cut from the same footage. For the most technical step, I also hosted live webinars.
-
-<Flow
-  steps={[
-    { title: 'Create', detail: 'the embedded form' },
-    { title: 'Publish', detail: 'the form' },
-    { title: 'Install on their website', detail: 'edit site code' },
-    { title: 'First donation' },
-  ]}
-  highlight={2}
-  note="Video · Academy · in-app GIFs"
-  caption="Guidance appears right after publishing, the step where admins were stalling."
-/>
+To support the launch, I made a video, an Academy walkthrough, and in-app steps for each builder, reusing the same footage across all three. I also hosted live webinars to guide people through the most technical step, then handed that work off to teammates to carry forward.
 
 <ResultBars chart={frontmatter.chart}>
 
