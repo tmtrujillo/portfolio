@@ -8,7 +8,7 @@ timeline: "First half of 2025"
 order: 1
 featured: true
 cardTitle: "Donation form setup"
-thumb: /images/embedded-studio-activation/install-after-wide.webp
+thumb: /images/embedded-studio-activation/donation-form-on-site.webp
 cardBlurb: "The product asked users to edit code before they could take donations, so I redesigned the Install page and built help into the flow where the product couldn't go yet."
 eyebrow: "Product activation"
 context: |
@@ -19,7 +19,7 @@ outcome: "Median time to first donation cut from 24 days to 8"
 tile:
   color: lavender
   device: browser
-  image: /images/embedded-studio-activation/install-after-wide.webp
+  image: /images/embedded-studio-activation/donation-form-on-site.webp
   stat: "3x faster to first donation"
 teaser: "Median time to first donation fell from 24 days to 8 after the Install page redesign and in-app guidance."
 tracks: ["build"]
@@ -63,13 +63,13 @@ import ResultBars from '../../components/ResultBars.astro';
   side="left"
   cutout
   image="/images/embedded-studio-activation/install-before.webp"
-  alt="Before: the Install page's Modal embed section led with a block of JavaScript, then asked admins to copy a CSS selector from their site and paste it into the code where it said SELECTOR GOES HERE."
-  caption="The old Install page led with raw code and asked admins to edit it before pasting."
+  alt="Before: the Install page's Modal embed section led with a block of JavaScript, then asked users to copy a CSS selector from their site and paste it into the code where it said SELECTOR GOES HERE."
+  caption="The old Install page led with raw code and asked users to edit it before pasting."
 >
 
-## Where admins stalled
+## Where users stalled
 
-Usage data showed that users were publishing their form but never installing it. The Install page led with a block of JavaScript and asked admins to edit it before pasting it into their site, even though many of them had never edited code.
+Usage data showed that users were publishing their form but never installing it. The Install page led with a block of JavaScript and asked users to edit it before pasting it into their site, even though many of them had never edited code.
 
 </Story>
 
@@ -78,18 +78,18 @@ Usage data showed that users were publishing their form but never installing it.
   cutout
   image="/images/embedded-studio-activation/install-after.webp"
   alt="After: the Install page in two steps. Install snippet has a Copy snippet button and a help link. Embed offers a Donate button or an Inline donation form, each with a copy button and a help link."
-  caption="The redesigned Install page: two clear steps, copy buttons in place of raw code, and help for the admin's own website builder."
+  caption="The redesigned Install page: two clear steps, copy buttons in place of raw code, and help for the user's own website builder."
 >
 
 ## What I changed in the product
 
 ### Untangled the page
 
-The old page mixed three jobs: a one-time install, placing a form, and customizing it. I pulled customization out of setup and split what was left into two steps, each with its own heading. **Install** is the snippet an admin adds to their site once, and **Embed** is where they choose a donate button or an inline form.
+The old page mixed three jobs: a one-time install, placing a form, and customizing it. I pulled customization out of setup and split what was left into two steps, each with its own heading. **Install** is the snippet a user adds to their site once, and **Embed** is where they choose a donate button or an inline form.
 
-### Took the code out of the admin's hands
+### Took the code out of users' hands
 
-Each step now has a copy button, so admins can paste code without reading or editing it. I also rewrote the options in the plain language our users already used for their websites.
+Each step now has a copy button, so users can paste code without reading or editing it. I also rewrote the options in the plain language our users already used for their websites.
 
 ### Pushed for more, then closed the gap
 
@@ -99,14 +99,14 @@ I also pushed for more ways to customize the form inside the product, but time a
 
 ## Help where the product couldn't go yet
 
-The redesign helped, but some users still stalled at this last step. Our hypothesis was that they needed more help to finish it, and that help specific to their website builder would get them there. So I built an in-app launcher on the Install page where admins pick their builder (WordPress, Squarespace, or Wix) and get a guide made for it. The same guidance also appears right after publishing, since installing is the admin's next task at that point.
+The redesign helped, but some users still stalled at this last step. Our hypothesis was that they needed more help to finish it, and that help specific to their website builder would get them there. So I built an in-app launcher on the Install page where users pick their builder (WordPress, Squarespace, or Wix) and get a guide made for it. The same guidance also appears right after publishing, since installing is the user's next task at that point.
 
 <figure class="case-figure is-panel">
-  <img class="figure-natural" src="/images/embedded-studio-activation/install-launcher.webp" width="758" height="291" alt="Install page launcher asking which website builder the admin uses, with WordPress, Squarespace, and Wix options" />
-  <figcaption>Admins pick their builder and get the matching walkthrough.</figcaption>
+  <img class="figure-natural" src="/images/embedded-studio-activation/install-launcher.webp" width="758" height="291" alt="Install page launcher asking which website builder the user uses, with WordPress, Squarespace, and Wix options" />
+  <figcaption>Users pick their builder and get the matching walkthrough.</figcaption>
 </figure>
 
-Each guide walks admins through the install step by step, using clips from the install videos I also made for each builder.
+Each guide walks users through the install step by step, using clips from the install videos I also made for each builder.
 
 <ResultBars chart={frontmatter.chart}>
 
