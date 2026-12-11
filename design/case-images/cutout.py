@@ -2,7 +2,14 @@
 #   1. keep only the mockup's white cards; everything else (the "Before" or
 #      "After" label, callout bubbles, dashed arrows) goes to the background
 #   2. patch the spots inside the cards where an arrowhead or a callout
-#      reached in, by copying the clean row just above each spot
+#      reached in. A patch (x0, y0, x1, y1) copies the clean row just above
+#      it; add a mode for other fixes:
+#        'left'           copy the clean column just left of it (vertical arrows)
+#        ('mirror', axis) copy rows mirrored around `axis` (rebuild a top edge
+#                         from the matching bottom edge: row y <- axis - y)
+#        ('col', x)       copy column x across it
+#        ('paste', (sx0, sy0, sx1, sy1)) scale that source box into the patch
+#                         (rebuild something an arrow crossed from a clean copy)
 #   3. make the background transparent, give the cards a soft shadow, and crop
 #
 # Usage: python cutout.py <name> <source.png> <out.webp> [row]
@@ -24,6 +31,25 @@ IMAGES = {
             (356, 464, 372, 484),  # arrowhead at "Embed"
             (530, 586, 966, 613),  # arrow to "Donate button"
             (356, 284, 364, 308),  # arrowhead at "Copy snippet"
+        ],
+    },
+    # image-for-portfolio/request-a-campaign-template.png
+    'templates-request': {
+        'cards': [(100, 108, 1216, 428)],
+        'patches': [
+            (925, 133, 1216, 232),  # callout over the card's right side
+            (842, 165, 930, 185),   # arrow to the button
+        ],
+    },
+    # image-for-portfolio/publish-template.png
+    'templates-publish': {
+        'cards': [(117, 118, 1610, 889)],
+        'patches': [
+            (110, 106, 500, 141, ('mirror', 1006)),  # left callout and its shadow over the top-left corner
+            (885, 108, 1285, 126, ('col', 880)),     # right callout's shadow on the top edge
+            (149, 130, 276, 157, ('paste', (600, 170, 708, 193))),  # logo the arrow crossed, from the preview's copy
+            (156, 157, 176, 231, 'left'),            # arrow down to the heading
+            (1072, 126, 1099, 200, 'left'),          # arrow down to the preview
         ],
     },
     # image-for-portfolio/old-install-snippet.png
@@ -51,14 +77,30 @@ keep = np.zeros(rgb.shape[:2], bool)
 for x0, y0, x1, y1 in spec['cards']:
     keep[y0:y1, x0:x1] = True
 rgb[~keep] = B
-for x0, y0, x1, y1 in spec['patches']:
-    rgb[y0:y1, x0:x1] = rgb[y0 - 1, x0:x1]
+for x0, y0, x1, y1, *mode in spec['patches']:
+    mode = mode[0] if mode else 'above'
+    if mode == 'above':
+        rgb[y0:y1, x0:x1] = rgb[y0 - 1, x0:x1]
+    elif mode == 'left':
+        rgb[y0:y1, x0:x1] = rgb[y0:y1, x0 - 1:x0]
+    elif mode[0] == 'mirror':
+        rgb[y0:y1, x0:x1] = rgb[mode[1] - np.arange(y0, y1), x0:x1]
+    elif mode[0] == 'col':
+        rgb[y0:y1, x0:x1] = rgb[y0:y1, mode[1]:mode[1] + 1]
+    elif mode[0] == 'paste':
+        sx0, sy0, sx1, sy1 = mode[1]
+        piece = Image.fromarray(rgb[sy0:sy1, sx0:sx1].astype(np.uint8)).resize((x1 - x0, y1 - y0), Image.LANCZOS)
+        rgb[y0:y1, x0:x1] = np.array(piece)
 
 # Background to transparent; the cards' soft edges keep partial alpha.
 lo = np.where(rgb < B, (B - rgb) / np.maximum(B, 1), 0)
 hi = np.where(rgb > B, (rgb - B) / np.maximum(255 - B, 1), 0)
 alpha = np.clip(np.maximum(lo, hi).max(-1), 0, 1)
 solid = ndimage.binary_fill_holes((rgb >= 253).all(-1))
+# Inside a card, anything that isn't the background is opaque, so tinted
+# panels (a light gray preview area) don't turn see-through.
+inner = ndimage.binary_erosion(keep, iterations=4)
+solid |= inner & (np.abs(rgb - B).sum(-1) > 12)
 alpha = np.where(solid, 1.0, alpha)
 col = np.where(alpha[..., None] > 0, (rgb - B) / np.maximum(alpha[..., None], 1e-6) + B, rgb)
 col = np.where(solid[..., None], rgb, col)
