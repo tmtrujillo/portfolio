@@ -27,8 +27,10 @@ DEV_SKIP_BOT_CHECK = "true"
 SESSION_SECRET = "local-testing-only-not-a-secret"
 EVAL_KEY = "local-eval"
 
+# Always runs on Cloudflare; `remote` says so, which quiets Wrangler's warning.
 [ai]
 binding = "AI"
+remote = true
 
 # The same local stand-ins as wrangler.local.toml, so the log table created
 # for `npm run dev:local` works here too.
