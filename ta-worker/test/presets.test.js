@@ -14,14 +14,14 @@ test('skills pull matching work to the top', () => {
 });
 
 test('pins come first, unknown pins are ignored', () => {
-  const featured = pickFeatured(studies, { track: 'content', emphasize: ['api'], pin: ['nope', 'microcopy'] });
-  assert.equal(featured[0], 'microcopy');
+  const featured = pickFeatured(studies, { track: 'build', emphasize: ['pilots'], pin: ['nope', 'onboarding-time-to-value'] });
+  assert.equal(featured[0], 'onboarding-time-to-value');
   assert.equal(featured.length, 3);
 });
 
-test('stripe-style preset leads with developer docs then AI', () => {
-  const r = resolvePreset({ company: 'Stripe', track: 'content', emphasize: ['api', 'curriculum', 'ai'], pin: ['developer-docs'] }, studies, greetings);
-  assert.deepEqual(r.featured.slice(0, 2), ['developer-docs', 'ai-content-pipelines']);
+test('a company preset leads with its pin, then the best match', () => {
+  const r = resolvePreset({ company: 'Stripe', track: 'content', emphasize: ['onboarding', 'video'], pin: ['resource-center'] }, studies, greetings);
+  assert.deepEqual(r.featured.slice(0, 2), ['resource-center', 'onboarding-time-to-value']);
   assert.match(r.greeting, /Stripe team/);
 });
 
@@ -30,7 +30,8 @@ test('archived presets keep the track but drop the company', () => {
   assert.equal(r.company, null);
   assert.equal(r.track, 'ai');
   assert.doesNotMatch(r.greeting, /Old Co|\{company\}/);
-  assert.equal(r.featured[0], 'ai-content-pipelines');
+  // A track with no case studies on the site still gets real ones.
+  assert.ok(r.featured.length > 0 && r.featured.every((slug) => studies.some((s) => s.slug === slug)));
 });
 
 test('missing presets fall back to the default', () => {
