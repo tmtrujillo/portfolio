@@ -58,24 +58,13 @@
   flex-direction: column;
   gap: 28px;
 }
-/* Lines up with the grid: one column (600px) until two fit. */
-.work-intro {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-}
-.work-intro h2 {
+/* Centered, like the intro above it. */
+.work-title {
   font-size: 1.75rem;
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-tight);
+  text-align: center;
   color: var(--text-primary);
-}
-.work-intro p {
-  margin-top: 8px;
-  max-width: 60ch;
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
 }
 
 /* --- Filter pills (off for now) -------------------------------------------- */
@@ -359,7 +348,6 @@
 }
 
 @media (min-width: 900px) {
-  .work-intro { max-width: var(--width-grid); }
   .case-grid {
     max-width: var(--width-grid);
     grid-template-columns: repeat(2, minmax(0, 1fr));
