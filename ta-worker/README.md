@@ -56,6 +56,18 @@ This runs the whole path (session, streaming answer, sources, limits, presets) a
 
 `wrangler.local.toml` uses a stand-in model (`PROVIDER = "stub"`) and skips the bot check for `http://localhost` only. None of it is deployed.
 
+## Test on your computer, with the real model
+
+The same setup with Workers AI, the model the live Worker uses, instead of the canned answers. TA reads the case studies from the site on your computer, so you can check how it answers about a draft before it's merged. It needs a Cloudflare login, and each question uses a little of the account's Workers AI allowance. Nothing is deployed, and the live Worker isn't touched.
+
+1. In `ta-worker/`: `npx wrangler login` (once)
+2. In the site folder: `PUBLIC_TA_ENDPOINT=http://localhost:8787 npx astro dev`
+3. In `ta-worker/`: the D1 step above, if you haven't run it (`wrangler.ai-local.toml` shares that local log)
+4. In `ta-worker/`: `npm run dev:ai` (stop `dev:local` first: both use port 8787)
+5. Open http://localhost:4321 and ask TA anything. To run the checks against it: `TA_URL=http://localhost:8787 EVAL_KEY=local-eval npm run eval`
+
+`wrangler.ai-local.toml` keeps everything else local: presets, the log, the rate limit, and the bot check skipped for `http://localhost` only.
+
 To connect the live site: put the Worker's address and the Turnstile site key in `src/lib/ta-config.ts`, rebuild, and push.
 
 ## Everyday tasks

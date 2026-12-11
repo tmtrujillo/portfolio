@@ -1,0 +1,47 @@
+# Local testing with the real model. Run with `npm run dev:ai`. Nothing here
+# is deployed.
+#
+# The same as wrangler.local.toml, except that TA answers with Workers AI, the
+# model the live Worker uses, instead of the stub. So:
+#   - it needs a Cloudflare login (`npx wrangler login`, once), because the AI
+#     binding always runs on Cloudflare, even in local dev
+#   - each question uses a little of the account's Workers AI allowance
+#   - answers come from the case studies on the site running on this computer
+#     (SITE_URL), so you can test a draft before it's merged
+# Everything else stays local: presets, the log and the rate limit, and the
+# bot check is skipped for http://localhost only.
+name = "ta-worker-ai-local"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITE_URL = "http://localhost:4321/"
+ALLOWED_ORIGINS = "http://localhost:4321,http://localhost:4322"
+LLM_ENABLED = "true"
+PROVIDER = "workers-ai"
+# Keep in step with wrangler.toml, so a local test uses the live model.
+WORKERS_AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+DAILY_CAP = "300"
+DEV_SKIP_BOT_CHECK = "true"
+# Not a secret: a throwaway value so local sessions can be signed.
+SESSION_SECRET = "local-testing-only-not-a-secret"
+EVAL_KEY = "local-eval"
+
+[ai]
+binding = "AI"
+
+# The same local stand-ins as wrangler.local.toml, so the log table created
+# for `npm run dev:local` works here too.
+[[kv_namespaces]]
+binding = "PRESETS"
+id = "local-presets"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ta-log"
+database_id = "local-ta-log"
+
+[[ratelimits]]
+name = "TA_LIMITER"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }
