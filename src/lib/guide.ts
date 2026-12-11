@@ -68,7 +68,6 @@ export function initGuide(root: HTMLElement) {
   const chatView = $<HTMLElement>('.pill-chat');
   const backButton = $<HTMLButtonElement>('.pill-back');
   const contextLine = $<HTMLElement>('.pill-context');
-  const starters = $<HTMLElement>('.pill-starters');
   const thread = $<HTMLElement>('.pill-thread');
   const log = $<HTMLElement>('.pill-log');
   const chipsBox = $<HTMLElement>('.pill-chips');
@@ -215,7 +214,7 @@ export function initGuide(root: HTMLElement) {
     log.replaceChildren();
     const earlier = Math.min(state.pageStart, state.messages.length);
     if (earlier > 0) {
-      const button = el('button', 'pill-earlier', showEarlier ? 'Hide earlier messages' : `Show earlier messages (${earlier})`);
+      const button = el('button', 'pill-earlier', showEarlier ? 'Hide earlier messages' : 'Show earlier messages');
       button.type = 'button';
       button.setAttribute('aria-expanded', String(showEarlier));
       button.addEventListener('click', () => {
@@ -335,14 +334,6 @@ export function initGuide(root: HTMLElement) {
     pinLog();
   }
 
-  // The menu's "Or ask the tangerine" chips. A chip that talks switches the
-  // panel to the chat; focus follows to the chat's first chip.
-  function renderStarters() {
-    const chips = starterChips().slice(0, 3);
-    starters.replaceChildren(...chips.map((chip) => chipNode(chip, chip.jump ? undefined : () => showView('chat'))));
-    starters.closest<HTMLElement>('.pill-ask-more')!.hidden = chips.length === 0;
-  }
-
   function focusChat() {
     (chipsBox.querySelector<HTMLElement>('.pill-chip') ?? input).focus({ preventScroll: true });
   }
@@ -378,13 +369,6 @@ export function initGuide(root: HTMLElement) {
         focusChat();
       } },
     ];
-  }
-
-  function askForTrack() {
-    heard('Help me pick a case study');
-    say("Happy to. What are you hiring for? I'll start you with the right case study.");
-    renderChips(trackChips());
-    focusChat();
   }
 
   function spotlightChips(): Chip[] {
@@ -459,17 +443,6 @@ export function initGuide(root: HTMLElement) {
 
   function refreshChips() {
     renderChips(pageChips());
-    renderStarters();
-  }
-
-  function starterChips(): Chip[] {
-    if (page.kind === 'case') return sectionChips();
-    const chips: Chip[] = [{ label: 'Help me pick a case study', run: askForTrack }];
-    if (aiOn) chips.push({ label: 'What does Taylor build?', run: () => { void ask('What does Taylor build?'); } });
-    const spotKey = page.kind === 'track' && page.trackKey ? config.tracks[page.trackKey]?.spotlight : state.spotlight;
-    const spot = spotKey ? bySlug.get(spotKey) : null;
-    if (spot && spot.slug !== page.caseSlug) chips.push({ label: `My top pick: ${spot.title}`, href: spot.url });
-    return chips;
   }
 
   function emailHref(subject: string, body: string) {

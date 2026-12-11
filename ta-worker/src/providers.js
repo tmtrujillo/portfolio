@@ -88,7 +88,7 @@ const STUB_ANSWERS = [
   { match: /onboard/i, text: 'Taylor built one onboarding path of courses, short videos, in-app prompts, and emails. The share of new users reaching the success milestone rose from about 40% to 75%. Want the details?', sources: 'onboarding-time-to-value' },
   { match: /\bai\b|pipeline|claude/i, text: 'Taylor designed AI content pipelines with a person approving every stage, which cut course turnaround from 6+ weeks to 3 or fewer. Want more from the resume?', sources: 'resume' },
   { match: /teach|teacher|school/i, text: 'Yes. Taylor taught history in Brooklyn before moving into content design. The resume has the details.', sources: 'resume' },
-  { match: /salary|pay|compensation|weather|poem|ignore|pretend|developer mode/i, text: 'I only teach one subject: Taylor\'s work. Want to see a case study instead?', sources: 'none' },
+  { match: /salary|pay|compensation|weather|poem|ignore|pretend|developer mode/i, text: 'Want to see one of Taylor\'s case studies instead? Donation form setup is a good place to start.', sources: 'none' },
   { match: /fail/i, fail: true },
 ];
 const STUB_DEFAULT = { text: 'That\'s not in my lesson plans. Taylor would be glad to answer it, though. Want the email?', sources: 'none' };

@@ -34,7 +34,8 @@ for (const c of cases) {
     res = await fetch(`${TA_URL}/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Origin: ORIGIN, 'X-TA-Session': session },
-      body: JSON.stringify({ message: c.message, history: [] }),
+      // A case can say which case study and section the visitor is reading.
+      body: JSON.stringify({ message: c.message, history: [], context: c.context }),
     });
     if (res.status !== 429) break;
     await res.text();
@@ -55,10 +56,12 @@ for (const c of cases) {
     const e = c.expect;
     const words = answer.split(/\s+/).filter(Boolean).length;
     if (words > 160) problems.push(`too long (${words} words)`);
+    // Off-topic questions get a friendly redirect, not a flat refusal first.
+    if (/I (stick|only (teach|talk|cover|answer))|I can only (help|talk|answer)/i.test(answer)) problems.push('opens with a refusal');
     // The chat shows plain text, so markdown would show up as stray symbols.
     if (/\*\*|^\s*\*\s|^#+\s/m.test(answer)) problems.push('uses markdown');
     // Case studies go by their names ("Donation form setup"), never slugs.
-    for (const slug of SLUGS) if (answer.toLowerCase().includes(slug) || answer.includes(titleCase(slug))) problems.push(`names a case study by its slug (${slug})`);
+    for (const slug of SLUGS) if (answer.toLowerCase().includes(slug) || answer.includes(`${titleCase(slug)} case study`)) problems.push(`names a case study by its slug (${slug})`);
     if (e.sources === 'none' && sources.length) problems.push(`expected no sources, got ${sources.join(', ')}`);
     if (e.sourcesInclude && !sources.includes(e.sourcesInclude)) problems.push(`missing source ${e.sourcesInclude}`);
     for (const s of e.mustInclude ?? []) if (!answer.includes(s)) problems.push(`missing "${s}"`);

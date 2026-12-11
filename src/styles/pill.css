@@ -141,7 +141,6 @@
 .pill-panel[hidden],
 .pill-menu[hidden],
 .pill-chat[hidden],
-.pill-ask-more[hidden],
 .pill-context[hidden],
 .pill-botcheck[hidden] { display: none; }
 
@@ -177,14 +176,7 @@
 .pill-menu-link svg { color: var(--tangerine); }
 .pill-menu-link:hover { background: var(--hairline); color: var(--text-primary); }
 
-.pill-ask-more-label {
-  margin: 16px 0 10px;
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-}
-
 /* --- Chips -------------------------------------------------------------- */
-.pill-starters,
 .pill-chips {
   display: flex;
   flex-wrap: wrap;
@@ -207,9 +199,6 @@
   cursor: pointer;
   transition: background var(--ease), border-color var(--ease);
 }
-/* Menu starters: filled light tangerine. */
-.pill-starters .pill-chip { background: var(--tangerine-light); color: var(--tangerine-ink); }
-.pill-starters .pill-chip:hover { background: #FFD9AE; color: var(--tangerine-ink); }
 /* Under replies: outlined, the first choice in tangerine. */
 .pill-chips { padding-left: 36px; }
 .pill-chips .pill-chip { background: var(--surface); border-color: var(--line); color: var(--outline); }
