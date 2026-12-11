@@ -81,7 +81,7 @@ export function tileProps(p: Project, base: string) {
     width: size?.width,
     height: size?.height,
     stat: tile?.stat ?? (first ? resultLine(first) : undefined),
-    highlights: results.slice(0, 3).map(resultLine),
+    highlights: tile?.highlights ?? results.slice(0, 3).map(resultLine),
     tracks: tracks.map((t) => ({ id: t, label: TRACK_INFO[t].label })),
   };
 }

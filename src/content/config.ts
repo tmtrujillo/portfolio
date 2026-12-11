@@ -61,6 +61,10 @@ const projects = defineCollection({
         hero: z.string().optional(),
         // Badge text. Falls back to the first result.
         stat: z.string().optional(),
+        // Short lines the badge opens to on hover (2 at most), so the tile
+        // stays a teaser and the details live in the case study. Falls back
+        // to the results.
+        highlights: z.array(z.string()).max(2).optional(),
       })
       .optional(),
 

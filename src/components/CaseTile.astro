@@ -1,7 +1,7 @@
 ---
 // One case study on the home grid: a colored tile with the title in a white
 // pill, the product on a tilted device, and a stat badge that opens on hover
-// or keyboard focus to show highlights and tracks. Everything it shows comes
+// or keyboard focus to show one or two short highlights. Everything it shows comes
 // from the case study file (see homeTiles in src/lib/projects.ts).
 import type { HomeTile } from '../lib/projects';
 
@@ -20,12 +20,14 @@ const isDiagram = tile.image?.endsWith('.svg');
 // Wider than the browser screen (16:10): show all of it instead of cropping
 // its sides.
 const isWide = tile.device === 'browser' && !!tile.width && !!tile.height && tile.width / tile.height > 1.6;
-// On touch screens there's no hover, so one highlight shows under the tile.
-// Skip any that repeats the badge: same text, or the same leading number
+// The badge opens to the highlights on hover. On touch screens there's no
+// hover, so the first one shows under the tile instead. Skip any that repeats
+// the badge: same text, or the same leading number
 // ("45% fewer…" on the badge and "−45% reporting-related…" in the results).
 const leadNumber = (text: string) => text.match(/\d[\d.,]*/)?.[0];
 const repeatsBadge = (h: string) => h === tile.stat || (!!leadNumber(h) && !!tile.stat?.includes(leadNumber(h)!));
-const touchLine = tile.highlights.find((h) => !repeatsBadge(h));
+const highlights = tile.highlights.filter((h) => !repeatsBadge(h));
+const touchLine = highlights[0];
 ---
 <li class="case-tile-item" data-tracks={tile.tracks.map((t) => t.id).join(' ')} data-slug={tile.id}>
   <a
@@ -52,19 +54,18 @@ const touchLine = tile.highlights.find((h) => !repeatsBadge(h));
     {tile.stat && (
       <div class="case-tile-badge">
         <span id={statId} class="case-tile-stat">{tile.stat}</span>
-        <div class="case-tile-more">
-          {tile.highlights.length > 0 && (
+        {highlights.length > 0 && (
+          <div class="case-tile-more">
             <ul>
-              {tile.highlights.map((h) => (
+              {highlights.map((h) => (
                 <li>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
                   <span>{h}</span>
                 </li>
               ))}
             </ul>
-          )}
-          <p class="case-tile-tags">{tile.tracks.map((t) => <span>{t.label}</span>)}</p>
-        </div>
+          </div>
+        )}
       </div>
     )}
   </a>
