@@ -1,6 +1,6 @@
 ---
-title: "Organizing help inside the product around what admins are trying to do"
-summary: "Help was scattered across the Help Center and the Academy, so admins went to chat first. I designed an in-app resource center organized by task. Product built the panel, and I built everything inside it in Appcues. Reporting-related Care cases fell 45% year over year after launch."
+title: "Helping users find answers without contacting support"
+summary: "Users couldn't find help from inside the product, so many contacted support first. I designed a resource center organized by task and built the guides inside it, and reporting-related support cases fell 45% compared with the year before."
 tags: ["Information Architecture", "In-App Guidance", "UX Writing", "Support Reduction"]
 role: "Content Designer II; designed the resource center and built its Appcues layer"
 platform: "Appcues, Figma, Python"
@@ -9,65 +9,89 @@ order: 3
 featured: true
 cardTitle: "Help inside the product"
 thumb: /images/resource-center/resource-center-panel.webp
-cardBlurb: "Admins couldn't find help, so they went straight to chat. I designed a resource center organized by task, and built the guides inside it so my team could update them without developers."
-eyebrow: "In-app help · Nonprofit admins"
+cardBlurb: "Users couldn't find help, so they went straight to support. I designed a resource center organized by task, and built the guides inside it so my team could update them without developers."
+eyebrow: "In-app help"
 context: |
-  Our help lived in several places, including the Help Center and the Academy. Admins had to know which one to search. Many skipped the search and opened a chat with support as their first step, which added to case volume and slowed responses.
+  Our help lived in several places, including the Help Center and the Academy, so users had to know where to look before they could find an answer. Many skipped the search and contacted support first, which added to case volume and slowed responses for everyone.
 
-  I used Python to map support cases to gaps in our content. Some answers existed but were hard to find from inside the product. Others didn't exist yet, so new tutorials and docs shipped alongside the resource center.
-
-  I designed the resource center. Product built the slide-out panel. I built everything inside it in Appcues: the guides, the buttons, and where each one leads.
-outcome: "Reporting-related Care cases fell 45%, Q4 2023 vs. Q4 2022"
+  I owned the content side from diagnosis to launch, which meant mapping support cases to gaps in our content, designing the resource center, and building everything inside it in Appcues while Product built the panel.
+outcome: "Reporting-related support cases fell 45%, Q4 2023 vs. Q4 2022"
 tile:
   color: peach
   device: phone
   image: /images/resource-center/resource-center-panel.webp
-  stat: "45% fewer reporting-related Care cases"
-teaser: "Reporting-related Care cases fell 45% YoY after launch; 1,000+ admins a month used it."
+  stat: "45% fewer reporting-related support cases"
+teaser: "Reporting-related support cases fell 45% year over year after launch, and more than 1,000 users a month used the resource center."
 tracks: ["build"]
 skills: ["in-app", "help-center", "information-architecture", "support-deflection", "ux-writing"]
 results:
-  - value: "−45%"
-    label: "reporting-related Care cases, Q4 2023 vs. Q4 2022"
+  - value: "45%"
+    label: "fewer reporting-related support cases (Q4 2023 vs. Q4 2022)"
   - value: "1,000+"
-    label: "admins using the resource center each month"
+    label: "users opening the resource center each month"
   - value: "9 in 10"
-    label: "admins who used a resource didn't contact support in the next 30 days"
+    label: "users who used a resource didn't contact support in the next 30 days"
+chart:
+  bars:
+    - label: "Q4 2022, before launch"
+      value: 100
+      display: "Baseline"
+    - label: "Q4 2023, after launch"
+      value: 55
+      display: "45% fewer"
+      lead: true
+  caption: "Reporting-related support cases."
 ---
 
 import Story from '../../components/Story.astro';
+import ResultBars from '../../components/ResultBars.astro';
 
 <Story
   side="left"
-  image="/images/resource-center/raise-more-guide.webp"
-  alt="Raise more with GoFundMe Pro modal offering three next steps, each with a learn-more button and an action button: activate Intelligent Ask Amounts, start a Studio campaign, and claim a Nonprofit Page."
-  caption="The Raise more guide pairs each next step with a learn button and an action button."
+  cutout
+  image="/images/resource-center/recommended-card.webp"
+  alt="Recommended for you: personalized picks based on where you are in your fundraising journey. The pick is Create your first Studio campaign, with buttons to see campaign best practices or start a Studio campaign."
+  caption="Recommended for you suggests a next step based on where users are in their fundraising journey."
 >
 
 ## What I designed
 
-### One place for help, inside the product
+### One place for help, organized by task
 
-The resource center put search, videos, and guides in a single panel. Admins could get help without leaving the page they were working on.
+I used Python to map support cases to our content and found that many answers already existed but were hard to find from inside the product, while others didn't exist yet. So I designed a resource center that puts search, guides, and videos in one panel, and I named the how-to guides for what users want to do: Raise more, Track success, Host events, and Connect your tools. At the top, Recommended for you offers a pick based on where users are in their fundraising journey.
 
-### Organized by task
+### New content for the gaps
 
-I named the how-to guides for what an admin wants to do: Raise more, Track success, Host events, and Connect your tools. Each guide offers a few next steps. Every step has two buttons: one to learn more and one to take the action right away.
+Where an answer didn't exist yet, I wrote it, so new tutorials and docs launched alongside the resource center.
 
 </Story>
 
-## What I built, and why it mattered
+<Story
+  side="right"
+  cutout
+  image="/images/resource-center/raise-more-card.webp"
+  alt="The Raise more guide, offering three next steps, each with a learn-more button and an action button: activate Intelligent Ask Amounts, start a Studio campaign, and claim a Nonprofit Page."
+  caption="The Raise more guide pairs each next step with a learn button and an action button."
+>
 
-The first version had two problems. It used its space poorly, and every content change needed a developer. So I redesigned it. I removed illustrations that took room from content and reorganized the tiles so the panel held more and stayed easy to scan.
+## Every step leads to an action
 
-Then I moved the second level into Appcues and built it myself. Every guide, button, and destination now lived in a tool my team controlled. We could change a guide the same day, with no developer request.
+Each guide offers a few next steps, and every step has two buttons: one to learn more and one to take the action right away. That way users can go from reading about a feature to using it without hunting for the right page.
+
+</Story>
+
+## Built so my team could keep improving it
+
+The first version used its space poorly, and every content change needed a developer. So I redesigned it, removing illustrations that took room from content and reorganizing the tiles so the panel held more and stayed easy to scan. Then I moved the guides into Appcues and built every guide, button, and destination myself, which meant my team could update a guide the same day instead of waiting on a developer request.
+
+<ResultBars chart={frontmatter.chart}>
 
 ## Results
 
-After launch, reporting-related Care cases fell 45% year over year in Q4 2023. More than 1,000 admins used the resource center each month. Fewer than 10% of admins who used a resource filed a support case in the next 30 days. Nine in 10 got what they needed on their own.
+The goal was for users to find answers on their own instead of contacting support. After the resource center and the new content launched, reporting-related support cases fell 45% compared with the same quarter the year before. More than 1,000 users opened the resource center each month, and 9 in 10 of those who used a resource didn't contact support in the next 30 days.
 
-The resource center shipped alongside new tutorials and docs. I read the 45% drop as the combined result of that work and can't assign the resource center its own share.
+</ResultBars>
 
 ## What I learned
 
-Putting help in one place was half the work. The other half was owning it. Once the guides lived in a layer my team built and controlled, we could keep improving them without waiting on anyone.
+Putting help in one place was half the work, and owning it was the other half. Once the guides lived in a tool my team controlled, we could keep improving them without waiting on anyone.
