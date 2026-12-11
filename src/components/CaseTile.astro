@@ -17,6 +17,9 @@ const statId = `tile-${tile.id}-stat`;
 const tilt = index % 2 === 0 ? -1 : 1;
 // Diagrams (SVG) show whole; screenshots fill the frame from the top.
 const isDiagram = tile.image?.endsWith('.svg');
+// Wider than the browser screen (16:10): show all of it instead of cropping
+// its sides.
+const isWide = tile.device === 'browser' && !!tile.width && !!tile.height && tile.width / tile.height > 1.6;
 // On touch screens there's no hover, so one highlight shows under the tile.
 // Skip any that repeats the badge: same text, or the same leading number
 // ("45% fewer…" on the badge and "−45% reporting-related…" in the results).
@@ -41,7 +44,7 @@ const touchLine = tile.highlights.find((h) => !repeatsBadge(h));
       )}
       <span class="case-tile-screen">
         {tile.image
-          ? <img class:list={[{ 'is-diagram': isDiagram }]} src={tile.image} alt="" width={tile.width} height={tile.height} loading="lazy" decoding="async" />
+          ? <img class:list={[{ 'is-diagram': isDiagram, 'is-wide': isWide }]} src={tile.image} alt="" width={tile.width} height={tile.height} loading="lazy" decoding="async" />
           : <span class="case-tile-empty"><span></span><span></span><span></span></span>}
       </span>
     </div>

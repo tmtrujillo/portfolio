@@ -187,6 +187,8 @@
   background: var(--surface);
 }
 
+.case-tile-screen img.is-wide { object-fit: contain; object-position: center; }
+
 [data-device='phone'] .case-tile-device {
   top: var(--phone-top);
   height: var(--phone-height);
