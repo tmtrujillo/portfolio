@@ -274,18 +274,10 @@
   .case-tile:hover .case-tile-more { max-height: 260px; opacity: 1; margin-top: 10px; }
 }
 
-/* Touch screens: no hover, so one highlight sits under the tile. */
-.case-tile-touch { display: none; }
+/* Touch screens: no hover to expand the badge, so the stat wraps instead of
+   cutting off. */
 @media (hover: none) {
-  /* No hover to expand the badge, so the stat wraps instead of cutting off. */
   .case-tile-stat { white-space: normal; text-wrap: balance; }
-  .case-tile-touch {
-    display: block;
-    margin: 12px 6px 0;
-    font-size: 0.9375rem;
-    line-height: 1.45;
-    color: var(--text-secondary);
-  }
 }
 
 /* --- About ("Before tech"): plain text, no box --------------------------- */
