@@ -10,7 +10,7 @@ featured: false
 home: false
 cardTitle: "Help center for beta features"
 teaser: "Docs-as-code help center for beta features, adopted across the entire release process."
-tracks: ["learning", "ai"]
+tracks: ["ai", "learning"]
 skills: ["docs-as-code", "documentation", "help-center", "content-engineering"]
 results:
   - value: "Weeks → months"

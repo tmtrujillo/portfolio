@@ -55,8 +55,16 @@ const pills = [
       link.replaceWith(button);
     });
 
-    function select(track: string, { announce = false, updateUrl = true } = {}) {
-      const items = Array.from(grid!.querySelectorAll<HTMLElement>('[data-tracks]'));
+    // A tile's place in a tab ("learning:0"), or its place on All work.
+    const place = (item: HTMLElement, track: string) => {
+      const tab = item.dataset.tabs!.split(' ').find((t) => t.startsWith(`${track}:`));
+      return tab ? Number(tab.split(':')[1]) : Number(item.dataset.index);
+    };
+
+    function select(track: string, { announce = false, updateUrl = true, reorder = true } = {}) {
+      const items = Array.from(grid!.querySelectorAll<HTMLElement>(':scope > [data-tracks]'));
+      // Each tab shows its best case studies first.
+      if (reorder) items.sort((a, b) => place(a, track) - place(b, track)).forEach((item) => grid!.append(item));
       let shown = 0;
       for (const item of items) {
         const match = track === 'all' ? item.dataset.home !== 'false' : item.dataset.tracks!.split(' ').includes(track);
@@ -97,8 +105,8 @@ const pills = [
       }
       const track = event.detail.track;
       const allInTrack = items.every((item) => item.dataset.tracks!.split(' ').includes(track!));
-      if (track && allInTrack && nav!.querySelector(`[data-track="${CSS.escape(track)}"]`)) select(track);
-      else select('all');
+      if (track && allInTrack && nav!.querySelector(`[data-track="${CSS.escape(track)}"]`)) select(track, { reorder: false });
+      else select('all', { reorder: false });
       for (const item of items) item.hidden = false;
     }) as EventListener, { once: true });
   }

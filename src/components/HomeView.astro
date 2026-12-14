@@ -10,7 +10,7 @@
 import { existsSync } from 'node:fs';
 import CaseTile from './CaseTile.astro';
 import FilterPills from './FilterPills.astro';
-import { TRACK_INFO, homeTiles, liveTracks, type Project, type Track } from '../lib/projects';
+import { TRACK_INFO, homeTiles, liveTracks, tabPicks, type Project, type Track } from '../lib/projects';
 import '../styles/home.css';
 
 interface Props {
@@ -22,18 +22,14 @@ interface Props {
 const { projects, track } = Astro.props;
 const base = import.meta.env.BASE_URL;
 
-// On a track page, its spotlight goes first, then case studies led by that
-// track, then the rest that include it. Only that track's tiles are on the
-// page.
+// On a track page, only that tab's case studies (at most TAB_LIMIT), best
+// first (see tabPicks).
 const tracks = liveTracks(projects);
 let tiles = homeTiles(projects, base);
 if (track) {
-  const spotlight = tracks.find((t) => t.key === track)?.spotlight;
-  const rank = (t: (typeof tiles)[number]) =>
-    t.id === spotlight ? 0 : t.tracks[0]?.id === track ? 1 : 2;
-  tiles = [...tiles].sort((a, b) => rank(a) - rank(b));
+  const picks = tabPicks(projects)[track] ?? [];
+  tiles = picks.map((id) => tiles.find((t) => t.id === id)!);
 }
-if (track) tiles = tiles.filter((t) => t.tracks.some((x) => x.id === track));
 
 // Taylor's photo is optional. Drop it at public/images/about/taylor.webp and
 // it appears; until then the section is text only.

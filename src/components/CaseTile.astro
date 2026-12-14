@@ -30,7 +30,7 @@ const leadNumber = (text: string) => text.match(/\d[\d.,]*/)?.[0];
 const repeatsBadge = (h: string) => h === tile.stat || (!!leadNumber(h) && !!tile.stat?.includes(leadNumber(h)!));
 const highlights = tile.highlights.filter((h) => !repeatsBadge(h));
 ---
-<li class="case-tile-item" data-tracks={tile.tracks.map((t) => t.id).join(' ')} data-slug={tile.id} data-home={String(tile.home)} hidden={hidden}>
+<li class="case-tile-item" data-tracks={tile.tabs.map((t) => t.split(':')[0]).join(' ')} data-tabs={tile.tabs.join(' ')} data-index={index} data-slug={tile.id} data-home={String(tile.home)} hidden={hidden}>
   <a
     href={tile.href}
     class="case-tile lift"
