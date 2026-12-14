@@ -1,6 +1,6 @@
 ---
 title: Designing an Academy people finish
-summary: I reorganized the GoFundMe Pro Academy around customer tasks, kept courses and videos brief, and changed how we measured success. Short courses are now completed about twice as often as long ones, and videos hold viewers' attention for 50% or more of their runtime.
+summary: I reorganized the GoFundMe Pro Academy around user tasks, kept courses and videos short, and changed how we measured success. Short courses are completed about twice as often as long ones, task videos hold viewers for half their runtime or more, and Academy sessions rose about a third in 2026.
 tags:
   - Curriculum Design
   - Information Architecture
@@ -44,9 +44,9 @@ links:
     source: Wistia
 eyebrow: "Learning platform · Nonprofit admins"
 context: |
-  The Academy was organized by internal product area, so nonprofits had to know which product to look under before they could find help. Courses sometimes ran long, and success was measured by enrollments and completion rather than product success.
+  The Academy was organized by internal product area, so users had to know which product to look under before they could find help. Courses often ran long, and we measured success by enrollments and completions instead of whether users succeeded in the product.
 
-  I run the Academy's front end, and I edited and published every course released in 2026, including those drafted by our broader team. I was involved in scripting, filming, and editing every product video except for our live trainings.
+  I run the Academy's front end, and I edited and published every course released in 2026, including those drafted by the wider team. I also helped script, film, and edit every product video other than our live trainings.
 outcome: "Academy sessions rose about a third in 2026"
 tile:
   color: rose
@@ -55,16 +55,16 @@ tile:
 ---
 
 <figure class="case-figure">
-  <img src="/images/academy-redesign/academy-home.webp" width="1905" height="990" alt="Academy home page showing courses grouped by customer task: giving season, get started, donation forms, marketing, integrations, peer-to-peer, and events">
-  <figcaption>Admins start from the job they need to do, not the product they'd have to know to look under.</figcaption>
+  <img src="/images/academy-redesign/academy-home.webp" width="1905" height="990" alt="Academy home page showing courses grouped by user task: giving season, get started, donation forms, marketing, integrations, peer-to-peer, and events">
+  <figcaption>Users start from the job they need to do, not the product they'd have to know to look under.</figcaption>
 </figure>
 
 ## What I did
 
-- **Reorganized the Academy around customer tasks:** a use-case-first home page, a filterable library, and reusable components I built myself.
+- **Reorganized the Academy around user tasks:** a home page that starts from what users want to do, a filterable library, and reusable components I built myself.
 - **Kept learning short and task-sized.** In the first half of 2026, we shipped 25 self-paced courses, plus a campaign URL builder with print-ready QR codes that became the Academy's third most-visited page in 2026.
-- **Made video a system, not a solo act:** short how-tos, recording guidelines so the support team can contribute footage, and the library mapped to the SEO team's target keywords for a YouTube launch.
-- **Audited the data and changed how we read it.** Open-access courses don't create enrollments, so I combined LMS data with page views to see real use and compared these metrics to available product data.
+- **Made video something the whole team could contribute to:** short how-tos, recording guidelines so the support team can add footage, and a library mapped to the SEO team's target keywords for a YouTube launch.
+- **Changed how we read the data.** Open-access courses don't create enrollments, so I combined LMS data with page views to see real use, and compared it with product data where we had it.
 
 <figure class="case-figure">
   <img src="/images/academy-redesign/qr-code-course.webp" width="1876" height="1726" alt="Academy lesson titled Turn your campaign URL into a QR code, with an On this page outline (Overview, Why use a QR code, Create your QR code, Place it on your mailer, Put it into practice), three numbered steps, a video for copying the campaign URL, and a coach's tip about building a separate QR code for each version of a mailer.">
@@ -73,7 +73,7 @@ tile:
 
 ### Inside one course
 
-*Track where your donations come from* teaches admins to tag campaign links with UTM parameters and trace each donation back to where it came from. It was written for the feature's August 2026 release, and I oversaw it from intake through review.
+*Track where your donations come from* teaches users to tag campaign links with UTM parameters and trace each donation back to where it came from. It was written for the feature's August 2026 release, and I oversaw it from intake through review.
 
 **Start from what learners will do.** The outline set four measurable outcomes before any drafting. Learners will be able to:
 
@@ -92,9 +92,9 @@ tile:
 
 **Decide the words before the learner meets them.** "Campaign" means two things here: the fundraising page an organization builds, and the marketing effort that `utm_campaign` names. The lesson keeps "campaign" for the page and says "appeal" for the effort, with a callout where the two meet.
 
-**Measure in the product.** Our Academy doesn't run quizzes. We judge courses by whether admins complete the task in the product afterward, because that's the outcome the business needs.
+**Measure in the product.** Our Academy doesn't run quizzes. We judge a course by whether users complete the task in the product afterward, because that's the outcome the business needs.
 
-Since launch, we've seen the course and URL builder visited by ~4,000 users and have seen more than 2,000 nonprofit organizations adopt tracking parameters on their links.
+Since launch, about 4,000 users have visited the course and URL builder, and more than 2,000 nonprofits have added tracking parameters to their links.
 
 <figure class="case-figure">
   <img class="figure-natural" src="/images/academy-redesign/url-builder.webp" width="1400" height="1513" alt="Campaign URL builder titled Build a tracked link and QR code, with fields for the campaign link and source codes, expandable sections for pass-through and UTM parameters, a Create link button, a Copy link button, and a space where the QR code appears.">
@@ -103,7 +103,7 @@ Since launch, we've seen the course and URL builder visited by ~4,000 users and 
 
 ### Inside one video
 
-My newest how-to, on saved templates and linked campaigns, shows the process. The presenter's script ran about seven minutes. Instead of asking her to re-record, I built a paper edit from lines she had already recorded, planned 29 screen shots across three sessions, and cut it to 3:40.
+My newest how-to, on saved templates and linked campaigns, shows how I work. The presenter's script ran about seven minutes. Instead of asking her to re-record, I built a paper edit from lines she had already recorded, planned 29 screen shots across three sessions, and cut it to 3:40.
 
 <figure class="case-figure">
   <img src="/images/academy-redesign/video-process.svg" width="1200" height="400" alt="Process strip: a 7-minute script, proposed trims, a paper edit with no re-record, a 29-shot list, and a 3:40 final cut">
@@ -140,4 +140,4 @@ My newest how-to, on saved templates and linked campaigns, shows the process. Th
 
 ## What I learned
 
-The best learning experience is usually the smallest one that gets someone through their task. And the right metric likely doesn't live in our Academy, but in the product data itself.
+The best learning experience is usually the smallest one that gets someone through their task, and the metric that matters usually lives in the product, not the learning platform.
