@@ -1,6 +1,6 @@
 ---
-title: "One home for beta documentation: a docs-as-code help center"
-summary: "Beta documentation lived in Google Docs that product marketing shared straight with customers, and support often couldn't see it. I built a docs-as-code help center in MkDocs. By Q4 2023 it was part of the release process for every new feature, and Content Design started drafting months before release."
+title: "Getting beta features documented before release"
+summary: "Beta documentation lived in scattered Google Docs that support often couldn't see. I built a docs-as-code help center in MkDocs, and by Q4 2023 it was part of the release process for every new feature, with Content Design drafting months before release instead of weeks."
 tags: ["Documentation", "Docs-as-Code", "MkDocs", "Git"]
 role: "Content Designer II"
 platform: "MkDocs, GitHub, Markdown"
@@ -21,15 +21,9 @@ results:
     label: "for beta docs, sign-up links, expected timelines, and release notes"
 eyebrow: "Beta documentation · Docs as code"
 context: |
-  Product marketing managers wrote the documentation for their own features. Each one lived in a Google Doc shared directly with customers.
+  Product marketing managers wrote the documentation for their own beta features, each in a Google Doc shared directly with users. The docs were hard to find and track, and our support and customer growth teams often couldn't open them or didn't know they existed, so they couldn't answer questions well. Requests for official docs reached Content Design close to release, which left little time for expert review. We were also paying for a content management system that few people used.
 
-  - **Nobody could find it.** The docs were spread out, so they were hard to track.
-  - **Support worked without it.** Our customer growth and support teams often didn't have access, or didn't know a doc existed. They couldn't answer customer questions well.
-  - **Content Design came in too late.** Requests for official docs arrived close to release. That left too little time for review and feedback from subject matter experts.
-
-  We were also paying for a content management system that underperformed and that few people used.
-
-  We evaluated a docs-as-code approach for features in open and closed beta, and I built the help center. Content Design used it to draft, review, and publish beta documentation.
+  We evaluated a docs-as-code approach for features in open and closed beta, and I built the help center that Content Design used to draft, review, and publish beta documentation.
 outcome: "By Q4 2023, every new feature was documented as part of its release"
 tile:
   color: sky
@@ -41,29 +35,19 @@ tile:
 
 ### Gave beta docs one home
 
-I built a single Early Access help center for every feature in beta. Customers and support teams could find the documentation, sign-up links, expected release timelines, and release notes in one place.
+I built a single Early Access help center for every feature in beta, where users and support teams could find the documentation, sign-up links, expected release timelines, and release notes in one place.
 
 ### Chose a setup the team could own
 
-I used MkDocs with the Material theme.
-
-- **Markdown** kept writing simple, and Python handled the build.
-- **Git** tracked every change and revision.
-- **Plain files** made it quick to update and adjust content as features changed.
+I used MkDocs with the Material theme. Markdown kept writing simple, Git tracked every change, and plain files made it quick to update pages as features changed.
 
 ### Made it part of every release
 
-Every new feature in beta got a page in the help center. That gave product marketing and customers time to review documentation well before general availability.
+Every new feature in beta got a page in the help center, which gave product marketing and users time to review the documentation well before general availability.
 
 ## Results
 
-| Evidence | What it shows |
-| --- | --- |
-| By Q4 2023, the help center was part of the release process for all new features | Teams adopted it as the default home for beta docs |
-| Content Design started drafting beta docs months ahead, where it used to be weeks | Writers had time for review before release |
-| Product marketing and customers reviewed docs before general availability | Feedback arrived while there was still time to act on it |
-
-I don't have a measure of documentation quality before and after. The evidence here is about timing and adoption.
+By Q4 2023, the help center was part of the release process for all new features, and Content Design started drafting beta docs months ahead instead of weeks. Product marketing and users reviewed docs while there was still time to act on their feedback. I don't have a before-and-after measure of documentation quality, so the evidence here is about timing and adoption.
 
 ## What I learned
 

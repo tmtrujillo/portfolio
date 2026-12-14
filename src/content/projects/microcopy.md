@@ -1,6 +1,6 @@
 ---
 title: "Clearer settings copy for a new campaign builder"
-summary: "The first draft of the settings copy for our new campaign builder was wordy, repeated itself, and strayed from our style guide. I revised it for clarity, accessibility, and style. Beta customers sent more than 100 pieces of feedback on the builder, and none were about the settings."
+summary: "The first draft of the settings copy for our new campaign builder was wordy, repeated itself, and strayed from our style guide. I revised it for clarity, accessibility, and style, and of more than 100 pieces of beta feedback on the builder, none were about the settings."
 tags: ["Microcopy", "Accessibility", "Style Guide", "UX Writing"]
 role: "Content Designer II"
 platform: "Campaign Studio"
@@ -19,13 +19,9 @@ results:
     label: "about the settings section"
 eyebrow: "Product copy · Campaign builder"
 context: |
-  The first draft of the settings copy had three problems.
+  Our new campaign builder needed settings that users could scan and act on quickly. The first draft of that copy broke the style guide in places, used more words than users needed, and had subheadings that repeated each other.
 
-  - **It didn't follow the style guide.** Some terms and phrases broke our standards, so the language was inconsistent.
-  - **It was wordy.** Extra words gave admins more to read before they could act.
-  - **Subheadings repeated each other.** Many said the same thing twice and added clutter.
-
-  I revised the product copy for the settings in our new campaign builder. I worked from the feature's first draft.
+  I revised the settings copy from the feature's first draft, working for clarity, accessibility, and consistency with our style guide.
 outcome: "No beta feedback about the settings, out of 100+ pieces"
 tile:
   color: lavender
@@ -33,25 +29,20 @@ tile:
   stat: "0 of 100+ beta notes on settings"
 ---
 
-## What I did
+## What I changed
 
-### Cut the repeated subheadings
+### Cut what repeated
 
-I removed the subheadings that duplicated others. The settings got shorter and easier to scan.
+Many subheadings said the same thing as the one before them. I removed the duplicates, so the settings got shorter and easier to scan.
 
-### Replaced terms the style guide flags
+### Used the words our style guide calls for
 
-I swapped words like "allow" and "disable" for plainer language that matches our brand voice. Each change brought the copy in line with the style guide and made it easier to read.
+I replaced terms like "allow" and "disable" with plainer words that match our voice. That made the copy consistent with the rest of the product and quicker to read.
 
 ## Results
 
-| Evidence | What it shows |
-| --- | --- |
-| Beta customers sent more than 100 pieces of feedback on the campaign builder | Customers were reading closely and reporting problems |
-| None of that feedback was about the settings section | The settings copy didn't trip up beta customers |
-
-The campaign builder has since moved from beta to general availability. No feedback is weak evidence. Beta customers may have had nothing to say about settings for other reasons.
+Beta users sent more than 100 pieces of feedback on the campaign builder, which told us they were reading closely, and none of it was about the settings. The builder has since moved to general availability. Silence is weak evidence on its own, since users may have skipped the settings for other reasons, but it's what good settings copy looks like: nobody stops to question it.
 
 ## What I learned
 
-Settings copy does its job when nobody stops to question it. Most of the work was taking things out.
+Most of the work in settings copy is taking things out.
