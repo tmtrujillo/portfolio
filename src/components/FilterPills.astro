@@ -51,9 +51,45 @@ const pills = [
       button.className = link.className;
       button.dataset.track = link.dataset.track;
       button.textContent = link.textContent;
-      button.addEventListener('click', () => select(button.dataset.track!, { announce: true }));
+      button.addEventListener('click', () => select(button.dataset.track!, { announce: true, animate: true }));
       link.replaceWith(button);
     });
+
+    // The raised "selected" background is one shape that slides between tabs.
+    const indicator = document.createElement('span');
+    indicator.className = 'filter-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    nav.prepend(indicator);
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    function moveIndicator(animate: boolean) {
+      const current = nav!.querySelector<HTMLElement>('.filter-pill[aria-pressed="true"]');
+      if (!current) return;
+      indicator.classList.toggle('filter-indicator--instant', !animate || reduceMotion.matches);
+      indicator.style.width = `${current.offsetWidth}px`;
+      indicator.style.transform = `translateX(${current.offsetLeft}px)`;
+    }
+    // Labels change width as the web font loads, or when the window resizes.
+    new ResizeObserver(() => moveIndicator(false)).observe(nav);
+
+    // Cards glide from where they were to where they land (FLIP); cards that
+    // join the grid fade in. Skipped for people who prefer less motion.
+    function animateGrid(items: HTMLElement[], before: Map<HTMLElement, DOMRect>) {
+      if (reduceMotion.matches) return;
+      for (const item of items) {
+        if (item.hidden) continue;
+        const was = before.get(item);
+        const now = item.getBoundingClientRect();
+        if (was) {
+          const dx = was.left - now.left;
+          const dy = was.top - now.top;
+          if (dx || dy) {
+            item.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+          }
+        } else {
+          item.animate([{ opacity: 0, transform: 'translateY(16px) scale(0.97)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 80, easing: 'ease-out', fill: 'backwards' });
+        }
+      }
+    }
 
     // A tile's place in a tab ("learning:0"), or its place on All work.
     const place = (item: HTMLElement, track: string) => {
@@ -61,8 +97,10 @@ const pills = [
       return tab ? Number(tab.split(':')[1]) : Number(item.dataset.index);
     };
 
-    function select(track: string, { announce = false, updateUrl = true, reorder = true } = {}) {
+    function select(track: string, { announce = false, updateUrl = true, reorder = true, animate = false } = {}) {
       const items = Array.from(grid!.querySelectorAll<HTMLElement>(':scope > [data-tracks]'));
+      const before = new Map<HTMLElement, DOMRect>();
+      if (animate) for (const item of items) if (!item.hidden) before.set(item, item.getBoundingClientRect());
       // Each tab shows its best case studies first.
       if (reorder) items.sort((a, b) => place(a, track) - place(b, track)).forEach((item) => grid!.append(item));
       let shown = 0;
@@ -74,6 +112,8 @@ const pills = [
       nav!.querySelectorAll<HTMLButtonElement>('.filter-pill').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.track === track));
       });
+      moveIndicator(animate);
+      if (animate) animateGrid(items, before);
       if (updateUrl) {
         const url = new URL(location.href);
         if (track === 'all') url.searchParams.delete('track');

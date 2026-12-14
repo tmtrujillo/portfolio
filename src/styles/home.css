@@ -111,6 +111,26 @@
   color: var(--text-primary);
   box-shadow: 0 1px 2px rgba(42, 26, 12, 0.12), 0 2px 6px rgba(42, 26, 12, 0.08);
 }
+/* With JavaScript, one raised shape slides to the selected tab instead. */
+.filter-pills { position: relative; }
+.filter-pill { position: relative; z-index: 1; }
+.filter-indicator {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(42, 26, 12, 0.12), 0 2px 6px rgba(42, 26, 12, 0.08);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.filter-indicator--instant { transition: none; }
+.filter-pills[data-ready] .filter-pill[aria-pressed='true'] { background: transparent; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .filter-indicator { transition: none; }
+}
 /* The focus ring sits inside, so the scrolling row doesn't clip it. */
 .filter-pill:focus-visible { outline-offset: -3px; }
 
