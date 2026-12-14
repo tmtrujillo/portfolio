@@ -9,9 +9,11 @@ interface Props {
   tile: HomeTile;
   /** Position in the grid; tiles alternate their tilt. */
   index: number;
+  /** Start hidden: a tab-only case study on "All work" (see HomeView). */
+  hidden?: boolean;
 }
 
-const { tile, index } = Astro.props;
+const { tile, index, hidden = false } = Astro.props;
 const titleId = `tile-${tile.id}-title`;
 const statId = `tile-${tile.id}-stat`;
 const tilt = index % 2 === 0 ? -1 : 1;
@@ -20,16 +22,15 @@ const isDiagram = tile.image?.endsWith('.svg');
 // Wider than the browser screen (16:10): show all of it instead of cropping
 // its sides.
 const isWide = tile.device === 'browser' && !!tile.width && !!tile.height && tile.width / tile.height > 1.6;
-// The badge opens to the highlights on hover. On touch screens there's no
-// hover, so the first one shows under the tile instead. Skip any that repeats
+// The badge opens to the highlights on hover. (Touch screens show the badge
+// only, wrapped, to keep the grid clean.) Skip any that repeats
 // the badge: same text, or the same leading number
 // ("45% fewer…" on the badge and "−45% reporting-related…" in the results).
 const leadNumber = (text: string) => text.match(/\d[\d.,]*/)?.[0];
 const repeatsBadge = (h: string) => h === tile.stat || (!!leadNumber(h) && !!tile.stat?.includes(leadNumber(h)!));
 const highlights = tile.highlights.filter((h) => !repeatsBadge(h));
-const touchLine = highlights[0];
 ---
-<li class="case-tile-item" data-tracks={tile.tracks.map((t) => t.id).join(' ')} data-slug={tile.id}>
+<li class="case-tile-item" data-tracks={tile.tabs.map((t) => t.split(':')[0]).join(' ')} data-tabs={tile.tabs.join(' ')} data-index={index} data-slug={tile.id} data-home={String(tile.home)} hidden={hidden}>
   <a
     href={tile.href}
     class="case-tile lift"
@@ -69,5 +70,4 @@ const touchLine = highlights[0];
       </div>
     )}
   </a>
-  {touchLine && <p class="case-tile-touch">{touchLine}</p>}
 </li>

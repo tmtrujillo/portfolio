@@ -19,14 +19,14 @@ export default defineConfig({
   integrations: [mdx()],
   // Code samples in case studies: a theme whose colors pass WCAG AA.
   markdown: { shikiConfig: { theme: 'github-light-high-contrast' } },
-  // Old pages: the first was replaced by the generated /for/ pages, the
-  // Enablement track folded into Content, and the AI track's case studies are
-  // hidden for now. Kept so links already sent in applications still land
-  // somewhere useful.
+  // Old track pages, kept so links already sent in applications still land
+  // somewhere useful: "build" became Design, and Enablement and Content
+  // (help centers, courses, docs) became Learning.
   redirects: {
-    '/for/technical-enablement': '/for/content/',
-    '/for/enablement': '/for/content/',
-    '/for/ai': '/',
+    '/for/technical-enablement': '/for/learning/',
+    '/for/enablement': '/for/learning/',
+    '/for/build': '/for/design/',
+    '/for/content': '/for/learning/',
     ...hiddenRedirects,
   },
 });

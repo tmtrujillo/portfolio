@@ -73,6 +73,8 @@ To connect the live site: put the Worker's address and the Turnstile site key in
 ## Everyday tasks
 
 - **Add a job:** add an entry to `presets.json` (copy `presets.example.json`; this file is git-ignored), then `npm run presets:upload`. It checks for typos in tracks, skills and case study names first.
+- **Give TA context about the role (optional):** add `"taContext": true` with a `role` (job title) and a `focus` (one or two sentences on what the role cares about). TA uses them to pick and frame work, never quotes them back, and stops seeing them once the preset is archived. Write them as if the hiring team could read them. `note` never leaves your computer.
+- **Keys:** add a random suffix (`acme-help-7k2q`), because anyone who guesses a key sees the company's name in the greeting.
 - **Retire a job:** set `"status": "archived"`. Old links keep working without naming the company.
 - **Turn the AI off:** set `LLM_ENABLED = "false"` and `npx wrangler deploy`. TA falls back to scripted answers.
 - **Switch to Claude:** set `PROVIDER = "anthropic"`, add the API key secret, deploy, then run the evals.

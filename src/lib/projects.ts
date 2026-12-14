@@ -16,23 +16,22 @@ interface TrackInfo {
 
 // Keys in filter order. A key missing from TRACKS fails the type check.
 export const TRACK_INFO: Record<Track, TrackInfo> = {
-  build: {
+  design: {
     label: 'Design',
-    // DRAFT: Taylor to approve the heading and intro.
-    heading: 'Product experiences I designed and built',
-    intro: 'Install flows, in-app tools and the guide on this site, designed, written and built end to end.',
+    heading: 'Product copy and in-app help that get people unstuck',
+    intro: 'Product flows, copy, in-app help and launch messages, measured by what people do next.',
     spotlight: 'embedded-studio-activation',
   },
-  content: {
-    label: 'Content',
-    heading: 'Content systems people can find and use',
-    intro: 'Help centers, courses, onboarding, documentation and product copy, built to cut support and speed people up.',
-    spotlight: 'editorial-standards',
+  learning: {
+    label: 'Learning',
+    heading: 'Courses, help centers and docs people finish and find',
+    intro: 'Courses, onboarding, help centers and technical docs, designed backward from what people need to do.',
+    spotlight: 'onboarding-time-to-value',
   },
   ai: {
     label: 'AI',
     heading: 'AI content systems with people in charge',
-    intro: 'Governed AI pipelines, testable style rules and docs-as-code: AI that speeds up the work without lowering the bar.',
+    intro: 'Governed AI pipelines and style rules that people, AI and scripts can all check.',
     spotlight: 'ai-content-pipelines',
   },
 };
@@ -54,6 +53,28 @@ export function liveTracks(projects: Project[]) {
     const spotlight = inTrack.some((p) => p.id === info.spotlight) ? info.spotlight : inTrack[0].id;
     return [{ key, ...info, spotlight }];
   });
+}
+
+// Each tab shows at most this many case studies, so a role's view stays
+// focused. All work has no cap.
+export const TAB_LIMIT = 4;
+
+// The case studies each tab shows, best first: the tab's spotlight, then case
+// studies whose first track is this one, then the rest that include it; within
+// those, featured first, then by `order`. Only the top TAB_LIMIT make the cut,
+// so to move one into a tab, list that track first in its `tracks`.
+export function tabPicks(projects: Project[]): Partial<Record<Track, string[]>> {
+  return Object.fromEntries(
+    liveTracks(projects).map(({ key, spotlight }) => {
+      const rank = (p: Project) => (p.id === spotlight ? 0 : p.data.tracks[0] === key ? 1 : 2);
+      const picks = projects
+        .filter((p) => p.data.tracks.includes(key))
+        .sort((a, b) => rank(a) - rank(b) || Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order)
+        .slice(0, TAB_LIMIT)
+        .map((p) => p.id);
+      return [key, picks];
+    }),
+  );
 }
 
 // Result labels can end in a footnote marker (*). Cards and tiles drop it.
@@ -83,6 +104,8 @@ export function tileProps(p: Project, base: string) {
     stat: tile?.stat ?? (first ? resultLine(first) : undefined),
     highlights: tile?.highlights ?? results.slice(0, 3).map(resultLine),
     tracks: tracks.map((t) => ({ id: t, label: TRACK_INFO[t].label })),
+    // Off "All work"; shown only under its tabs (see `home` in config.ts).
+    home: p.data.home,
   };
 }
 
@@ -90,6 +113,7 @@ export function tileProps(p: Project, base: string) {
 // A case study without `tile` gets a stand-in color from the palette, so the
 // grid works before Phase 6 fills in every file. `placeholder` marks those.
 export function homeTiles(projects: Project[], base: string) {
+  const picks = tabPicks(projects);
   const sorted = [...projects].sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order);
   const colors: string[] = [];
   let next = 0;
@@ -102,7 +126,9 @@ export function homeTiles(projects: Project[], base: string) {
       color = TILE_COLORS[next++ % TILE_COLORS.length];
     }
     colors.push(color);
-    return { ...props, id: p.id, color, placeholder: !p.data.tile };
+    // The tabs this tile appears under, with its place in each.
+    const tabs = Object.entries(picks).flatMap(([key, ids]) => (ids!.includes(p.id) ? [`${key}:${ids!.indexOf(p.id)}`] : []));
+    return { ...props, id: p.id, color, placeholder: !p.data.tile, tabs };
   });
 }
 export type HomeTile = ReturnType<typeof homeTiles>[number];
