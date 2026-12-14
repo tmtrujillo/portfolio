@@ -16,23 +16,22 @@ interface TrackInfo {
 
 // Keys in filter order. A key missing from TRACKS fails the type check.
 export const TRACK_INFO: Record<Track, TrackInfo> = {
-  build: {
+  design: {
     label: 'Design',
-    // DRAFT: Taylor to approve the heading and intro.
-    heading: 'Product experiences I designed and built',
-    intro: 'Install flows, in-app tools and the guide on this site, designed, written and built end to end.',
+    heading: 'Product copy and in-app help that get people unstuck',
+    intro: 'Product flows, copy, in-app help and launch messages, measured by what people do next.',
     spotlight: 'embedded-studio-activation',
   },
-  content: {
-    label: 'Content',
-    heading: 'Content systems people can find and use',
-    intro: 'Help centers, courses, onboarding, documentation and product copy, built to cut support and speed people up.',
-    spotlight: 'editorial-standards',
+  learning: {
+    label: 'Learning',
+    heading: 'Courses, help centers and docs people finish and find',
+    intro: 'Courses, onboarding, help centers and technical docs, designed backward from what people need to do.',
+    spotlight: 'onboarding-time-to-value',
   },
   ai: {
     label: 'AI',
     heading: 'AI content systems with people in charge',
-    intro: 'Governed AI pipelines, testable style rules and docs-as-code: AI that speeds up the work without lowering the bar.',
+    intro: 'Governed AI pipelines and style rules that people, AI and scripts can all check.',
     spotlight: 'ai-content-pipelines',
   },
 };
@@ -83,6 +82,8 @@ export function tileProps(p: Project, base: string) {
     stat: tile?.stat ?? (first ? resultLine(first) : undefined),
     highlights: tile?.highlights ?? results.slice(0, 3).map(resultLine),
     tracks: tracks.map((t) => ({ id: t, label: TRACK_INFO[t].label })),
+    // Off "All work"; shown only under its tabs (see `home` in config.ts).
+    home: p.data.home,
   };
 }
 

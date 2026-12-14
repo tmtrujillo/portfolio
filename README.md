@@ -2,7 +2,7 @@
 
 The source for [taylortrujillo.me](https://taylortrujillo.me): a static Astro site with case studies and a small site guide (the tangerine pill at the top of every page).
 
-- **Home:** an intro, filter pills by hiring track, and a grid of case study tiles. `/for/<track>/` shows the same page with one track selected.
+- **Home:** an intro, role tabs (All work, Design, Learning, AI), and a grid of case study tiles. `/for/<track>/` shows the same page with one tab selected; `?track=<track>` does the same on the home page.
 - **Case studies:** one file each in `src/content/projects/`. The page layout, tiles, filters and the guide's knowledge all come from these files.
 - **The guide:** the pill opens a menu and a chat. Answers come from the Worker in `ta-worker/` (see its README). Without the Worker, the guide still offers suggestions and an email fallback.
 
@@ -32,7 +32,9 @@ Write case studies in Markdown (`.md`). Use MDX (`.mdx`) when a page needs the `
 | `role`, `timeline` | The facts list beside Context |
 | `tags`, `platform` | Read by the guide; not shown on the page |
 | `order`, `featured` | Order on the home page. Featured tiles come first |
-| `tracks` | Hiring tracks: `build`, `content`, `enablement`, `ai`. The first is the main one |
+| `tracks` | Role tabs: `design`, `learning`, `ai`. The first is the main one |
+| `home` | `false` leaves it off All work; it still shows in its tabs and has its own page |
+| `hidden` | `true` takes it off the site entirely |
 
 **For the tile and the page opening**
 

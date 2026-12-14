@@ -1,14 +1,15 @@
 ---
-// The home page layout, shared with the /for/<track>/ pages: intro, the case
-// study grid under "Things I've built", and "About me". A track page shows
-// only that track's case studies and says so in one line under the intro.
+// The home page layout, shared with the /for/<track>/ pages: intro, the role
+// tabs (FilterPills.astro), the case study grid under "Things I've built", and
+// "About me". A track page shows only that track's case studies and says so in
+// one line under the intro.
 //
-// The filter pills (FilterPills.astro) are off for now, while the site shows
-// only four case studies. To bring them back, render
-//   <FilterPills current={track ?? 'all'} mode={track ? 'links' : 'filter'} tracks={tracks.map((t) => t.key)} />
-// above the grid, and drop the ta:preset script below (FilterPills has its own).
+// "All work" shows case studies with `home` left on. The rest (home: false)
+// are in the grid too, hidden until their tab is picked, so the tabs work
+// without reloading the page.
 import { existsSync } from 'node:fs';
 import CaseTile from './CaseTile.astro';
+import FilterPills from './FilterPills.astro';
 import { TRACK_INFO, homeTiles, liveTracks, type Project, type Track } from '../lib/projects';
 import '../styles/home.css';
 
@@ -53,8 +54,9 @@ const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', imp
 
   <section id="work" class="work" aria-labelledby="work-title">
     <h2 id="work-title" class="work-title">Things I've built</h2>
+    <FilterPills current={track ?? 'all'} mode={track ? 'links' : 'filter'} tracks={tracks.map((t) => t.key)} />
     <ul class="case-grid" data-case-grid>
-      {tiles.map((tile, i) => <CaseTile tile={tile} index={i} />)}
+      {tiles.map((tile, i) => <CaseTile tile={tile} index={i} hidden={!track && !tile.home} />)}
     </ul>
   </section>
 
@@ -69,24 +71,3 @@ const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', imp
     </div>
   </section>
 </div>
-
-<script>
-  // A tailored link (?for=…) from the guide puts its case studies first. The
-  // guide fires this once the Worker answers.
-  type Preset = { featured?: string[] };
-
-  function setup() {
-    const grid = document.querySelector<HTMLElement>('[data-case-grid]');
-    if (!grid || grid.dataset.ready !== undefined) return;
-    grid.dataset.ready = '';
-    document.addEventListener('ta:preset', ((event: CustomEvent<Preset>) => {
-      if (!grid.isConnected) return;
-      for (const slug of [...(event.detail.featured ?? [])].reverse()) {
-        const item = grid.querySelector<HTMLElement>(`[data-slug="${CSS.escape(slug)}"]`);
-        if (item) grid.prepend(item);
-      }
-    }) as EventListener, { once: true });
-  }
-
-  document.addEventListener('astro:page-load', setup);
-</script>

@@ -9,9 +9,11 @@ interface Props {
   tile: HomeTile;
   /** Position in the grid; tiles alternate their tilt. */
   index: number;
+  /** Start hidden: a tab-only case study on "All work" (see HomeView). */
+  hidden?: boolean;
 }
 
-const { tile, index } = Astro.props;
+const { tile, index, hidden = false } = Astro.props;
 const titleId = `tile-${tile.id}-title`;
 const statId = `tile-${tile.id}-stat`;
 const tilt = index % 2 === 0 ? -1 : 1;
@@ -29,7 +31,7 @@ const repeatsBadge = (h: string) => h === tile.stat || (!!leadNumber(h) && !!til
 const highlights = tile.highlights.filter((h) => !repeatsBadge(h));
 const touchLine = highlights[0];
 ---
-<li class="case-tile-item" data-tracks={tile.tracks.map((t) => t.id).join(' ')} data-slug={tile.id}>
+<li class="case-tile-item" data-tracks={tile.tracks.map((t) => t.id).join(' ')} data-slug={tile.id} data-home={String(tile.home)} hidden={hidden}>
   <a
     href={tile.href}
     class="case-tile lift"

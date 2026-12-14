@@ -1,19 +1,32 @@
 {
-  "_about": "Copy to presets.json (git-ignored), edit, then run `npm run presets:upload`. Fields: company, track (build | content | ai), emphasize (skills from src/content/config.ts), pin (optional case study slugs to force to the top), greeting (optional; {company} is filled in), status (optional: archived keeps old links working without the company name), note (private, never shown).",
-  "example-co-curriculum": {
+  "_about": "Copy to presets.json (git-ignored), edit, then run `npm run presets:upload`. Keys: short and hard to guess (add a random suffix, e.g. acme-help-7k2q), since anyone with a key sees the company's name. Fields: company, track (design | learning | ai), emphasize (skills from src/content/config.ts), pin (optional case study slugs to force to the top), greeting (optional; {company} is filled in), status (optional: archived keeps old links working without the company name), note (private, never uploaded). TA context, off unless taContext is true: role (job title, up to 100 characters) and focus (what the role cares about, up to 400 characters, written so you'd be fine with the hiring team reading it). TA uses them to pick and frame work, and never sees them once the preset is archived.",
+  "example-co-curriculum-4f9x": {
     "company": "Example Co",
-    "track": "content",
-    "emphasize": ["api", "curriculum", "ai"],
-    "pin": ["developer-docs"],
-    "note": "Technical Curriculum Developer, applied Nov 2026"
+    "track": "learning",
+    "emphasize": [
+      "api",
+      "curriculum",
+      "ai"
+    ],
+    "pin": [
+      "developer-docs"
+    ],
+    "taContext": true,
+    "role": "Technical Curriculum Developer",
+    "focus": "Hands-on technical training for developers and partners; turning API docs into courses; measuring course completion.",
+    "note": "Applied Nov 2026"
   },
-  "example-co-help": {
+  "example-co-help-m2zr": {
     "company": "Example Co",
-    "track": "content",
-    "emphasize": ["help-center", "information-architecture", "support-deflection"],
+    "track": "learning",
+    "emphasize": [
+      "help-center",
+      "information-architecture",
+      "support-deflection"
+    ],
     "greeting": "Hi, {company} team! Want to see how Taylor turns support cases into content people actually find?"
   },
-  "old-application": {
+  "old-application-8qd1": {
     "company": "Old Co",
     "track": "ai",
     "status": "archived"

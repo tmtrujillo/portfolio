@@ -1,7 +1,7 @@
 ---
-// Track filters above the case study grid (off for now; see HomeView.astro):
-// All, then each track that has case studies on the site (Design, Content,
-// AI), in a rounded track.
+// Role tabs above the case study grid: All work, then each track that has case
+// studies on the site (Design, Learning, AI), in a
+// rounded track. "All work" leaves out case studies marked home: false.
 //
 //   no JavaScript  each pill is a link: /for/<track>/, and All goes to /
 //   filter mode    (home) the script turns the links into toggle buttons that
@@ -20,13 +20,13 @@ interface Props {
 const { current, mode = 'filter', tracks } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const pills = [
-  { id: 'all', label: 'All', href: base },
+  { id: 'all', label: 'All work', href: base },
   ...tracks.map((t) => ({ id: t, label: TRACK_INFO[t].label, href: `${base}for/${t}/` })),
 ];
 ---
 <!-- A div with a role, not <nav>: with JavaScript on, the links become
      toggle buttons and the role changes to group, which <nav> doesn't allow. -->
-<div class="filter-pills" role="navigation" aria-label="Filter case studies by track" data-filter-pills={mode}>
+<div class="filter-pills" role="navigation" aria-label="Show work for a role" data-filter-pills={mode}>
   {pills.map((p) => (
     <a class="filter-pill" href={p.href} data-track={p.id} aria-current={p.id === current ? 'page' : undefined}>{p.label}</a>
   ))}
@@ -59,7 +59,7 @@ const pills = [
       const items = Array.from(grid!.querySelectorAll<HTMLElement>('[data-tracks]'));
       let shown = 0;
       for (const item of items) {
-        const match = track === 'all' || item.dataset.tracks!.split(' ').includes(track);
+        const match = track === 'all' ? item.dataset.home !== 'false' : item.dataset.tracks!.split(' ').includes(track);
         item.hidden = !match;
         if (match) shown++;
       }
@@ -75,7 +75,7 @@ const pills = [
       if (announce && status) {
         const label = nav!.querySelector(`[data-track="${track}"]`)?.textContent ?? '';
         const noun = shown === 1 ? 'case study' : 'case studies';
-        status.textContent = track === 'all' ? `Showing all ${shown} ${noun}` : `Showing ${shown} ${noun}: ${label}`;
+        status.textContent = track === 'all' ? `Showing ${shown} ${noun}: all work` : `Showing ${shown} ${noun}: ${label}`;
       }
     }
 
@@ -84,9 +84,9 @@ const pills = [
     select(known ? wanted! : 'all', { updateUrl: false });
 
     // A tailored link (?for=…) from the guide: its case studies go first, and
-    // its track is preselected when every one of them is in that track, so the
-    // filter never hides a case study the guide recommends. The guide fires
-    // this once the Worker answers.
+    // its tab is preselected when every one of them is in that track. The
+    // filter never hides a case study the guide recommends, even a tab-only
+    // one under All work. The guide fires this once the Worker answers.
     document.addEventListener('ta:preset', ((event: CustomEvent<Preset>) => {
       if (!grid!.isConnected) return;
       const featured = event.detail.featured ?? [];
@@ -99,6 +99,7 @@ const pills = [
       const allInTrack = items.every((item) => item.dataset.tracks!.split(' ').includes(track!));
       if (track && allInTrack && nav!.querySelector(`[data-track="${CSS.escape(track)}"]`)) select(track);
       else select('all');
+      for (const item of items) item.hidden = false;
     }) as EventListener, { once: true });
   }
 
