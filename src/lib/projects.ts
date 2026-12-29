@@ -24,8 +24,8 @@ export const TRACK_INFO: Record<Track, TrackInfo> = {
   },
   learning: {
     label: 'Learning',
-    heading: 'Courses, help centers and docs people finish and find',
-    intro: 'Courses, onboarding, help centers and technical docs, designed backward from what people need to do.',
+    heading: 'Courses, onboarding and help built around the task',
+    intro: 'Courses, onboarding, in-app help and AI course workflows, designed backward from what people need to do.',
     spotlight: 'onboarding-time-to-value',
   },
   ai: {
@@ -68,7 +68,7 @@ export function tabPicks(projects: Project[]): Partial<Record<Track, string[]>> 
     liveTracks(projects).map(({ key, spotlight }) => {
       const rank = (p: Project) => (p.id === spotlight ? 0 : p.data.tracks[0] === key ? 1 : 2);
       const picks = projects
-        .filter((p) => p.data.tracks.includes(key))
+        .filter((p) => p.data.tab && p.data.tracks.includes(key))
         .sort((a, b) => rank(a) - rank(b) || Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order)
         .slice(0, TAB_LIMIT)
         .map((p) => p.id);

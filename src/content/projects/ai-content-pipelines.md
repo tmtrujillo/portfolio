@@ -1,6 +1,6 @@
 ---
 title: Halving course turnaround with governed AI pipelines
-summary: Reviews kept catching the same mechanical errors in our AI-assisted courses. I traced them across nine revision reports, turned the rules they broke into automatic checks, and put a person's approval at every step. Course turnaround dropped from six or more weeks to three or fewer, and about 10 people across 3 teams now use the pipelines.
+summary: Reviews kept catching the same mechanical errors in our AI-assisted courses. I traced them across nine revision reports, turned the rules they broke into automatic checks, and put a person's approval at every step. Course turnaround dropped from six or more weeks to three or fewer, about 10 people across 3 teams now use the pipelines, and an agent that reads questions from the field helps us choose what to make next.
 tags:
   - AI Systems
   - Content Engineering
@@ -23,6 +23,7 @@ skills:
   - style-guides
   - curriculum
   - in-app
+  - help-center
 results:
   - value: 6+ → ≤3 wks
     label: course turnaround, about twice as fast
@@ -34,7 +35,7 @@ eyebrow: "Content operations · AI"
 context: |
   A small team supported courses, in-app guides, and videos for a growing product, and a course could take six weeks or more from intake to publish. We were already drafting with AI, and our style rules were detailed and written down, but reviews still caught the same mechanical errors on almost every course. Every round spent on formatting was a round not spent on accuracy and teaching.
 
-  I designed and built three content pipelines in Claude: one for courses, one for in-app guides, and one that reads questions from the field. I packaged the course pipeline as plugins my team installs, I own the standards the pipelines enforce, and I edit and publish what teammates draft with them.
+  I designed and built three content pipelines in Claude: one for courses, one for in-app guides, and one that reads questions from support and account executives. I packaged the course pipeline as plugins my team installs, I own the standards the pipelines enforce, and I edit and publish what teammates draft with them.
 outcome: "Course turnaround dropped from 6+ weeks to 3 or fewer"
 tile:
   color: sky
@@ -88,8 +89,6 @@ The pipeline stops after every step and waits for a person, and three gates sit 
 - **Outline approval.** Drafting can't start without it, because reshaping a plan takes minutes and reshaping finished drafts takes days.
 - **Rigor check.** A separate agent reads the approved plan like a skeptical reviewer. Can we observe each objective? Is each example real? It returns pass, pass with conditions, or send back to outline. The [Academy case study](/projects/academy-redesign) shows it at work on one course.
 
-The gates earned their place in July, when a revision to a published course skipped research, outline, and the rigor check, and drafted new sections from an internal planning note. QA stopped it in the first round with eight accuracy failures, including a sentence telling learners there was nothing left to set up when the note said otherwise. The course went back to intake, was rebuilt from research, and shipped.
-
 ## Cut the review down to what improves the content
 
 QA began as a council of eight specialist reviewers, each grading every lesson through one lens, and a course took three or four rounds. It was more review than the work needed. A look at 25 QA rounds showed two specialists auditing the same thing in 7 of the 16 rounds they shared, so I merged them. For the version the team installs, I kept the two jobs that improved content most, an accuracy reviewer and an editor, who produce one fix list. Safe fixes are applied, judgment calls go to the author, and review ends after two rounds.
@@ -98,17 +97,22 @@ QA began as a council of eight specialist reviewers, each grading every lesson t
 
 After review, a lessons-learned step proposes new rules from fixes that kept coming up, but it never applies them. The author approves or rejects each one, and the reason is logged either way. The registry holds 32 approved rules and 2 rejected proposals. I packaged the workflow as two plugins, one for Academy courses in Skilljar and one for internal training and sales enablement in Highspot, so everyone works from the current version while keeping their own house rules.
 
-## The same pattern for in-app guides and field questions
+## The same pattern for in-app guides
 
-The in-app pipeline reads three Slack channels and the backlog, ranks what deserves an in-app guide, waits for a person to approve each one, then drafts the brief and copy, builds the Figma frame, and reviews performance after launch. It picks the smallest useful fix, so if an article or a product change would solve the confusion better, it routes the request there. Every review ends in a decision. One review found a Home page card had reached about 9,400 users and drawn 36 clicks, so we retired it that month, while noting that a low click rate didn't prove users weren't adopting the feature.
+The in-app pipeline reads incoming requests and the backlog, ranks what deserves an in-app guide, waits for a person to approve each one, then drafts the brief and copy, builds the Figma frame, and reviews performance after launch. It picks the smallest useful fix, so if an article or a product change would solve the confusion better, it routes the request there. Every review ends in a decision to keep, change, or retire the guide.
 
-A third agent reads the channel where our support team asks content questions each week, clusters them into themes tied to company priorities, and recommends edits or new courses, citing its evidence. It also checks whether help articles cited by live courses have changed. In one November audit, 12 of 28 had changed since their course shipped, which gives us leads to check rather than proof a course is wrong.
+## Letting users' questions decide what we make
+
+A third agent reads the content questions our support team asks and the questions account executives hear from users. It runs on a weekly and monthly schedule, clusters the questions into themes tied to company priorities, and recommends edits or new courses, citing its evidence. It also checks whether help articles cited by live courses have changed, so we know which courses to recheck.
+
+This year, the theme that mattered most was CRMs. Users had a lot of questions about which one to choose, especially while they were onboarding. We built a directory that guides them to the right CRM for their organization, and we updated the Salesforce setup articles in our help center. Helping users make that choice early reduced support cases.
 
 ## Results
 
 - Course turnaround dropped from **six or more weeks to three or fewer**, about twice as fast.
 - About **10 people across 3 teams** use the pipelines, and at peak **four contributors** were producing courses through the same one.
 - The in-app pipeline has produced **120+ guide drafts** since April 2026. That counts drafts, and each guide's live status is tracked separately.
+- Questions from the field led to a **CRM directory** and updated Salesforce setup articles, and helping users choose a CRM early **reduced support cases**.
 - Reviews moved from formatting to accuracy, voice, and teaching quality.
 
 ## What I learned

@@ -27,7 +27,7 @@
       ]
     },
     "track_enablement": {
-      "say": "Taylor designs education that changes what people do, then measures it. A good place to start: the Academy redesign, where short courses now finish about twice as often as long ones.",
+      "say": "Taylor designs education that changes what people do, then measures it. A good place to start: the Academy redesign, where more than 2,000 nonprofits have added tracking to their links since the course that teaches it launched.",
       "sources": ["academy-redesign", "onboarding-time-to-value"],
       "chips": [
         { "label": "Open the Academy story", "open": "academy-redesign" },

@@ -1,6 +1,6 @@
 ---
-title: Designing an Academy people finish
-summary: I reorganized the GoFundMe Pro Academy around user tasks, kept courses and videos short, and changed how we measured success. Short courses are completed about twice as often as long ones, task videos hold viewers for half their runtime or more, and Academy sessions rose about a third in 2026.
+title: Building an Academy around what users need to do
+summary: I reorganized the GoFundMe Pro Academy around user tasks, kept courses and videos short, and judged them by what users did in the product afterward. Since our course on tracking donations launched, more than 2,000 nonprofits have added tracking to their links, and Academy sessions rose about a third in 2026.
 tags:
   - Curriculum Design
   - Information Architecture
@@ -12,9 +12,9 @@ timeline: "2026"
 order: 8
 featured: false
 home: false
-cardTitle: "Online courses people finish"
+cardTitle: "Courses built around user tasks"
 thumb: /images/academy-redesign/academy-home.webp
-teaser: Short courses finish ~2x as often; task videos hold viewers for half or more of their runtime.
+teaser: More than 2,000 nonprofits have added tracking to their links since the course that teaches it launched.
 tracks: ["learning"]
 skills:
   - curriculum
@@ -23,10 +23,10 @@ skills:
   - information-architecture
   - measurement
 results:
-  - value: ~2x
-    label: completion for 2–3 lesson courses vs. 7+ lessons
-  - value: 50–80%
-    label: of each task how-to video watched, on average
+  - value: 2,000+
+    label: nonprofits added tracking to their links since the course launched
+  - value: ~4,000
+    label: users visited the course and its URL builder
   - value: +~33%
     label: Academy sessions in 2026 vs. the prior period
 links:
@@ -47,11 +47,14 @@ context: |
   The Academy was organized by internal product area, so users had to know which product to look under before they could find help. Courses often ran long, and we measured success by enrollments and completions instead of whether users succeeded in the product.
 
   I run the Academy's front end, and I edited and published every course released in 2026, including those drafted by the wider team. I also helped script, film, and edit every product video other than our live trainings.
-outcome: "Academy sessions rose about a third in 2026"
+outcome: "More than 2,000 nonprofits have added tracking to their links since the course launched"
 tile:
   color: rose
   device: browser
-  stat: "~33% more Academy sessions"
+  stat: "2,000+ nonprofits now track their links"
+  highlights:
+    - "~4,000 users visited the course and URL builder"
+    - "~33% more Academy sessions"
 ---
 
 <figure class="case-figure">
@@ -94,7 +97,7 @@ tile:
 
 **Measure in the product.** Our Academy doesn't run quizzes. We judge a course by whether users complete the task in the product afterward, because that's the outcome the business needs.
 
-Since launch, about 4,000 users have visited the course and URL builder, and more than 2,000 nonprofits have added tracking parameters to their links.
+Since launch, about 4,000 users have visited the course and URL builder, and **more than 2,000 nonprofits have added tracking parameters to their links**.
 
 <figure class="case-figure">
   <img class="figure-natural" src="/images/academy-redesign/url-builder.webp" width="1400" height="1513" alt="Campaign URL builder titled Build a tracked link and QR code, with fields for the campaign link and source codes, expandable sections for pass-through and UTM parameters, a Create link button, a Copy link button, and a space where the QR code appears.">
@@ -121,17 +124,10 @@ My newest how-to, on saved templates and linked campaigns, shows how I work. The
 
 ## Results
 
-| Evidence                                                                                                                            | What it shows                             |
-| ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Courses with 2–3 lessons have a completion rate above 50%; 7+ lessons, about 28%                                                | Short courses finish about twice as often |
-| A summer 2026 series of short Live Events courses has a 75% completion rate                                                    | The short format works in practice        |
-| Quick how-to videos are watched about 50–80% through on average; our newest videos match instructional-video benchmarks (about 74%) | Task-first video holds attention          |
-| How-tos made since spring trend higher than earlier ones                                                                            | The craft improved over the year          |
-
-<figure class="case-figure">
-  <img src="/images/academy-redesign/academy-completion-by-length.svg" width="1200" height="516" alt="Bar chart: completion by course length, highest for 2 to 3 lesson courses at about 56%">
-  <figcaption>Completion drops as courses get longer, which is why new courses are cut to the size of the task.</figcaption>
-</figure>
+- **More than 2,000 nonprofits** have added tracking parameters to their links since the tracking course launched, and about **4,000 users** have visited the course and its URL builder.
+- **Academy sessions rose about 33%** in 2026 over the prior period.
+- **Task how-to videos hold attention.** Viewers watch about 50–80% of each one on average, and our newest videos match instructional-video benchmarks (about 74%).
+- **Shorter courses get finished more often.** Courses with 2–3 lessons are completed about twice as often as those with 7 or more. Finishing a course doesn't prove someone can do the task, so I use completion to decide how long a course should be, not whether it worked.
 
 <figure class="case-figure">
   <img src="/images/academy-redesign/academy-video-watch.svg" width="1200" height="474" alt="Typical share watched by video type: task how-tos 50 to 80%, feature announcements 25 to 35%, webinar recordings 10 to 15%">
