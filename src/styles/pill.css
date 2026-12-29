@@ -172,6 +172,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
+/* Three links (About is off, see src/lib/sections.ts) share one row. */
+.pill-menu-links:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pill-menu-link {
   display: flex;
   flex-direction: column;
