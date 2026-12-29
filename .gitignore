@@ -22,3 +22,10 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Private working notes kept beside the site. This repo is public, so never commit them.
+handoff.md
+CONTENT-REVIEW.md
+DESIGN-MAP.md
+REDESIGN-BUILD-PLAN.md
+*.patch
