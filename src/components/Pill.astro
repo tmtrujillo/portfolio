@@ -10,6 +10,7 @@
 import Tangerine from './Tangerine.astro';
 import { getProjects, liveTracks, taCatalog } from '../lib/projects';
 import { TA_ENDPOINT, TURNSTILE_SITE_KEY } from '../lib/ta-config';
+import { SHOW_ABOUT } from '../lib/sections';
 import '../styles/pill.css';
 
 const base = import.meta.env.BASE_URL;
@@ -26,7 +27,7 @@ const askLabel = aiOn ? "Ask about Taylor's work" : 'Send Taylor a question';
 
 const links = [
   { label: 'Work', href: `${base}#work`, icon: 'work' },
-  { label: 'About', href: `${base}#about`, icon: 'about' },
+  ...(SHOW_ABOUT ? [{ label: 'About', href: `${base}#about`, icon: 'about' }] : []),
   { label: 'Resume', href: `${base}resume/`, icon: 'resume' },
   { label: 'Contact', href: `mailto:${CONTACT_EMAIL}`, icon: 'contact' },
 ];
