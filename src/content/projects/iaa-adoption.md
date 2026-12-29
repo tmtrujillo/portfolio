@@ -1,6 +1,6 @@
 ---
-title: "How tracking our own messages took Intelligent Ask Amounts from 20% to 75%+ adoption"
-summary: "Intelligent Ask Amounts helps nonprofits raise more, but few campaigns used it. I wrote, built, and launched the communications for it, saw that in-app prompts led more admins to turn it off than on, and pitched Product on making it the default. Adoption grew nearly fourfold in one year."
+title: "Getting more campaigns to use suggested donation amounts"
+summary: "A feature that helps nonprofits raise more was on in only about 20% of eligible campaigns. I wrote and launched its education and in-app prompts, found that the prompts led more users to turn it off than on, and pitched Product on making it the default. Adoption grew to over 75% in a year."
 tags: ["Launch Communications", "Product Adoption", "In-App Messaging", "Lifecycle"]
 role: "Content Designer, adoption program lead"
 platform: "Appcues, Skilljar, Wistia"
@@ -10,7 +10,7 @@ featured: false
 home: false
 cardTitle: "Suggested donation amounts"
 thumb: /images/iaa-adoption/iaa-adoption.svg
-teaser: "From ~20% to 75%+ of eligible campaigns in one year, after our own message data showed a better path."
+teaser: "From about 20% to over 75% of eligible campaigns in a year, after our own message data pointed to a better path."
 tracks: ["design"]
 skills: ["adoption", "in-app", "measurement", "cross-functional"]
 results:
@@ -26,13 +26,9 @@ links:
     source: "Help Center"
 eyebrow: "Product adoption · Fundraising feature"
 context: |
-  Intelligent Ask Amounts uses machine learning to suggest a personalized gift amount to each donor. It helps campaigns raise more, but only about 20% of eligible campaigns used it.
+  Intelligent Ask Amounts uses machine learning to suggest a gift amount to each donor, and campaigns that use it raise more. Even so, only about 20% of eligible campaigns had it on, because some users didn't know it existed and others didn't trust an automated ask on their donation form.
 
-  Admins had two reasons. Some didn't know it existed. Others didn't trust an automated ask on their donation form.
-
-  I led the adoption effort for the feature for one year. I wrote, built, and launched every experience in it: the Academy content, the in-app prompts, and the announcements as the feature expanded.
-
-  I also tracked what those messages did. I presented the findings to the product manager and the product marketing manager, and I pitched the change that worked.
+  I led adoption for the feature for a year. I wrote and launched the Academy content, the in-app prompts, and the announcements, tracked what those messages did, and took the results to the product manager and product marketing manager with a recommendation.
 outcome: "Adoption rose from 20% to over 75% of eligible campaigns, and it became the default"
 tile:
   color: mint
@@ -47,40 +43,26 @@ tile:
 
 ## What I did
 
-### Explained it in the admin's terms
+### Explained it in the user's terms
 
-The Academy content and a short video on optimizing donation suggestions covered three points. They said what the feature does, what the admin still controls, and what evidence stands behind it.
+The Academy content and a short video covered three things users wanted to know before trusting the feature: what it does, what they still control, and what evidence stands behind it.
 
-### Announced each change and prompted in the product
+### Prompted at the right moment
 
-The feature expanded during the year, to more campaign types and to recurring gifts. Each expansion got its own timely announcement.
+The feature expanded during the year to more campaign types and to recurring gifts, and each expansion got its own announcement. In the campaign editor, eligible campaigns that didn't have the feature on saw a prompt, and I refreshed it for each update and giving season instead of relying on one launch message.
 
-In-app prompts appeared in the campaign editor for eligible campaigns that didn't have it turned on. Each update and each giving season got a new, targeted prompt in place of one launch announcement.
+### Tracked what the messages did
 
-### Read what the messages did
+I looked at what users did after an in-app prompt drew their attention to the setting, and they were more likely to turn the feature off than on. The prompts were working against the goal they were written for.
 
-I looked at what admins did after an in-app message drew their attention to the feature. They were more likely to turn it off than to turn it on.
+### Made the case for a default
 
-That finding changed the plan. Drawing attention to the setting was working against adoption.
-
-### Pitched the default
-
-I took the finding to the product manager and the product marketing manager, with a recommendation in two parts:
-
-- Make the feature the default.
-- Stop drawing attention to the setting in the product.
-
-Product made it the default. Education shifted from "turn it on" to "here's why to keep it," for admins who came looking. Admins were more likely to leave the feature on, and their campaigns kept the benefit to donation revenue.
+I took that finding to the product manager and product marketing manager with a two-part recommendation: make the feature the default, and stop drawing attention to the setting in the product. Product made it the default, and our education shifted from "turn it on" to "here's why to keep it" for users who came looking.
 
 ## Results
 
-- Adoption grew from **about 20% to over 75% of eligible campaigns** within a year, **nearly 4x**.
-- The feature became the default.
-
-The default did much of the lifting. My part was the evidence for it, which came from tracking our own communications, and the pitch that followed.
+Adoption grew from **about 20% to over 75% of eligible campaigns** within a year, nearly 4x, and the feature became the default. The default did much of the lifting. My part was the evidence for it, which came from tracking our own messages, and the pitch that followed.
 
 ## What I learned
 
-A message can work against its own goal, and you only find out if you track what people do after they read it.
-
-Sometimes the most effective communication is the case you make inside the company for making the right choice the default.
+A message can work against its own goal, and you only find out if you track what people do after they read it. Sometimes the most useful thing a content designer can write is the internal case for making the right choice the default.
