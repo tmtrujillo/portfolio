@@ -63,6 +63,7 @@ export function initGuide(root: HTMLElement) {
   const input = $<HTMLInputElement>('.pill-input');
   const sendButton = $<HTMLButtonElement>('.pill-send');
   const closeButton = $<HTMLButtonElement>('.pill-close');
+  const homeLink = $<HTMLAnchorElement>('.pill-home');
   const panel = $<HTMLElement>('.pill-panel');
   const menuView = $<HTMLElement>('.pill-menu');
   const chatView = $<HTMLElement>('.pill-chat');
@@ -783,6 +784,16 @@ export function initGuide(root: HTMLElement) {
 
   toggle.addEventListener('click', open);
   closeButton.addEventListener('click', () => close({ returnFocus: true }));
+  // The open pill's tangerine links home. Already there, it closes the panel and
+  // goes back to the top. Clicks that open a new tab work as usual.
+  homeLink.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (location.pathname !== homeLink.pathname) return;
+    event.preventDefault();
+    close();
+    toggle.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  });
   backButton.addEventListener('click', () => {
     showView('menu');
     menuView.querySelector<HTMLElement>('a, button')?.focus();
