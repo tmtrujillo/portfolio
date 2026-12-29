@@ -1,9 +1,11 @@
 import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Hiring tracks: the home page filters, the /for/ pages and TA all use these.
-// Order here is the order of the filter pills.
-export const TRACKS = ['build', 'content', 'ai'] as const;
+// Hiring tracks: the tabs above the case studies, the /for/ pages and TA all
+// use these. Order here is the order of the tabs. Labels live in TRACK_INFO
+// (src/lib/projects.ts). Renaming a key breaks old /for/ links and presets, so
+// add a redirect in astro.config.mjs and an alias in ta-worker/src/presets.js.
+export const TRACKS = ['design', 'learning', 'ai'] as const;
 
 // Case study tile colors (see tokens.css for the values).
 export const TILE_COLORS = ['mint', 'lavender', 'peach', 'sky', 'butter', 'rose'] as const;
@@ -33,6 +35,9 @@ const projects = defineCollection({
     // Off the site for now: no page, tile, filter or guide mention. The file
     // stays, so setting this back to false (or deleting it) restores it.
     hidden: z.boolean().optional(),
+    // false: left off "All work" on the home page, but still in its tabs, on
+    // the /for/ pages, at its own URL and in TA's answers.
+    home: z.boolean().default(true),
     // Short name and one-line teaser for cards (home page, /for/ pages, TA).
     cardTitle: z.string().optional(),
     // Card thumbnail: a path under public/, e.g. /images/<slug>/<file>.webp.

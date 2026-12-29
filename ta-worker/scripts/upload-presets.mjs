@@ -34,6 +34,12 @@ for (const [key, p] of Object.entries(presets)) {
   for (const s of p.emphasize ?? []) {
     if (!SKILLS.includes(s)) problems.push(`${where}: unknown skill "${s}" (add it to SKILLS in src/content/config.ts first)`);
   }
+  if (p.taContext !== undefined && typeof p.taContext !== 'boolean') problems.push(`${where}: taContext must be true or false`);
+  if (p.role !== undefined && (typeof p.role !== 'string' || p.role.length > 100)) problems.push(`${where}: role must be text, 100 characters at most`);
+  if (p.focus !== undefined && (typeof p.focus !== 'string' || p.focus.length > 400)) problems.push(`${where}: focus must be text, 400 characters at most`);
+  if (p.taContext === true && !p.role && !p.focus) problems.push(`${where}: taContext is on, so add a role or focus (or turn it off)`);
+  if (p.track === 'build') problems.push(`${where}: the "build" track is now "design"`);
+  if (p.track === 'content') problems.push(`${where}: the "content" track is now "learning" (or "design" for product copy)`);
   for (const s of p.pin ?? []) {
     if (!slugs.includes(s)) problems.push(`${where}: no case study called "${s}"`);
   }

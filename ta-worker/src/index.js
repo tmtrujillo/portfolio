@@ -13,7 +13,7 @@ import SYSTEM_PROMPT from './system-prompt.txt';
 import SCRIPTED from './scripted.json';
 import { createSession, createSourcesFilter, validateChatRequest, verifySession } from './guard.js';
 import { loadKnowledge, resolveReadingContext } from './knowledge.js';
-import { TRACKS, isValidPresetKey, resolvePreset } from './presets.js';
+import { isValidPresetKey, resolvePreset, visitorContext } from './presets.js';
 import { waitForFirstText } from './stream.js';
 import { streamAnswer } from './providers.js';
 
@@ -139,17 +139,9 @@ async function handleChat(request, env, ctx, origin, ip) {
   // can't inject a fake company or context into TA's instructions.
   const presetKey = isValidPresetKey(body.preset) ? body.preset : null;
   const [stored, knowledge] = await Promise.all([getStoredPreset(env, presetKey), loadKnowledge(env.SITE_URL)]);
-  const archived = stored?.status === 'archived';
-  const track = TRACKS.includes(stored?.track)
-    ? stored.track
-    : TRACKS.includes(body.track)
-      ? body.track
-      : null;
-  const company = stored && !archived ? stored.company : null;
-
   const systemCached = `${SYSTEM_PROMPT}\n\n${knowledge.lessonPlans}`;
   const reading = resolveReadingContext(knowledge.caseStudies, body.context);
-  const systemVisitor = `<visitor_context>\nTrack: ${track ?? 'unknown'}\nCompany: ${company ?? 'unknown'}\n${reading ?? 'Currently reading: the home page or a general page.'}\n</visitor_context>`;
+  const { track, text: systemVisitor } = visitorContext({ stored, bodyTrack: body.track, reading });
   const messages = [...input.history, { role: 'user', content: input.message }];
 
   const logBase = { track, preset: presetKey, question: input.message };

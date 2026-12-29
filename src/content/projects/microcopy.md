@@ -7,10 +7,10 @@ platform: "Campaign Studio"
 timeline: "2023"
 order: 11
 featured: false
-hidden: true
+home: false
 cardTitle: "Clearer settings copy"
 teaser: "Of 100+ pieces of beta feedback on the campaign builder, none were about the settings copy."
-tracks: ["content"]
+tracks: ["design"]
 skills: ["ux-writing", "accessibility", "style-guides"]
 results:
   - value: "100+"

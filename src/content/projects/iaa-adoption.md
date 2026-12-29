@@ -7,11 +7,11 @@ platform: "Appcues, Skilljar, Wistia"
 timeline: "2024"
 order: 9
 featured: false
-hidden: true
+home: false
 cardTitle: "Suggested donation amounts"
 thumb: /images/iaa-adoption/iaa-adoption.svg
 teaser: "From ~20% to 75%+ of eligible campaigns in one year, after our own message data showed a better path."
-tracks: ["content"]
+tracks: ["design"]
 skills: ["adoption", "in-app", "measurement", "cross-functional"]
 results:
   - value: "20% → 75%+"

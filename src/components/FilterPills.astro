@@ -1,7 +1,7 @@
 ---
-// Track filters above the case study grid (off for now; see HomeView.astro):
-// All, then each track that has case studies on the site (Design, Content,
-// AI), in a rounded track.
+// Role tabs above the case study grid: All work, then each track that has case
+// studies on the site (Design, Learning, AI), in a
+// rounded track. "All work" leaves out case studies marked home: false.
 //
 //   no JavaScript  each pill is a link: /for/<track>/, and All goes to /
 //   filter mode    (home) the script turns the links into toggle buttons that
@@ -20,13 +20,13 @@ interface Props {
 const { current, mode = 'filter', tracks } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const pills = [
-  { id: 'all', label: 'All', href: base },
+  { id: 'all', label: 'All work', href: base },
   ...tracks.map((t) => ({ id: t, label: TRACK_INFO[t].label, href: `${base}for/${t}/` })),
 ];
 ---
 <!-- A div with a role, not <nav>: with JavaScript on, the links become
      toggle buttons and the role changes to group, which <nav> doesn't allow. -->
-<div class="filter-pills" role="navigation" aria-label="Filter case studies by track" data-filter-pills={mode}>
+<div class="filter-pills" role="navigation" aria-label="Show work for a role" data-filter-pills={mode}>
   {pills.map((p) => (
     <a class="filter-pill" href={p.href} data-track={p.id} aria-current={p.id === current ? 'page' : undefined}>{p.label}</a>
   ))}
@@ -51,21 +51,69 @@ const pills = [
       button.className = link.className;
       button.dataset.track = link.dataset.track;
       button.textContent = link.textContent;
-      button.addEventListener('click', () => select(button.dataset.track!, { announce: true }));
+      button.addEventListener('click', () => select(button.dataset.track!, { announce: true, animate: true }));
       link.replaceWith(button);
     });
 
-    function select(track: string, { announce = false, updateUrl = true } = {}) {
-      const items = Array.from(grid!.querySelectorAll<HTMLElement>('[data-tracks]'));
+    // The raised "selected" background is one shape that slides between tabs.
+    const indicator = document.createElement('span');
+    indicator.className = 'filter-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    nav.prepend(indicator);
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    function moveIndicator(animate: boolean) {
+      const current = nav!.querySelector<HTMLElement>('.filter-pill[aria-pressed="true"]');
+      if (!current) return;
+      indicator.classList.toggle('filter-indicator--instant', !animate || reduceMotion.matches);
+      indicator.style.width = `${current.offsetWidth}px`;
+      indicator.style.transform = `translateX(${current.offsetLeft}px)`;
+    }
+    // Labels change width as the web font loads, or when the window resizes.
+    new ResizeObserver(() => moveIndicator(false)).observe(nav);
+
+    // Cards glide from where they were to where they land (FLIP); cards that
+    // join the grid fade in. Skipped for people who prefer less motion.
+    function animateGrid(items: HTMLElement[], before: Map<HTMLElement, DOMRect>) {
+      if (reduceMotion.matches) return;
+      for (const item of items) {
+        if (item.hidden) continue;
+        const was = before.get(item);
+        const now = item.getBoundingClientRect();
+        if (was) {
+          const dx = was.left - now.left;
+          const dy = was.top - now.top;
+          if (dx || dy) {
+            item.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+          }
+        } else {
+          item.animate([{ opacity: 0, transform: 'translateY(16px) scale(0.97)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 80, easing: 'ease-out', fill: 'backwards' });
+        }
+      }
+    }
+
+    // A tile's place in a tab ("learning:0"), or its place on All work.
+    const place = (item: HTMLElement, track: string) => {
+      const tab = item.dataset.tabs!.split(' ').find((t) => t.startsWith(`${track}:`));
+      return tab ? Number(tab.split(':')[1]) : Number(item.dataset.index);
+    };
+
+    function select(track: string, { announce = false, updateUrl = true, reorder = true, animate = false } = {}) {
+      const items = Array.from(grid!.querySelectorAll<HTMLElement>(':scope > [data-tracks]'));
+      const before = new Map<HTMLElement, DOMRect>();
+      if (animate) for (const item of items) if (!item.hidden) before.set(item, item.getBoundingClientRect());
+      // Each tab shows its best case studies first.
+      if (reorder) items.sort((a, b) => place(a, track) - place(b, track)).forEach((item) => grid!.append(item));
       let shown = 0;
       for (const item of items) {
-        const match = track === 'all' || item.dataset.tracks!.split(' ').includes(track);
+        const match = track === 'all' ? item.dataset.home !== 'false' : item.dataset.tracks!.split(' ').includes(track);
         item.hidden = !match;
         if (match) shown++;
       }
       nav!.querySelectorAll<HTMLButtonElement>('.filter-pill').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.track === track));
       });
+      moveIndicator(animate);
+      if (animate) animateGrid(items, before);
       if (updateUrl) {
         const url = new URL(location.href);
         if (track === 'all') url.searchParams.delete('track');
@@ -75,7 +123,7 @@ const pills = [
       if (announce && status) {
         const label = nav!.querySelector(`[data-track="${track}"]`)?.textContent ?? '';
         const noun = shown === 1 ? 'case study' : 'case studies';
-        status.textContent = track === 'all' ? `Showing all ${shown} ${noun}` : `Showing ${shown} ${noun}: ${label}`;
+        status.textContent = track === 'all' ? `Showing ${shown} ${noun}: all work` : `Showing ${shown} ${noun}: ${label}`;
       }
     }
 
@@ -84,9 +132,9 @@ const pills = [
     select(known ? wanted! : 'all', { updateUrl: false });
 
     // A tailored link (?for=…) from the guide: its case studies go first, and
-    // its track is preselected when every one of them is in that track, so the
-    // filter never hides a case study the guide recommends. The guide fires
-    // this once the Worker answers.
+    // its tab is preselected when every one of them is in that track. The
+    // filter never hides a case study the guide recommends, even a tab-only
+    // one under All work. The guide fires this once the Worker answers.
     document.addEventListener('ta:preset', ((event: CustomEvent<Preset>) => {
       if (!grid!.isConnected) return;
       const featured = event.detail.featured ?? [];
@@ -97,8 +145,9 @@ const pills = [
       }
       const track = event.detail.track;
       const allInTrack = items.every((item) => item.dataset.tracks!.split(' ').includes(track!));
-      if (track && allInTrack && nav!.querySelector(`[data-track="${CSS.escape(track)}"]`)) select(track);
-      else select('all');
+      if (track && allInTrack && nav!.querySelector(`[data-track="${CSS.escape(track)}"]`)) select(track, { reorder: false });
+      else select('all', { reorder: false });
+      for (const item of items) item.hidden = false;
     }) as EventListener, { once: true });
   }
 

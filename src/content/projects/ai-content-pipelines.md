@@ -11,13 +11,11 @@ platform: Claude, Skilljar, Highspot, Appcues, Figma, Google Drive
 timeline: "2026"
 order: 6
 featured: false
-hidden: true
+home: false
 cardTitle: "Faster course writing with AI"
 thumb: /images/ai-content-pipelines/rule-to-check.svg
 teaser: Course turnaround from 6+ weeks to 3 or fewer, with a person approving every step.
-tracks:
-  - ai
-  - content
+tracks: ["ai", "learning"]
 skills:
   - ai
   - content-engineering
