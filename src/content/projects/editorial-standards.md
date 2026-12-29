@@ -25,7 +25,7 @@ skills:
   - ai
 eyebrow: "Content standards · People and AI"
 context: |
-  We had style guidance, but it didn't hold. In a review of nine courses, bold lines stood in for headings in six and em dashes appeared in five, though both rules were already written down. AI drafts brought their own habits, and readers who spot machine-written phrasing trust the rest of a message less. Claims also drifted from their sources: one course revision failed QA with eight accuracy failures, each a claim taken from internal planning material instead of the product.
+  We had style guidance, but it didn't hold. Rules were written down, but they were easy to miss while drafting. AI drafts brought their own habits, and readers who spot machine-written phrasing trust the rest of a message less. Claims could also drift from their sources, and no style rule catches that.
 
   I write and maintain the standards our customer education content follows: the writing rules for Academy courses, copy rules for in-app guides, a writing guide for messages to leadership, and message spines that set the approved terms and claims for a launch. I guided four content creators who worked from them, and I edit and publish the team's courses, so I see where the standards hold and where they fail.
 tile:
@@ -84,10 +84,10 @@ Standards go stale unless someone owns the changes. Each writer keeps house rule
 
 ## Results
 
-Before the checks, bold lines stood in for headings in 6 of 9 courses and em dashes appeared in 5 of 9. The linter now catches both before a reviewer reads a draft. Courses drafted with the team plugin pass the same linter and two reviewers before I edit and publish them, and the four content creators I guided worked from the writing guide and course standards.
+The linter now catches mechanical issues, such as bold lines used as headings, before a reviewer reads a draft. Courses drafted with the team plugin pass the same linter and two reviewers before I edit and publish them, and the four content creators I guided worked from the writing guide and course standards.
 
 I can't yet show that the standards changed an outcome outside the course pipeline. The turnaround result in the AI content pipelines case study is the closest measure, and it reflects the whole pipeline. The migration spine is still in flight, so it has no results yet.
 
 ## What I learned
 
-A standard holds when it names a pattern, shows the fix, and has an owner who decides how it changes. Claims need the same care as style: eight sourcing failures stopped a course revision that no style fix would have saved.
+A standard holds when it names a pattern, shows the fix, and has an owner who decides how it changes. Claims need the same care as style, because clean copy can still say something wrong.

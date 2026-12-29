@@ -5,11 +5,13 @@
 //
 //   collapsed  tangerine + "Taylor" (or "Ask about this project") + chevron
 //   open       the pill becomes the question box; a panel drops below it
-//              with the menu view (links + starter chips) or the chat view
+//              with the menu view (links + starter chips) or the chat view.
+//              The tangerine is now a link to the home page
 //   no JS      a plain row of links (shown by the <noscript> style in BaseLayout)
 import Tangerine from './Tangerine.astro';
 import { getProjects, liveTracks, taCatalog } from '../lib/projects';
 import { TA_ENDPOINT, TURNSTILE_SITE_KEY } from '../lib/ta-config';
+import { SHOW_ABOUT } from '../lib/sections';
 import '../styles/pill.css';
 
 const base = import.meta.env.BASE_URL;
@@ -26,7 +28,7 @@ const askLabel = aiOn ? "Ask about Taylor's work" : 'Send Taylor a question';
 
 const links = [
   { label: 'Work', href: `${base}#work`, icon: 'work' },
-  { label: 'About', href: `${base}#about`, icon: 'about' },
+  ...(SHOW_ABOUT ? [{ label: 'About', href: `${base}#about`, icon: 'about' }] : []),
   { label: 'Resume', href: `${base}resume/`, icon: 'resume' },
   { label: 'Contact', href: `mailto:${CONTACT_EMAIL}`, icon: 'contact' },
 ];
@@ -43,7 +45,7 @@ const links = [
   </button>
 
   <form class="pill-ask" novalidate>
-    <Tangerine size={36} />
+    <a class="pill-home" href={base} aria-label="Home" title="Home"><Tangerine size={36} /></a>
     <label id="pill-question-label" for="pill-question" class="sr-only">{askLabel}</label>
     <input id="pill-question" class="pill-input" name="question" type="text" maxlength="500" autocomplete="off" placeholder={askLabel} />
     <button type="submit" class="pill-send pill-icon-button" aria-label={aiOn ? 'Ask' : 'Send'}>

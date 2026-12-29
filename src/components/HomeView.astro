@@ -1,8 +1,8 @@
 ---
 // The home page layout, shared with the /for/<track>/ pages: intro, the role
 // tabs (FilterPills.astro), the case study grid under "Things I've built", and
-// "About me". A track page shows only that track's case studies and says so in
-// one line under the intro.
+// "About me" (switched off in src/lib/sections.ts for now). A track page shows
+// only that track's case studies and says so in one line under the intro.
 //
 // "All work" shows case studies with `home` left on. The rest (home: false)
 // are in the grid too, hidden until their tab is picked, so the tabs work
@@ -11,6 +11,7 @@ import { existsSync } from 'node:fs';
 import CaseTile from './CaseTile.astro';
 import FilterPills from './FilterPills.astro';
 import { TRACK_INFO, homeTiles, liveTracks, tabPicks, type Project, type Track } from '../lib/projects';
+import { SHOW_ABOUT } from '../lib/sections';
 import '../styles/home.css';
 
 interface Props {
@@ -56,14 +57,16 @@ const hasPhoto = existsSync(new URL('../../public/images/about/taylor.webp', imp
     </ul>
   </section>
 
-  <section id="about" class:list={['home-about', { 'home-about--photo': hasPhoto }]} aria-labelledby="about-title">
-    {hasPhoto && <img class="home-about-photo" src={`${base}images/about/taylor.webp`} alt="Taylor Trujillo" width="180" height="180" loading="lazy" decoding="async" />}
-    <div>
-      <p class="home-about-label">About me</p>
-      <h2 id="about-title">Working backward from the goal</h2>
-      <p>I started out teaching history in Brooklyn, where I learned to start with the goal and work backward to the building blocks students need to reach it, then guide them through each one.</p>
-      <p>I moved into software because I wanted to keep learning, and because the same approach could reach a much wider audience. Now, instead of a classroom, I work backward from what users are trying to do, measure each step to find where they get stuck, and design what gets them through it.</p>
-      <p>Outside work I'm still a history person, so most of my free time goes to reading old books, watching old movies, and listening to old music.</p>
-    </div>
-  </section>
+  {SHOW_ABOUT && (
+    <section id="about" class:list={['home-about', { 'home-about--photo': hasPhoto }]} aria-labelledby="about-title">
+      {hasPhoto && <img class="home-about-photo" src={`${base}images/about/taylor.webp`} alt="Taylor Trujillo" width="180" height="180" loading="lazy" decoding="async" />}
+      <div>
+        <p class="home-about-label">About me</p>
+        <h2 id="about-title">Working backward from the goal</h2>
+        <p>I started out teaching history in Brooklyn, where I learned to start with the goal and work backward to the building blocks students need to reach it, then guide them through each one.</p>
+        <p>I moved into software because I wanted to keep learning, and because the same approach could reach a much wider audience. Now, instead of a classroom, I work backward from what users are trying to do, measure each step to find where they get stuck, and design what gets them through it.</p>
+        <p>Outside work I'm still a history person, so most of my free time goes to reading old books, watching old movies, and listening to old music.</p>
+      </div>
+    </section>
+  )}
 </div>

@@ -338,8 +338,10 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
+/* .story in front so this margin wins over .case-body figure, which would
+   shrink narrow visuals and push them off the page's edges. */
+.story .story-visual { margin: 0; }
 .story-visual {
-  margin: 0;
   padding: 20px;
   border-radius: 28px;
   background: var(--tile-panel);
@@ -466,18 +468,12 @@
   .story {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     gap: var(--space-7);
-    align-items: start;
+    align-items: center;
   }
   .story[data-side='right'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
   .story[data-side='right'] .story-visual { grid-column: 2; grid-row: 1; }
   .story[data-side='right'] .story-text { grid-column: 1; grid-row: 1; }
-  /* The visual stays in view below the pill while the text scrolls, and
-     stops at the end of its own section. */
-  .story-visual {
-    position: sticky;
-    top: var(--sticky-offset);
-    padding: 32px;
-  }
+  .story-visual { padding: 32px; }
   /* Tall images shrink to fit the screen, so their bottom is never hidden. */
   .story-visual img {
     width: auto;

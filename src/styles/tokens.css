@@ -73,8 +73,8 @@
   --gutter: 20px;         /* page side padding on phones */
   --touch: 44px;          /* smallest tap target */
 
-  /* The pill sits sticky at the top of every page. Anything else that sticks
-     (story images) or scrolls to an anchor clears it by this much. */
+  /* The pill sits sticky at the top of every page. Anything that scrolls
+     to an anchor clears it by this much. */
   --pill-h: 52px;
   --pill-top: 12px;
   --sticky-offset: calc(var(--pill-top) + var(--pill-h) + 24px);

@@ -38,6 +38,8 @@ const projects = defineCollection({
     // false: left off "All work" on the home page, but still in its tabs, on
     // the /for/ pages, at its own URL and in TA's answers.
     home: z.boolean().default(true),
+    // false: left out of the tabs too. Still at its own URL and in TA's answers.
+    tab: z.boolean().default(true),
     // Short name and one-line teaser for cards (home page, /for/ pages, TA).
     cardTitle: z.string().optional(),
     // Card thumbnail: a path under public/, e.g. /images/<slug>/<file>.webp.
