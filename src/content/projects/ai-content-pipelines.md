@@ -67,9 +67,11 @@ Our style guidelines were already written down, so I turned the ones a script ca
 
 Other checks cover our approved UI verbs, long sentences and lists, brand names, links, and image placeholders. The checks suggest, and a reviewer confirms each fix in context.
 
+The first version leaned on long written guidance and too many rounds of QA. In the next version, I trimmed the guidance and moved more of the rules into the linter, which made the pipeline more automatic and used fewer tokens.
+
 ## Keep people on the decisions that matter
 
-The pipeline stops after every step and waits for a person, and the most important reviews come before any drafting, when changes take minutes instead of days:
+The pipeline stops after every step and waits for a person, and the most important reviews come before any drafting, when a change takes minutes:
 
 - **Intake checklist.** Which priority the course serves, its timing, dependencies, and overlap with existing courses.
 - **Outline approval.** Drafting can't start until a person approves the plan.

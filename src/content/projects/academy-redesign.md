@@ -44,7 +44,7 @@ links:
     source: Wistia
 eyebrow: "Learning platform · Nonprofit admins"
 context: |
-  The Academy was organized by internal product area, so users had to know which product to look under before they could find help. Courses often ran long, and we measured success by enrollments and completions instead of whether users succeeded in the product.
+  The Academy was organized by internal product area, so users had to know which product to look under before they could find help. Courses often ran long, and our success measures stopped at enrollments and completions, so we couldn't see whether users succeeded in the product.
 
   I run the Academy's front end, and I edited and published every course released in 2026, including those drafted by the wider team. I also helped script, film, and edit every product video other than our live trainings.
 outcome: "More than 2,000 nonprofits have added tracking to their links since the course launched"
@@ -59,7 +59,7 @@ tile:
 
 <figure class="case-figure">
   <img src="/images/academy-redesign/academy-home.webp" width="1905" height="990" alt="Academy home page showing courses grouped by user task: giving season, get started, donation forms, marketing, integrations, peer-to-peer, and events">
-  <figcaption>Users start from the job they need to do, not the product they'd have to know to look under.</figcaption>
+  <figcaption>Users start from the job they need to do.</figcaption>
 </figure>
 
 ## What I did
@@ -127,7 +127,7 @@ My newest how-to, on saved templates and linked campaigns, shows how I work. The
 - **More than 2,000 nonprofits** have added tracking parameters to their links since the tracking course launched, and about **4,000 users** have visited the course and its URL builder.
 - **Academy sessions rose about 33%** in 2026 over the prior period.
 - **Task how-to videos hold attention.** Viewers watch about 50–80% of each one on average, and our newest videos match instructional-video benchmarks (about 74%).
-- **Shorter courses get finished more often.** Courses with 2–3 lessons are completed about twice as often as those with 7 or more. Finishing a course doesn't prove someone can do the task, so I use completion to decide how long a course should be, not whether it worked.
+- **Shorter courses get finished more often.** Courses with 2–3 lessons are completed about twice as often as those with 7 or more. That helps me decide how long a course should be, and product data tells me whether it worked.
 
 <figure class="case-figure">
   <img src="/images/academy-redesign/academy-video-watch.svg" width="1200" height="474" alt="Typical share watched by video type: task how-tos 50 to 80%, feature announcements 25 to 35%, webinar recordings 10 to 15%">
@@ -136,4 +136,4 @@ My newest how-to, on saved templates and linked campaigns, shows how I work. The
 
 ## What I learned
 
-The best learning experience is usually the smallest one that gets someone through their task, and the metric that matters usually lives in the product, not the learning platform.
+The best learning experience is usually the smallest one that gets someone through their task, and the metric that matters usually lives in the product.
