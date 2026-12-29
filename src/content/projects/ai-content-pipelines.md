@@ -52,7 +52,7 @@ tile:
 
 One agent reads the content questions our support team asks and the questions account executives hear from users. It runs on a weekly and monthly schedule, groups the questions into themes tied to company priorities, and recommends edits or new content, citing its evidence. A person decides what we make.
 
-This year, the biggest theme was CRMs. Users had a lot of questions about which one to choose, especially while they were onboarding. We built a directory that guides them to the right CRM for their organization, then added it to our onboarding content and to account executives' workflows. After that, CRM support questions from onboarding customers fell by about 40%, by our rough estimate.
+This year, we focused on CRMs because they were the number one driver of support cases during onboarding. Users had a lot of questions about which one to choose, so we built a directory that guides them to the right CRM for their organization, then added it to our onboarding content and to account executives' workflows. After that, CRM support questions from onboarding customers fell by about 40%, by our rough estimate.
 
 Those questions also led us to update the Salesforce setup articles in our help center.
 
